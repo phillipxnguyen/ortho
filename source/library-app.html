@@ -179,6 +179,50 @@ figure.diagram{margin:16px 0}
 .mm svg{max-width:100%;height:auto}
 pre.code{overflow-x:auto;background:var(--tint);padding:10px;font:13.5px/1.5 ui-monospace,Menlo,monospace}
 .who{font:13px var(--head);color:var(--soft)}
+/* consult */
+.cons{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
+.cons h1{margin-bottom:2px}
+.cbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
+.cbar select{width:auto;max-width:240px}
+.privacy{font:13px var(--head);color:var(--soft);margin:0 0 12px}
+.cform{display:flex;flex-direction:column;gap:10px}
+.cform .two{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px}
+.cax{border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.cax>summary{cursor:pointer;font:700 15px var(--head);display:flex;gap:8px;align-items:baseline;list-style:none}
+.cax>summary::-webkit-details-marker{display:none}
+.cax>summary .n{font:500 12px var(--head);color:var(--soft);margin-left:auto}
+.crow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 10px;align-items:center;padding:5px 0;border-top:1px solid var(--rule)}
+.crow:first-of-type{border-top:0}
+.crow .lb{font:500 14px var(--head)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip{font:500 13px var(--head);border:1px solid var(--rule);background:var(--bg);border-radius:99px;padding:4px 10px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.crow input[type=number]{width:110px;padding:5px 8px;font-size:15px}
+.crow .u{font:13px var(--head);color:var(--soft);margin-left:6px}
+.cpanel{position:sticky;top:calc(72px + env(safe-area-inset-top,0px));max-height:calc(100vh - 88px);overflow:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px}
+.csum{font:600 17px/1.45 var(--text);background:var(--tint);border-left:3px solid var(--blue);padding:12px 14px}
+.cempty{color:var(--soft);font:15px var(--head);border:1px dashed var(--rule);border-radius:10px;padding:16px}
+.casks{border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.casks h3,.hyp h3,.cai h3,.csafe h3{font:700 15px var(--head);margin:0 0 6px}
+.casks .crow{grid-template-columns:minmax(0,12em) minmax(0,1fr)}
+.hyp{border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.hyp .top{display:flex;gap:10px;align-items:baseline}
+.hyp .top h3{flex:1;margin:0;font-size:16px}
+.hyp .sc{font:600 12px var(--head);color:var(--soft);white-space:nowrap}
+.hyp .bar{height:4px;background:var(--tint);border-radius:9px;margin:6px 0 8px;overflow:hidden}
+.hyp .bar i{display:block;height:100%;background:var(--blue)}
+.hyp .sup{font:13.5px/1.45 var(--head);color:var(--soft);margin:0 0 8px}
+.opt{border-top:1px solid var(--rule);padding:8px 0 4px}
+.opt b{display:block;font:600 14.5px/1.4 var(--head)}
+.opt p{margin:3px 0 4px;font:14px/1.5 var(--text);color:var(--ink)}
+.lnk{font:600 12.5px var(--head);color:var(--blue);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.csafe{border:1px solid var(--rule);border-left:3px solid var(--red);border-radius:6px;padding:10px 12px;font:14px var(--head)}
+.cai{border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.cai .out{font:15px/1.6 var(--text)}
+.cai .out h3.sub{font:700 16px var(--head);margin:14px 0 6px}
+.bookcase{width:100%;min-height:200px;font:13px/1.5 ui-monospace,Menlo,monospace}
+@media(max-width:1000px){.cons{grid-template-columns:minmax(0,1fr)}.cpanel{position:static;max-height:none}}
+@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr)}}
 /* references */
 .rlist{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
 .r{display:grid;grid-template-columns:10em minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:start}
@@ -208,6 +252,7 @@ pre.guide{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;backgr
     <button data-view="outline">Outline</button>
     <button data-view="chapter">Chapter</button>
     <button data-view="map">Map</button>
+    <button data-view="consult">Bệnh án</button>
     <button data-view="refs">References</button>
     <button data-view="export">Export</button>
   </nav>
@@ -220,12 +265,15 @@ pre.guide{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;backgr
 /*RENDER*/
 </script>
 <script>
+/*CONSULT*/
+</script>
+<script>
 {
 "use strict";
 const R = window.OrthoMD, esc = R.esc, app = document.getElementById("app"), syncEl = document.getElementById("sync");
 const ST = R.STATUS, STATES = ["planned", "draft", "reviewed", "ready"];
 const S = { meta: null, parts: [], chapters: {}, refs: {}, loaded: { meta: false, ch: false, refs: false }, view: "outline", cid: null, q: "", fst: "", tab: "write", rEdit: null, rq: "", rOnlyUn: false, armImport: null, failed: false };
-let db = null, downloads = null, user = null, me = null; const names = {};
+let db = null, downloads = null, user = null, me = null, sample = null; const names = {};
 try { const p = JSON.parse(localStorage.getItem("ortholib.prefs") || "{}"); if (p.cid) S.cid = p.cid; if (p.tab) S.tab = p.tab; } catch (e) {}
 const saveP = () => { try { localStorage.setItem("ortholib.prefs", JSON.stringify({ cid: S.cid, tab: S.tab })); } catch (e) {} };
 function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
@@ -279,8 +327,8 @@ async function draw(el) {
 /* ---------- connect ---------- */
 (async () => {
   const timer = setTimeout(() => { if (!ready()) { S.failed = true; render(); } }, 10000);
-  const [d, dl, u] = await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("downloads"), window.claude?.use?.("user")]).catch(() => [null, null, null]);
-  db = d; downloads = dl; user = u;
+  const [d, dl, u, sm] = await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("downloads"), window.claude?.use?.("user"), window.claude?.use?.("sample")]).catch(() => [null, null, null, null]);
+  db = d; downloads = dl; user = u; sample = sm;
   if (user) { try { me = await user.id(); } catch (e) { me = null; } }
   if (!db) { clearTimeout(timer); S.failed = true; setSync("Offline", true); render(); return; }
   let booted = false;
@@ -316,7 +364,7 @@ function go(view, cid) {
   if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) {} }
   render(); window.scrollTo(0, 0);
 }
-function fromHash() { const h = location.hash.slice(1); let m; if ((m = h.match(/^ch-(c[0-9a-z]+)$/))) { S.view = "chapter"; S.cid = m[1]; } else if ((m = h.match(/^ch-(\d+)$/))) { const c = chapters().find(x => x.n === +m[1]); if (c) { S.view = "chapter"; S.cid = c.id; } } else if (["outline", "refs", "export", "map"].includes(h)) S.view = h; }
+function fromHash() { const h = location.hash.slice(1); let m; if ((m = h.match(/^ch-(c[0-9a-z]+)$/))) { S.view = "chapter"; S.cid = m[1]; } else if ((m = h.match(/^ch-(\d+)$/))) { const c = chapters().find(x => x.n === +m[1]); if (c) { S.view = "chapter"; S.cid = c.id; } } else if (["outline", "refs", "export", "map", "consult"].includes(h)) S.view = h; }
 addEventListener("hashchange", () => { fromHash(); render(); });
 fromHash();
 
@@ -325,7 +373,7 @@ function render() {
   if (S.failed && !ready()) { app.innerHTML = `<div class="empty"><h2>The library could not be opened</h2><p class="lede">This page keeps the book in shared storage, which needs you to be signed in to claude.ai and to allow storage for this page. Reload to try again; nothing has been lost.</p></div>`; return; }
   if (!ready()) return;
   if (!S.meta && !chapters().length) { app.innerHTML = `<div class="empty"><h2>The library is empty</h2><p class="lede">Ask Claude to seed it from the outline in the repository, or import an export file on the Export page.</p><button class="btn primary" data-go="export">Go to Export</button></div>`; app.querySelector("[data-go]").onclick = () => go("export"); return; }
-  ({ outline, chapter: chapterView, map: mapView, refs: refsView, export: exportView })[S.view]();
+  ({ outline, chapter: chapterView, map: mapView, consult: consultView, refs: refsView, export: exportView })[S.view]();
   resolveNames();
 }
 
@@ -508,6 +556,155 @@ function mapView() {
   document.getElementById("mparts").onclick = e => { const b = e.target.closest("[data-p]"); if (b) { S.mapPart = b.dataset.p; mapView(); } };
   document.getElementById("partfig").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); go("chapter", a.getAttribute("href").slice(4)); };
   draw(document.getElementById("pathfig"));
+}
+
+/* ---------- consult (bệnh án) ---------- */
+const C = window.OrthoConsult;
+const CS = { rec: { code: "", complaint: "", notes: "" }, id: null, list: [], open: { base: true, sag: true }, ai: "", aiBusy: false, aiCtl: null, bookMd: "", listLoaded: false, confirmDel: false };
+try { const d = JSON.parse(localStorage.getItem("ortholib.consult") || "null"); if (d && d.rec) { CS.rec = d.rec; CS.id = d.id || null; } } catch (e) {}
+const saveDraft = () => { try { localStorage.setItem("ortholib.consult", JSON.stringify({ rec: CS.rec, id: CS.id })); } catch (e) {} };
+const casesCol = () => db && me ? db.collection("data/users/" + me + "/cases") : null;
+async function loadCases() {
+  const col = casesCol(); if (!col) { CS.listLoaded = true; return; }
+  try { const s = await col.get(); CS.list = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.updated || "").localeCompare(a.updated || "")); } catch (e) { CS.list = []; }
+  CS.listLoaded = true; if (S.view === "consult") consultView();
+}
+function chapterLink(l) {
+  const c = S.chapters[l.ch]; if (!c) return "";
+  return `<button class="lnk" data-ch="${esc(l.ch)}">Ch. ${c.n} ${esc(c.title)}${l.label ? " · " + esc(l.label) : ""}</button>`;
+}
+function control(f, r) {
+  if (f.type === "num") return `<div><input type="number" step="any" data-f="${f.id}" value="${esc(r[f.id] ?? "")}" aria-label="${esc(f.vi)}"><span class="u">${esc(f.unit === "y" ? "tuổi" : f.unit)}${f.hint ? " · " + esc(f.hint) : ""}</span></div>`;
+  return `<div class="chips">${f.options.map(o => `<button class="chip" data-f="${f.id}" data-v="${esc(o.v)}" aria-pressed="${r[f.id] === o.v}">${esc(o.vi)}</button>`).join("")}</div>`;
+}
+const rowHtml = (f, r) => `<div class="crow"><span class="lb">${esc(f.vi)}</span>${control(f, r)}</div>`;
+function consultView() {
+  if (!CS.listLoaded) loadCases();
+  const r = CS.rec;
+  app.innerHTML = `<div class="cons">
+    <section>
+      <h1>Bệnh án</h1>
+      <p class="privacy">Ghi nhận định trước, số đo nếu có. Phần bên phải tự cập nhật: chẩn đoán khả dĩ, câu hỏi phân biệt còn thiếu, phương án và chương sách liên quan. Dùng mã bệnh nhân, không ghi tên; bệnh án lưu riêng cho tài khoản của bạn.</p>
+      <div class="cbar">
+        <select id="cpick" aria-label="Bệnh án đã lưu"><option value="">${CS.list.length ? "Mở bệnh án đã lưu…" : "Chưa có bệnh án đã lưu"}</option>${CS.list.map(c => `<option value="${esc(c.id)}"${c.id === CS.id ? " selected" : ""}>${esc(c.rec?.code || "(không mã)")} · ${esc((c.updated || "").slice(0, 10))}</option>`).join("")}</select>
+        <button class="btn small" id="cnew">Mới</button>
+        <button class="btn small primary" id="csave"${casesCol() ? "" : " disabled title=\"Cần đăng nhập để lưu\""}>Lưu</button>
+        ${CS.id ? `<button class="btn small danger" id="cdel">Xoá…</button>` : ""}
+      </div>
+      <div id="cdelwrap"></div>
+      <div class="cform">
+        <div class="two"><label class="f">Mã BN<input type="text" id="ccode" value="${esc(r.code || "")}" placeholder="VD: 2026-031"></label><label class="f">Lý do đến khám<input type="text" id="ccomp" value="${esc(r.complaint || "")}" placeholder="Lời bệnh nhân"></label></div>
+        ${C.AXES.map(ax => { const fs = C.FIELDS.filter(f => f.axis === ax.id); const n = fs.filter(f => r[f.id] !== undefined && r[f.id] !== "").length;
+          return `<details class="cax" data-ax="${ax.id}"${CS.open[ax.id] || n ? " open" : ""}><summary>${esc(ax.vi)}<span class="n">${n}/${fs.length}</span></summary>${fs.map(f => rowHtml(f, r)).join("")}</details>`; }).join("")}
+        <label class="f">Ghi chú lâm sàng<textarea id="cnotes" style="min-height:80px;font:15px/1.5 var(--text)" placeholder="Những gì không có ô để ghi">${esc(r.notes || "")}</textarea></label>
+      </div>
+    </section>
+    <aside class="cpanel" id="cpanel"></aside>
+  </div>`;
+  const $ = id => document.getElementById(id);
+  const form = app.querySelector(".cform");
+  form.addEventListener("click", e => {
+    const b = e.target.closest(".chip[data-f]"); if (!b) return;
+    const k = b.dataset.f; CS.rec[k] = CS.rec[k] === b.dataset.v ? "" : b.dataset.v;
+    b.parentElement.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", CS.rec[k] === x.dataset.v));
+    changed();
+  });
+  form.addEventListener("input", e => { const i = e.target.closest("input[data-f]"); if (i) { CS.rec[i.dataset.f] = i.value === "" ? "" : Number(i.value); changed(); } });
+  form.addEventListener("toggle", e => { const d = e.target.closest("details[data-ax]"); if (d) CS.open[d.dataset.ax] = d.open; }, true);
+  $("ccode").oninput = e => { CS.rec.code = e.target.value; saveDraft(); };
+  $("ccomp").oninput = e => { CS.rec.complaint = e.target.value; saveDraft(); };
+  $("cnotes").oninput = e => { CS.rec.notes = e.target.value; saveDraft(); };
+  $("cnew").onclick = () => { CS.rec = { code: "", complaint: "", notes: "" }; CS.id = null; CS.ai = ""; CS.bookMd = ""; saveDraft(); consultView(); };
+  $("cpick").onchange = e => { const c = CS.list.find(x => x.id === e.target.value); if (c) { CS.rec = JSON.parse(JSON.stringify(c.rec || {})); CS.id = c.id; CS.ai = c.ai || ""; CS.bookMd = ""; saveDraft(); consultView(); } };
+  $("csave").onclick = async () => {
+    const col = casesCol(); if (!col) return;
+    if (!CS.rec.code) { toast("Nhập mã bệnh nhân trước khi lưu"); $("ccode").focus(); return; }
+    const id = CS.id || ("k" + Date.now().toString(36));
+    const doc = { rec: CS.rec, ai: CS.ai || "", updated: now() };
+    try { await col.doc(id).set(doc); CS.id = id; saveDraft(); const i = CS.list.findIndex(x => x.id === id); if (i >= 0) CS.list[i] = { id, ...doc }; else CS.list.unshift({ id, ...doc }); toast("Đã lưu bệnh án"); consultView(); }
+    catch (er) { toast("Không lưu được: " + (er && er.code || "")); }
+  };
+  if (CS.id) $("cdel").onclick = () => {
+    $("cdelwrap").innerHTML = `<div class="confirm"><b>Xoá bệnh án ${esc(CS.rec.code || "")}?</b><span>Không khôi phục được.</span><div class="row"><button class="btn small danger" id="cdy">Xoá</button><button class="btn small" id="cdn">Giữ lại</button></div></div>`;
+    $("cdn").onclick = () => { $("cdelwrap").innerHTML = ""; };
+    $("cdy").onclick = async () => { try { await casesCol().doc(CS.id).delete(); CS.list = CS.list.filter(x => x.id !== CS.id); CS.id = null; CS.rec = { code: "", complaint: "", notes: "" }; CS.ai = ""; saveDraft(); toast("Đã xoá"); consultView(); } catch (er) { toast("Không xoá được"); } };
+  };
+  panel();
+}
+function changed() { saveDraft(); app.querySelectorAll("details[data-ax]").forEach(d => { const fs = C.FIELDS.filter(f => f.axis === d.dataset.ax); d.querySelector(".n").textContent = fs.filter(f => CS.rec[f.id] !== undefined && CS.rec[f.id] !== "").length + "/" + fs.length; }); panel(); }
+function panel() {
+  const el = document.getElementById("cpanel"); if (!el) return;
+  const r = CS.rec, a = C.analyse(r, "vi");
+  const asks = a.asks.slice(0, 6).map(k => C.fieldById[k]).filter(Boolean);
+  el.innerHTML = `
+    ${a.summary ? `<div class="csum">${esc(a.summary)}</div>` : `<div class="cempty">Chưa đủ dữ liệu. Bắt đầu bằng nhận định nổi bật nhất: tương quan xương, cắn chìa, cắn chéo, cắn kéo, nghiêng mặt phẳng cắn…</div>`}
+    ${asks.length ? `<div class="casks"><h3>Hỏi thêm để phân biệt</h3><p class="wc" style="margin:0 0 6px">Chỉ những câu có thể đổi chẩn đoán hoặc kế hoạch.</p>${asks.map(f => rowHtml(f, r)).join("")}</div>` : ""}
+    ${a.flags.length ? `<div class="csafe"><b>Lưới an toàn</b><br>${a.flags.map(f => `${esc(f.text)} ${chapterLink(f.link)}`).join("<br>")}</div>` : ""}
+    ${a.hyps.length && a.unsure.length ? `<p class="wc" style="margin:0">Chưa hỏi lưới an toàn: ${a.unsure.map(k => esc(C.fieldById[k].vi)).join(", ")}.</p>` : ""}
+    ${a.hyps.map(h => `<div class="hyp"><div class="top"><h3>${esc(h.title)}</h3><span class="sc">${Math.round(h.score * 100)}%</span></div><div class="bar"><i style="width:${Math.round(h.score * 100)}%"></i></div>
+      ${h.support.length ? `<p class="sup">Dựa trên: ${esc(h.support.join("; "))}</p>` : ""}
+      ${h.options.map(op => `<div class="opt"><b>${esc(op.what)}</b>${op.why ? `<p>${esc(op.why)}</p>` : ""}${op.link ? chapterLink(op.link) : ""}</div>`).join("")}
+    </div>`).join("")}
+    ${a.hyps.length ? `<div class="cai"><h3>Claude phân tích</h3>
+      <p class="wc" style="margin:0 0 8px">Claude đọc bệnh án này cùng các chương sách liên quan và lập luận theo cách của sách. Bệnh án (không có tên) được gửi cho Claude khi bạn bấm.</p>
+      <div class="row"><button class="btn small primary" id="cai"${sample ? "" : " disabled"}>${CS.aiBusy ? "Dừng" : CS.ai ? "Phân tích lại" : "Phân tích"}</button><button class="btn small" id="cbook">Chuyển thành ca cho sách</button></div>
+      ${sample ? "" : `<p class="wc">Chức năng này không có trong chế độ xem hiện tại.</p>`}
+      <div class="out text" id="caiout">${CS.ai ? R.chapter({ n: 0, markdown: CS.ai }, S.refs).html : ""}</div>
+      ${CS.bookMd ? `<p class="wc">Dán vào một chương (ô soạn thảo) rồi sửa phần Do / Watch for:</p><textarea class="bookcase" id="cbookmd">${esc(CS.bookMd)}</textarea><button class="btn small" id="cbookcp">Sao chép</button>` : ""}
+    </div>` : ""}`;
+  el.onclick = e => {
+    const l = e.target.closest(".lnk[data-ch]"); if (l) { go("chapter", l.dataset.ch); return; }
+    const b = e.target.closest(".chip[data-f]"); if (b) { const k = b.dataset.f; CS.rec[k] = CS.rec[k] === b.dataset.v ? "" : b.dataset.v; syncForm(k); changed(); }
+  };
+  el.oninput = e => { const i = e.target.closest("input[data-f]"); if (i) { CS.rec[i.dataset.f] = i.value === "" ? "" : Number(i.value); syncForm(i.dataset.f); changed(); } };
+  const ai = document.getElementById("cai"); if (ai) ai.onclick = () => CS.aiBusy ? CS.aiCtl?.abort() : runAI(a);
+  const bk = document.getElementById("cbook"); if (bk) bk.onclick = () => { CS.bookMd = C.toBookCase(CS.rec, a, "en"); panel(); };
+  const cp = document.getElementById("cbookcp"); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(CS.bookMd); toast("Đã sao chép"); } catch (er) { toast("Không sao chép được"); } };
+}
+function syncForm(k) {
+  const f = C.fieldById[k]; const form = app.querySelector(".cform"); if (!form) return;
+  if (f.type === "num") { const i = form.querySelector(`input[data-f="${k}"]`); if (i && document.activeElement !== i) i.value = CS.rec[k] ?? ""; }
+  else form.querySelectorAll(`.chip[data-f="${k}"]`).forEach(x => x.setAttribute("aria-pressed", CS.rec[k] === x.dataset.v));
+  const d = form.querySelector(`details[data-ax="${f.axis}"]`); if (d) d.open = true;
+}
+async function runAI(a) {
+  const r = CS.rec;
+  const rec = C.FIELDS.filter(f => r[f.id] !== undefined && r[f.id] !== "").map(f => `- ${f.vi} (${f.en}): ${C.valText(f.id, r, "vi")}`).join("\n");
+  const ids = [...new Set(a.hyps.flatMap(h => [...h.links, ...h.options.map(o => o.link)].filter(Boolean).map(l => l.ch)))];
+  const chs = ids.map(id => S.chapters[id]).filter(c => c && c.markdown && c.markdown.trim());
+  const ctx = chs.map(c => `=== Chapter ${c.n}: ${c.title} ===\n${c.markdown.slice(0, 14000)}`).join("\n\n");
+  const eng = a.hyps.map(h => `* ${h.title} (${Math.round(h.score * 100)}%): ${h.support.join("; ")}`).join("\n");
+  const prompt = `Bạn là một bác sĩ chỉnh nha giàu kinh nghiệm đang hội chẩn cùng đồng nghiệp. Hãy lập luận theo cách của cuốn sách "Clinical Orthodontics" (trích đoạn bên dưới): đi từ dấu hiệu → mỗi dấu hiệu nói lên điều gì → chẩn đoán phân biệt → phương án, mỗi phương án nêu Làm gì / Vì sao (cơ chế) / Theo dõi gì.
+
+Viết bằng tiếng Việt, thuật ngữ chuyên môn giữ tiếng Anh trong ngoặc khi cần. Dùng Markdown với các tiêu đề cấp ### theo đúng thứ tự:
+### Nhận định
+### Chẩn đoán phân biệt
+### Phương án điều trị
+### Cần kiểm tra thêm trước khi chốt
+
+Quy tắc: chỉ dựa trên dữ liệu bệnh án; điều gì chưa có dữ liệu thì nói rõ là chưa biết và cần khám gì. Không bịa số liệu nghiên cứu hay tài liệu tham khảo. Khi dùng ý từ sách thì nhắc tên chương. Đây là hỗ trợ suy luận, không thay thế khám lâm sàng.
+
+BỆNH ÁN
+Lý do đến khám: ${r.complaint || "(không ghi)"}
+${rec || "(chưa có dữ liệu)"}
+Ghi chú: ${r.notes || "(không)"}
+
+GỢI Ý CỦA BỘ LUẬT (có thể sai, hãy kiểm tra lại)
+${eng || "(không có)"}
+
+TRÍCH ĐOẠN SÁCH
+${ctx || "(các chương liên quan chưa được viết)"}`;
+  CS.aiBusy = true; CS.aiCtl = new AbortController(); CS.ai = ""; panel();
+  const out = () => document.getElementById("caiout");
+  try {
+    const res = await sample(prompt, { modelTier: "complex", cache: false, signal: CS.aiCtl.signal, onText: ({ text }) => { CS.ai = text; const o = out(); if (o) o.innerHTML = R.chapter({ n: 0, markdown: text }, S.refs).html; } });
+    CS.ai = res.text;
+  } catch (er) {
+    if (er && er.code === "not_granted") { sample = null; toast("Chưa được cấp quyền dùng Claude cho trang này"); }
+    else if (er && er.code === "rate_limited") toast("Claude đang bận, thử lại sau ít phút");
+    else if (er && er.name !== "AbortError" && er.code !== "aborted") toast("Không phân tích được: " + (er.code || er.message || ""));
+    if (er && er.text) CS.ai = er.text;
+  } finally { CS.aiBusy = false; CS.aiCtl = null; panel(); }
 }
 
 /* ---------- references ---------- */

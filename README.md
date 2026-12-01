@@ -33,6 +33,10 @@ The outline is complete: 10 parts and 57 chapters. Written so far (drafts): chap
 - **References:** every source in one list; sources not yet checked against PubMed, the DOI or the publisher are marked *unverified*.
 - Works on a phone, and in light and dark mode.
 
+## Case consult (in the Library)
+
+The Library app has a **Bệnh án** (case record) view for clinicians. It works diagnosis-first: enter the striking findings (and measurements if you have them); the panel beside the record updates as you go with the likely diagnoses and the findings behind each, only the differential questions that could still change the diagnosis or the plan (answerable in place), a safety net (TMJ, periodontium, medical history, root resorption), and treatment options with their reasons, each linked to the chapter and case in the book that teaches it. "Phân tích" asks Claude to reason over the record and the linked chapters in the book's style. Records use a patient code, are saved privately per account, and can be turned into a case draft for a chapter.
+
 ## How the book is made
 
 The master copy lives in the **Ortho Library** app on claude.ai, where the authors and Claude work on the same data: everyone sees each other's changes as they are made, and each chapter shows when and by whom it was last edited. It holds the outline, the links between chapters (“Builds on”), each chapter's status, section plan and text (Markdown with a live preview in the book's own layout), and the references. Export the library and the site is rebuilt from it with `python3 source/make_web.py <ortho-library.json> .`. The chapter format is in `source/WRITING.md`.
