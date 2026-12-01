@@ -39,26 +39,23 @@
 #obDx .acts button{border:1px solid var(--bd,#cfdccf);background:#fff;border-radius:6px;padding:6px 10px;font-weight:600}
 #obDx .acts button.p{background:var(--gd,#3d6b41);color:#fff;border-color:var(--gd,#3d6b41)}
 #obDx textarea{width:100%;min-height:150px;font:12px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--bd,#cfdccf);border-radius:6px;padding:8px}
-@media print{#obDx,#bDx,#bBook{display:none!important}}`;
+@media print{#obDx,#bDx{display:none!important}}`;
   document.head.appendChild(css);
 
   const btn = document.createElement("button");
   btn.className = "tb"; btn.id = "bDx";
   const anchor = document.getElementById("bLang");
   if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor); else return;
-  const back = document.createElement("a"); back.className = "tb"; back.id = "bBook"; back.href = SITE;
-  back.style.cssText = "text-decoration:none;display:inline-flex;align-items:center";
-  anchor.parentNode.insertBefore(back, btn);
   const pane = document.createElement("aside"); pane.id = "obDx"; pane.hidden = true;
   document.body.appendChild(pane);
   let md = "";
-  const label = () => { btn.textContent = T("Gợi ý chẩn đoán", "Decision support"); back.textContent = T("← Sách", "← Book"); };
+  const label = () => { btn.textContent = T("Gợi ý chẩn đoán", "Decision support"); };
   label();
 
   function link(l) {
     const c = CH[l.ch]; if (!c) return "";
     const sec = l.sec ? `#ch-${c.n}` : `#ch-${c.n}`;
-    return `<a href="${SITE}${sec}" target="_blank" rel="noopener">${T("Sách", "Book")} · Ch. ${c.n} ${esc(c.title)}${l.label ? " · " + esc(l.label) : ""} ↗</a>`;
+    return `<a href="${SITE}${sec}" target="_top">${T("Sách", "Book")} · Ch. ${c.n} ${esc(c.title)}${l.label ? " · " + esc(l.label) : ""} ↗</a>`;
   }
   function render() {
     label();
@@ -105,4 +102,12 @@
   ["input", "change"].forEach(ev => document.addEventListener(ev, e => { if (!pane.contains(e.target)) refresh(); }, true));
   document.addEventListener("click", e => { if (!pane.contains(e.target) && e.target !== btn) { refresh(); if (e.target.closest && e.target.closest("#bLang")) setTimeout(label, 50); } }, true);
   setTimeout(label, 300);
+
+  /* Work in English (like the book); everything exported or printed is in Vietnamese. */
+  const setLang = l => { try { LANG.cur = l; applyChrome(); renderAll(); fillRecSel(); label(); } catch (e) {} };
+  setTimeout(() => setLang("en"), 0);
+  const inVi = fn => async function () { const was = LANG.cur; try { LANG.cur = "vi"; return await fn.apply(this, arguments); } finally { LANG.cur = was; } };
+  try { if (typeof exportPPTX === "function") window.exportPPTX = inVi(exportPPTX); if (typeof exportDOCX === "function") window.exportDOCX = inVi(exportDOCX); } catch (e) {}
+  const pb = document.getElementById("bPrint");
+  if (pb) pb.onclick = () => { document.getElementById("moreMenu")?.classList.remove("on"); const was = LANG.cur; setLang("vi"); setTimeout(() => { window.print(); setLang(was); }, 80); };
 })();

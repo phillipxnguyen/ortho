@@ -1234,39 +1234,47 @@
     "c04"
    ],
    "id": "c30",
-   "markdown": "",
+   "markdown": "## How to use this chapter\n\nEach section is one job you do at the chair: the settings to use, the steps in order, what to check at the next visit, and what to do when it goes wrong. The reason behind each step is given in a line, not a lecture. Settings marked *(course)* come from the author's course on miniscrew anchorage; the others are referenced.\n\nBefore any miniscrew, answer three questions in this order [@phillipCourse]:\n\n1. **What movement do I want?** En-masse retraction, distalisation, intrusion, uprighting, protraction…\n2. **What force vector produces it?** Direction and height of the line of force relative to the centre of resistance of the teeth you want to move.\n3. **Only then: where does the screw go?** The site is chosen to give that vector, not the other way round.\n\n> [!SETUP] Quick reference\n> | Job | Screw site | Screw | Force |\n> |---|---|---|---|\n> | En-masse retraction, upper | Infrazygomatic crest (IZC), or buccal between 6 and 7 | IZC 2.0 × 12 mm; interradicular 1.6 × 8 mm | about 150–200 g per side |\n> | En-masse retraction, lower | Buccal shelf, or buccal between 6 and 7 | Shelf 2.0 × 12 mm | about 100–150 g per side |\n> | Molar intrusion | One buccal + one palatal | Buccal 1.6 × 8 mm, palatal 1.6 × 6 mm *(course)* | light, both sides together |\n> | Incisor intrusion | Labial, between 2 and 3 (or distal to 3) | short screw, low-profile head | light |\n> | Uprighting a lingually tipped lower molar | Buccal shelf | 2.0 × 12 mm | elastic chain to a lingual button |\n> Table: Starting settings. Adjust to bone, soft tissue and response.\n\n## Choosing the site and the screw\n\n> [!SETUP] Site by site\n> | Site | Where exactly | Watch out for |\n> |---|---|---|\n> | Upper buccal, interradicular | Between 6 and 7 or 5 and 6, in attached gingiva at the mucogingival junction | Roots: keep about 1.5 mm from each root [@garg2015] |\n> | Infrazygomatic crest | Adults: buccal to the roots of 6–7. Under about 14: buccal to the mesiobuccal root of 6, because bone over the 7 is still soft *(course)* | Movable mucosa: flap or punch first. Sinus penetration is not a problem unless the patient has sinusitis [@chang2022] |\n> | Palate, interradicular | Between 6 and 7, within about 8–10 mm of the CEJ *(course)* | Do not go distal to 7: greater palatine foramen and soft palate. Palatal cortex is thickest about 6 mm apical to the CEJ between 4–5 and 6–7, and 2 mm apical between 5–6 [@kim2006] |\n> | Palate, paramedian / midpalatal | Paramedian, at the premolar level *(course)*; along the suture the mucosa is about 1 mm thick [@kim2006] | Nasal floor: brief sneezing if penetrated; not a concern unless nasal inflammation *(course)* |\n> | Lower buccal shelf | Buccal to the roots of 6–7, outside the alveolus | Inferior alveolar canal on CBCT |\n> | Labial, upper incisors | Between 2 and 3 for intrusion | Use a low-profile head close to the gingiva to limit flaring |\n\n**Length of the screw = soft-tissue thickness + bone depth you need.** An 8 mm screw through 2 mm of mucosa gives 6 mm in bone *(course)*. Probe the mucosa with the anaesthetic needle before choosing.\n\n> [!SETUP] Cortical thickness\n> | Cortex | What to do |\n> |---|---|\n> | under 0.5 mm | Do not place a miniscrew there |\n> | 0.5–1.5 mm | Self-drilling, no pilot drill |\n> | 1.5–2.5 mm | Pre-drill the cortex to reduce compression and heat |\n> Table: From the course *(course)*; at least about 1 mm of cortex is wanted for primary stability.\n\n## Placing a miniscrew\n\n> [!PROTOCOL] Interradicular or IZC miniscrew, step by step\n> 1. **Rinse:** chlorhexidine for one minute.\n> 2. **Anaesthesia:** infiltration of about a quarter of a cartridge (0.2–0.5 ml) at the site. Keep it light so the patient still feels the root if you touch it *(course)*.\n> 3. **Mark:** press an explorer into the soft tissue at the entry point; check the mark from the buccal and the occlusal side before you start.\n> 4. **Movable mucosa (IZC, buccal shelf):** make a small incision or punch first, so the mucosa does not wind around the threads.\n> 5. **Enter the cortex perpendicular to the bone**, then change the angle: about 30–45° to the occlusal plane for upper buccal interradicular sites; about 60–70° for the IZC, increasing the angle gradually while you advance (\"gradual angulation\") *(course)*. Keep the path perpendicular to the line joining the two neighbouring teeth when seen from occlusal.\n> 6. **Feel the torque.** If it rises sharply or the patient feels pressure on a tooth, stop: back out half a turn and redirect.\n> 7. **Back-thread briefly** (a short counter-clockwise turn) to clear debris and relieve torque, then finish clockwise *(course)*.\n> 8. **Check the final position** from buccal and occlusal; take a periapical if root contact is suspected.\n> 9. **Note the final torque feel.** A screw that went in without firm resistance in the last turns is loaded late (see Loading).\n\n> [!FIX] When placement goes wrong\n> | If | Then |\n> |---|---|\n> | The screw slips on the bone surface | The angle was too oblique at entry: start perpendicular, then angle |\n> | Sharp pain or the tooth feels it | Root contact: back out and redirect away from the root |\n> | Loose in the last turns | Do not load now: wait, or replace in a better site |\n> | Mucosa wrapped around the threads | Remove, punch the mucosa, reinsert |\n\n> [!PROTOCOL] Patient instructions\n> 1. Paracetamol or ibuprofen if sore after the anaesthetic wears off; avoid aspirin *(course)*.\n> 2. Soft diet for a few days; do not touch the screw with the tongue or fingers.\n> 3. Brush gently around the head with a soft brush; chlorhexidine rinse if the mucosa is inflamed.\n> 4. Come back if the screw feels loose or the tissue around it swells.\n\n## Loading the screw\n\nMiniscrews are held mechanically by cortical bone, not by osseointegration, so you do not need to wait months *(course)*.\n\n> [!SOURCE] Zhang and colleagues (2019): loading protocols and long-term stability\n> A systematic review of 16 animal studies concluded that immediate loading below 100 g, a healing time longer than 3 weeks, and regular loading below 200 g supported long-term stability [@zhang2019].\n\n> [!SOURCE] Garg and Gupta (2015): immediate loading in en-masse retraction\n> In 10 adults, 1.3 × 7 mm screws between 5 and 6 were loaded immediately with NiTi coils (150 g upper, 100 g lower). Over 6 months the screw heads moved about 1 mm, without clinical mobility. The authors recommend 1.5 mm of clearance from roots [@garg2015].\n\n> [!SETUP] Loading\n> | Situation | What to do |\n> |---|---|\n> | Firm insertion, adult | Load the same day with a light force (under about 100–150 g), then the working force after about 3 weeks |\n> | Child, or the screw lacked resistance in the last turns | Wait about a week before any load |\n> | Working force | About 100–200 g per screw (upper about 150 g, lower about 100 g in Garg's study [@garg2015]); IZC screws have been loaded up to about 400 g with monthly reactivation [@chang2022] |\n> | Intrusion | Light: intrusion needs the least force of all movements [@proffit2019] |\n> Table: Loading a miniscrew.\n\n## En-masse retraction: choosing the hook height\n\nThe height of the hook on the archwire, relative to the centre of resistance of the six anterior teeth (about 7 mm above the archwire in the course drawings), decides how the incisors move and how the occlusal plane rotates *(course)* [@almeida2019].\n\n> [!SETUP] Hook height\n> | Hook | Height from the archwire | What the incisors do | Use it when |\n> |---|---|---|---|\n> | Short | about 2 mm | Tip lingually and extrude; the upper occlusal plane rotates clockwise; molars intrude | Incisors are proclined; high angle or open bite |\n> | Long | about 8 mm | Closer to bodily retraction; little rotation of the plane | Incisor inclination is already right |\n> | Very long | about 12 mm | Line passes above the centre of resistance: palatal root torque, bodily movement; slight anterior extrusion | Retroclined incisors (Class II/2) |\n> Table: Hook height for en-masse retraction from IZC or buccal screws *(course)*.\n\n> [!PROTOCOL] En-masse retraction with IZC screws\n> 1. Level and align to a 0.019 × 0.025 stainless steel archwire (0.022 slot) with crimpable hooks mesial to the canines.\n> 2. Place an IZC screw on each side (2.0 × 12 mm).\n> 3. Choose the hook height from the table above.\n> 4. Connect screw to hook with a NiTi coil or elastic chain: about 150–200 g per side.\n> 5. Reactivate every 4 weeks; check the overbite, the incisor inclination and the occlusal plane at each visit.\n\n> [!FIX] During retraction\n> | If | Then |\n> |---|---|\n> | The bite deepens (short hook) | Lengthen the hook, add an anterior screw for incisor intrusion, or add an intrusion arch *(course)* |\n> | The bite opens or the plane steepens | Bond the second molars; use a short hook so the clockwise rotation intrudes the posterior segment *(course)* |\n> | Incisors tip lingually more than wanted | Longer hook; add palatal root torque in the archwire |\n> | Anchorage is fine but the screw is low | Placing the screw higher makes the vector steeper (more intrusion); placing it more anteriorly brings the vector closer to the arch's centre of resistance and reduces rotation *(course)* |\n\n## Molar intrusion\n\n> [!SETUP] Molar intrusion\n> | Option | Screws | Why |\n> |---|---|---|\n> | Buccal + palatal on the same tooth | Buccal 1.6 × 8 mm, palatal 1.6 × 6 mm *(course)* | The two forces add up to one force through the middle of the tooth: intrusion without tipping |\n> | Two buccal screws + TPA | Buccal 1.6 × 6 mm each side; TPA with crown-lingual torque *(course)* | The TPA stops the molars tipping buccally |\n> | One midpalatal screw + TPA | Midpalatal 1.6 × 6 mm; TPA with crown-buccal torque *(course)* | One screw intrudes both molars through the TPA |\n> Table: Three ways to intrude upper molars.\n\n> [!PROTOCOL] Intruding an upper molar segment\n> 1. Tie the premolars and molars together on a rectangular stainless steel sectional wire (or include them in the archwire).\n> 2. Place the screws as in the table; elastic chain from each screw to the segment.\n> 3. Use a light force and reactivate every 4 weeks.\n> 4. Hold the opposing teeth (a sectional wire or a retainer) so they do not erupt into the space.\n\n> [!FIX] During molar intrusion\n> | If | Then |\n> |---|---|\n> | The molars flare buccally | The force passes buccal to the centre of resistance: add the palatal screw or a TPA with crown-lingual torque |\n> | Only a buccal screw is possible | Use a lighter force and a TPA, or accept and correct the tipping later |\n> | The palatal site is too narrow between roots | Use a paramedian screw with an extension arm *(course)* |\n\n## Incisor intrusion\n\n> [!PROTOCOL] Intruding upper incisors\n> 1. Place a labial screw between 2 and 3 on each side, low on the alveolus.\n> 2. Use a low-profile head so the force stays close to the gingiva.\n> 3. Tie elastic chain from each screw to the archwire between the lateral incisor and the canine; light force.\n> 4. Add third-order (palatal root) torque to the archwire if the incisors start to flare.\n> 5. Alternative: a cantilever from an IZC screw, activated by engaging it on the archwire *(course)*.\n\n> [!FIX] During incisor intrusion\n> | If | Then |\n> |---|---|\n> | The incisors flare labially | The force passes labial to their centre of resistance: place the screw distal to the canine, use a low-profile head, add torque *(course)* |\n\n## Uprighting a lingually tipped lower molar (scissor bite)\n\n> [!SOURCE] Lee, Chang and Roberts (2018): severe unilateral scissors-bite\n> A 33-year-old with a full unilateral buccal crossbite and a constricted mandibular arch was treated with a 2 × 12 mm bone screw in the mandibular buccal shelf, elastic chain from the screw to lingual buttons on the lingually inclined lower molars, bite turbos on the opposite molars to open the bite, and cross elastics as secondary uprighting. The posterior segment was corrected in about 3 months [@lee2018].\n\n> [!PROTOCOL] Buccal-shelf uprighting\n> 1. Bite turbos on the opposite side's molars to free the cusps.\n> 2. Buccal-shelf screw, 2.0 × 12 mm, buccal to the lower 6–7.\n> 3. Bond lingual buttons on the lingually tipped lower molars.\n> 4. Elastic chain from the screw over the occlusal surface to the lingual buttons; light force.\n> 5. Add cross elastics only as a secondary force once the molars start to upright.\n> 6. Remove the bite turbos when the molars have uprighted and the occlusion is established.\n\n> [!KEY] Key points\n> - Decide the movement, then the force vector, then the screw site.\n> - Length of screw = soft tissue + bone needed; enter perpendicular, then angle.\n> - Load lightly at first; about 150–200 g per screw for retraction.\n> - The hook height decides what the incisors do: short tips and extrudes, long translates, very long torques the roots.\n> - Intrude with forces on both sides of the centre of resistance: buccal + palatal, or buccal + TPA.\n",
    "n": 32,
    "part": "p4",
    "sections": [
     {
-     "plan": "mini-screws, palatal implants, miniplates.",
-     "title": "Types"
+     "title": "How to use this chapter",
+     "plan": "Movement → vector → site; quick reference."
     },
     {
-     "plan": "interradicular, infrazygomatic crest, mandibular buccal shelf, palate.",
-     "title": "Sites"
+     "title": "Choosing the site and the screw",
+     "plan": "Sites, screw length, cortical thickness."
     },
     {
-     "plan": "assessment, insertion, primary stability.",
-     "title": "Placement technique"
+     "title": "Placing a miniscrew",
+     "plan": "Step by step; placement problems; patient instructions."
     },
     {
-     "plan": ".",
-     "title": "Direct and indirect anchorage"
+     "title": "Loading the screw",
+     "plan": "When and how much."
     },
     {
-     "plan": "en masse retraction, intrusion, distalisation, protraction.",
-     "title": "Mechanics with TADs"
+     "title": "En-masse retraction: choosing the hook height",
+     "plan": "Short, long, very long hooks; troubleshooting."
     },
     {
-     "plan": ".",
-     "title": "Failure and complications"
+     "title": "Molar intrusion",
+     "plan": "Buccal + palatal, TPA options."
+    },
+    {
+     "title": "Incisor intrusion",
+     "plan": "Labial screws, cantilever."
+    },
+    {
+     "title": "Uprighting a lingually tipped lower molar (scissor bite)",
+     "plan": "Buccal shelf, lingual buttons, bite turbos."
     }
    ],
-   "status": "planned",
-   "summary": "Mini-implants and miniplates: placement, mechanics and failure.",
-   "title": "Temporary Anchorage Devices",
-   "updated": ""
+   "status": "draft",
+   "summary": "Where to put the screw, which screw, how to place and load it, and the exact mechanics for retraction, intrusion and uprighting, with what to check and what to do when it goes wrong.",
+   "title": "Miniscrew Anchorage: Chairside Protocols",
+   "updated": "2026-12-01T14:17:51+00:00"
   },
   {
    "builds_on": [
@@ -2133,6 +2141,14 @@
  ],
  "refs": [
   {
+   "key": "almeida2019",
+   "cite": "Almeida MR. Biomechanics of extra-alveolar mini-implants. *Dental Press J Orthod*. 2019;24(4):93-109.",
+   "doi": "10.1590/2177-6709.24.4.093-109.sar",
+   "url": "",
+   "note": "PMID 31508712",
+   "verified": true
+  },
+  {
    "cite": "Andrews LF. The six keys to normal occlusion. *Am J Orthod*. 1972;62(3):296-309.",
    "doi": "10.1016/s0002-9416(72)90268-0",
    "key": "andrews1972",
@@ -2165,11 +2181,27 @@
    "verified": false
   },
   {
+   "key": "chang2022",
+   "cite": "Chang CH, Lin JH, Roberts WE. Success of infrazygomatic crest bone screws: patient age, insertion angle, sinus penetration, and terminal insertion torque. *Am J Orthod Dentofacial Orthop*. 2022;161(6):783-90.",
+   "doi": "10.1016/j.ajodo.2021.01.028",
+   "url": "",
+   "note": "PMID 35065844",
+   "verified": true
+  },
+  {
    "cite": "Forsberg CT, Burstone CJ, Hanley KJ. Diagnosis and treatment planning of skeletal asymmetry with the submental-vertical radiograph. *Am J Orthod*. 1984;85(3):224-37.",
    "doi": "10.1016/0002-9416(84)90062-9",
    "key": "forsberg1984",
    "note": "PMID 6584032",
    "url": "",
+   "verified": true
+  },
+  {
+   "key": "garg2015",
+   "cite": "Garg KK, Gupta M. Assessment of stability of orthodontic mini-implants under orthodontic loading: a computed tomography study. *Indian J Dent Res*. 2015;26(3):237-43.",
+   "doi": "10.4103/0970-9290.162874",
+   "url": "",
+   "note": "PMID 26275187",
    "verified": true
   },
   {
@@ -2205,6 +2237,22 @@
    "verified": true
   },
   {
+   "key": "kim2006",
+   "cite": "Kim HJ, Yun HS, Park HD, Kim DH, Park YC. Soft-tissue and cortical-bone thickness at orthodontic implant sites. *Am J Orthod Dentofacial Orthop*. 2006;130(2):177-82.",
+   "doi": "10.1016/j.ajodo.2004.12.024",
+   "url": "",
+   "note": "PMID 16905061",
+   "verified": true
+  },
+  {
+   "key": "lee2018",
+   "cite": "Lee SA, Chang CCH, Roberts WE. Severe unilateral scissors-bite with a constricted mandibular arch: bite turbos and extra-alveolar bone screws in the infrazygomatic crests and mandibular buccal shelf. *Am J Orthod Dentofacial Orthop*. 2018;154(4):554-69.",
+   "doi": "10.1016/j.ajodo.2017.03.032",
+   "url": "",
+   "note": "PMID 30268266",
+   "verified": true
+  },
+  {
    "cite": "McLaughlin RP, Bennett JC, Trevisi HJ. *Systemized Orthodontic Treatment Mechanics*. St Louis: Mosby; 2001.",
    "doi": "",
    "key": "mclaughlin2001",
@@ -2234,6 +2282,14 @@
    "key": "padwa1997",
    "note": "PMID 9251608. 4° threshold",
    "url": "",
+   "verified": true
+  },
+  {
+   "key": "phillipCourse",
+   "cite": "Phillip. *Orthodontic Anchorage: The Role of Miniscrews in Modern Clinical Practice* (Level 3 course). 2026.",
+   "doi": "",
+   "url": "",
+   "note": "Author's course slides; compiles textbook material. Not peer reviewed.",
    "verified": true
   },
   {
@@ -2298,6 +2354,14 @@
    "key": "yun2007",
    "note": "PMID 18068607. Dragon helix",
    "url": "",
+   "verified": true
+  },
+  {
+   "key": "zhang2019",
+   "cite": "Zhang JN, Lu HP, Bao XC, Shi Y, Zhang MH. Evaluation of the long-term stability of micro-screws under different loading protocols: a systematic review. *Braz Oral Res*. 2019;33:e046.",
+   "doi": "10.1590/1807-3107bor-2019.vol33.0046",
+   "url": "",
+   "note": "PMID 31188951",
    "verified": true
   }
  ]

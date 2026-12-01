@@ -35,7 +35,7 @@ The outline is complete: 10 parts and 57 chapters. Written so far (drafts): chap
 
 ## Case record
 
-**Case record** in the site's menu opens the clinic record app (`case.html`): write the record, export it as PowerPoint (4:3 or 16:9) and Word, print, back up and restore, in Vietnamese or English. Records and photos stay in that browser. Its toolbar adds **Decision support**, which reads the record as it is written and shows the likely diagnoses, what to record next to tell them apart, the safety net and the treatment options with their reasons, linked to the book, and **← Book** to return to the book.
+**Case record** in the site's menu opens the clinic record app (`case.html`): write the record, export it as PowerPoint (4:3 or 16:9) and Word, print, back up and restore, in Vietnamese or English. Records and photos stay in that browser. It opens inside the site, under the book's menu. You work in English; PowerPoint, Word and print exports come out in Vietnamese. Its toolbar adds **Decision support**, which reads the record as it is written and shows the likely diagnoses, what to record next to tell them apart, the safety net and the treatment options with their reasons, linked to the book.
 
 ## From the clinic record
 
