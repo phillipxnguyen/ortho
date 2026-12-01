@@ -8,13 +8,13 @@ There is no build step for readers: the site is `index.html` with the book in `d
 
 ## Status
 
-The outline is complete: 10 parts and 56 chapters. Chapter 21, *Canted Occlusal Plane*, is the first written chapter (draft). Chapters are being written; each one shows its status (Planned, Draft, Reviewed, Book-ready), and a planned chapter shows the sections it will cover.
+The outline is complete: 10 parts and 57 chapters. Written so far (drafts): chapter 17, *Scissor Bite*, and chapter 22, *Canted Occlusal Plane*. Chapters are being written; each one shows its status (Planned, Draft, Reviewed, Book-ready), and a planned chapter shows the sections it will cover.
 
 ## Contents
 
 - **I · Foundations**: biology of tooth movement; craniofacial growth; development of the dentition; biomechanics.
 - **II · Diagnosis and Treatment Planning**: examination; model and space analysis; radiographs and cephalometrics; from problem list to treatment plan.
-- **III · The Malocclusions**: crowding; spacing; Class II/1; Class II/2; Class III; open bite; deep bite; posterior crossbite; anterior crossbite; impacted teeth; missing teeth; asymmetry; canted occlusal plane (including mandibular lateral displacement); cleft lip and palate; the adult patient; sleep-disordered breathing.
+- **III · The Malocclusions**: crowding; spacing; Class II/1; Class II/2; Class III; open bite; deep bite; posterior crossbite; scissor bite (including the dragon helix and Brodie bite); anterior crossbite; impacted teeth; missing teeth; asymmetry; canted occlusal plane (including mandibular lateral displacement); cleft lip and palate; the adult patient; sleep-disordered breathing.
 - **IV · Appliances**: removable; functional; expansion, headgear and facemask; fixed appliances; self-ligating, lingual and aesthetic; clear aligners; TADs.
 - **V · Treatment Philosophies**: Tweed; Begg and Tip-Edge; Ricketts bioprogressive; straight-wire (Andrews, Roth, MBT); Damon; Burstone segmented arch; others.
 - **VI · Wires and Wire Bending**: materials and sequencing; instruments and basics; first-, second- and third-order bends; loops and springs; auxiliary arches; finishing bends.

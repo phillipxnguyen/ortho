@@ -59,7 +59,7 @@
       }
       if ((m = l.match(/^(#{1,4})\s+(.*)$/))) { out.push({ t: "h" + m[1].length, text: m[2].trim() }); i++; continue; }
       if (/^---+\s*$/.test(l)) { out.push({ t: "hr" }); i++; continue; }
-      if ((m = l.match(/^!\[([^\]]*)\]\((fig:[^)]*|[^)\s]+)\)\s*$/))) { out.push({ t: "fig", cap: m[1], src: m[2] }); i++; continue; }
+      if ((m = l.match(/^!\[([^\]]*)\]\((fig:.*|[^)\s]+)\)\s*$/))) { out.push({ t: "fig", cap: m[1], src: m[2] }); i++; continue; }
       if (/^>/.test(l)) {
         const buf = []; while (i < L.length && /^>/.test(L[i])) { buf.push(L[i].replace(/^>\s?/, "")); i++; }
         const k = buf[0].match(/^\[!([A-Z]+)\]\s*(.*)$/);

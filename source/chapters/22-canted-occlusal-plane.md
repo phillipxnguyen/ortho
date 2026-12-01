@@ -1,4 +1,4 @@
-# 21. Canted Occlusal Plane
+# 22. Canted Occlusal Plane
 
 > Three patients with a crooked bite and three different causes: a child whose mandible shifts, an adult whose teeth over-erupted, and a young adult whose mandible grew asymmetrically. How the records separate them, and why each needs a different treatment.
 
@@ -6,7 +6,7 @@
 
 ## Before the cases: what we are looking for
 
-A **canted occlusal plane** is an occlusal plane that tilts when the patient is seen from the front: the teeth on one side sit higher than on the other. It is never a diagnosis in itself. It is the end result of something else, and the whole skill in managing it lies in finding that something. The three cases in this chapter have similar-looking smiles and three different causes, so they need three different treatments.
+A **canted occlusal plane** is an occlusal plane that tilts when the patient is seen from the front: the teeth on one side sit higher than on the other. It is never a diagnosis in itself. It is the end result of something else, and the whole skill in managing it lies in finding that something. The three cases in this chapter have similar-looking smiles and three different causes, so they need three different treatments. The cases are constructed for teaching.
 
 Two facts are needed before the first case.
 
