@@ -41,6 +41,14 @@
 #obDx .acts button{border:1px solid var(--bd,#cfdccf);background:#fff;border-radius:6px;padding:6px 10px;font-weight:600}
 #obDx .acts button.p{background:var(--gd,#3d6b41);color:#fff;border-color:var(--gd,#3d6b41)}
 #obDx textarea{width:100%;min-height:150px;font:12px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--bd,#cfdccf);border-radius:6px;padding:8px}
+#top{overflow-x:auto;scrollbar-width:none}
+#top::-webkit-scrollbar{display:none}
+#top>*{flex-shrink:0}
+#recSel{max-width:260px}
+#bDx{font-weight:700;min-width:44px}
+@media (max-width:1280px){#top .brand>div,#top .brand>span:not(.mark){display:none}#top .brand{margin-right:2px}#recSel{max-width:200px}}
+@media (max-width:1150px){#bDup span,#bDel span{display:none}}
+@media (max-width:960px){#top .tb span{display:none}#top .tb svg{margin:0}}
 @media print{#obDx,#bDx{display:none!important}}`;
   document.head.appendChild(css);
 
@@ -51,7 +59,7 @@
   const pane = document.createElement("aside"); pane.id = "obDx"; pane.hidden = true;
   document.body.appendChild(pane);
   let md = "";
-  const label = () => { btn.textContent = T("Gợi ý chẩn đoán", "Decision support"); };
+  const label = () => { btn.textContent = "Dx"; btn.title = T("Gợi ý chẩn đoán", "Decision support"); };
   label();
 
   function link(l) {
