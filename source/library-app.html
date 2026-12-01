@@ -124,6 +124,17 @@ label.f{display:flex;flex-direction:column;gap:4px;font:600 13px var(--head);col
 .box-ask .bt{font-style:italic}
 .box-ask .bb p{margin-bottom:6px}
 .box-source{background:none;border:1px solid var(--rule);border-left:3px solid var(--blue)}
+.box-stage{background:none;border:0;border-left:2px solid var(--pc);margin:0 0 0 9px;padding:2px 0 14px 26px;position:relative}
+.box-stage::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--pc)}
+.box-stage .bk{color:var(--pc)}
+.box-stage .bt{font:600 18px/1.35 var(--text)}
+.box-stage .bb p{margin-bottom:8px}
+.box-stage .bb strong{color:var(--pc)}
+.box-stage+.box-stage{margin-top:0}
+.box-stage+:not(.box-stage){margin-top:26px}
+.box-findings{background:var(--bg);border:1px solid var(--rule);border-top:3px solid var(--pc);border-left:1px solid var(--rule)}
+.box-findings table{font-size:14.5px}
+.box-lesson{background:var(--pc-tint,var(--tint));border-left:3px solid var(--pc)}
 .box-pitfall{border-left-color:var(--ink)}.box-pitfall .bk{color:var(--ink)}
 .box-steps ol{padding-left:24px}
 figure{margin:20px 0}
@@ -394,7 +405,7 @@ function chapterView() {
       <div id="delwrap"><button class="btn small danger" id="delch">Delete chapter…</button></div>
     </aside>
     <section>
-      <div class="ins"><span class="lbl">Insert</span>${[["ASK", "Question"], ["SOURCE", "Source"], ["CASE", "Case"], ["STEPS", "Steps"], ["PEARL", "Pearl"], ["PITFALL", "Pitfall"], ["KEY", "Key points"], ["EVIDENCE", "Evidence"]].map(([k, l]) => `<button class="btn small" data-box="${k}">${l}</button>`).join("")}<button class="btn small" data-ins="fig">Figure</button><button class="btn small" data-ins="table">Table</button><button class="btn small" data-ins="flow">Decision tree</button><button class="btn small" data-ins="seq">Sequence</button><select id="cite" style="width:auto;font-size:14px;padding:4px 8px" aria-label="Insert a citation"><option value="">Cite…</option>${Object.values(S.refs).sort((a, b) => a.key.localeCompare(b.key)).map(r => `<option value="${esc(r.key)}">${esc(r.key)}</option>`).join("")}</select><span class="wc" id="wc"></span></div>
+      <div class="ins"><span class="lbl">Insert</span>${[["ASK", "Question"], ["SOURCE", "Source"], ["CASE", "Case"], ["FINDINGS", "Findings"], ["STAGE", "Stage"], ["LESSON", "Lesson"], ["STEPS", "Steps"], ["PEARL", "Pearl"], ["PITFALL", "Pitfall"], ["KEY", "Key points"], ["EVIDENCE", "Evidence"]].map(([k, l]) => `<button class="btn small" data-box="${k}">${l}</button>`).join("")}<button class="btn small" data-ins="fig">Figure</button><button class="btn small" data-ins="table">Table</button><button class="btn small" data-ins="flow">Decision tree</button><button class="btn small" data-ins="seq">Sequence</button><select id="cite" style="width:auto;font-size:14px;padding:4px 8px" aria-label="Insert a citation"><option value="">Cite…</option>${Object.values(S.refs).sort((a, b) => a.key.localeCompare(b.key)).map(r => `<option value="${esc(r.key)}">${esc(r.key)}</option>`).join("")}</select><span class="wc" id="wc"></span></div>
       <div class="tabs" role="group" aria-label="Editor or preview"><button data-tab="write">Write</button><button data-tab="preview">Preview</button></div>
       <div class="split" data-tab="${esc(S.tab)}">
         <div class="edw"><textarea id="md" spellcheck="true" placeholder="Write the chapter in Markdown. ## starts a section. See the writing guide on the Export page.">${esc(c.markdown)}</textarea></div>
@@ -421,7 +432,7 @@ function chapterView() {
   md.addEventListener("keydown", e => { if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); insertAt("  "); } });
   document.querySelector(".ins").onclick = e => {
     const b = e.target.closest("[data-box]"), f = e.target.closest("[data-ins]");
-    if (b) insertBlock(`> [!${b.dataset.box}] ${b.dataset.box === "CASE" ? "A patient aged … with …" : b.dataset.box === "STEPS" ? "Bending …" : b.dataset.box === "ASK" ? "But why does …?" : b.dataset.box === "SOURCE" ? "Author (year), what was studied" : "Title"}\n> ${b.dataset.box === "STEPS" ? "1. First step\n> 2. Second step" : "Text."}`);
+    if (b) insertBlock(`> [!${b.dataset.box}] ${b.dataset.box === "CASE" ? "A patient aged … with …" : b.dataset.box === "STEPS" ? "Bending …" : b.dataset.box === "ASK" ? "But why does …?" : b.dataset.box === "SOURCE" ? "Author (year), what was studied" : b.dataset.box === "STAGE" ? "1 · Months 0–3: what is done" : b.dataset.box === "FINDINGS" ? "Records" : b.dataset.box === "LESSON" ? "" : "Title"}\n> ${b.dataset.box === "STEPS" ? "1. First step\n> 2. Second step" : b.dataset.box === "STAGE" ? "**Do:** appliance, wire, force.\n>\n> **Why:** what this step achieves and the mechanism.\n>\n> **Watch for:** the side effect that tells you it is going wrong." : "Text."}`);
     else if (f && f.dataset.ins === "fig") insertBlock("![Caption of the figure](fig:what the drawing should show)");
     else if (f && f.dataset.ins === "flow") insertBlock("```mermaid\nflowchart TD\n  A[Finding] --> B{Question?}\n  B -- Yes --> C[Option 1]\n  B -- No --> D[Option 2]\n```\nDiagram: Caption");
     else if (f && f.dataset.ins === "seq") insertBlock("```mermaid\nflowchart LR\n  A[Step 1] --> B[Step 2] --> C[Step 3]\n```\nDiagram: Caption");
@@ -551,6 +562,8 @@ function refsView() {
 const GUIDE = `How to write a chapter for Clinical Orthodontics (Markdown)
 
 Audience: dentists and orthodontic residents. Clinical, evidence-based, British spelling.
+
+Build each clinical chapter on 2–3 cases that look alike but differ in cause. Each case: > [!CASE] patient and complaint → ### Records with > [!FINDINGS] table → ### Analysis → ### Choosing the treatment → ### Treatment with one > [!STAGE] per stage (**Do:** / **Why:** / **Watch for:**) → > [!LESSON]. Chapter 21 is the model.
 
 Teach, don't list. Each section: a clinical observation → what a source found (> [!SOURCE]) → the reader's next question (> [!ASK]) → the answer from mechanism, numbers worked out → the clinical consequence → the next question. Lists only for steps, options and key points.
 > [!SOURCE] Author (year): what was studied     what it did and found, with numbers and [@key]

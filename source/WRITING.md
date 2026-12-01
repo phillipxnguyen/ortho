@@ -2,6 +2,21 @@
 
 Audience: dentists and orthodontic residents. Clinical and evidence-based; British spelling; SI units; forces in grams (cN in brackets where useful).
 
+## Chapters are built on cases
+
+A clinical chapter is built on two or three cases that look alike and have different causes, so that the reader learns to tell them apart. Theory appears inside a case, at the moment the case needs it. A short opening section ("Before the cases") gives only the facts every case uses; a closing section puts the cases side by side.
+
+Each case follows the same path:
+
+1. `> [!CASE]` the patient and their complaint, in their own words.
+2. `### Records` with a `> [!FINDINGS]` table: every finding that matters, including the negative ones.
+3. `### Analysis`: what each finding means, driven by `> [!ASK]` questions and `> [!SOURCE]` evidence.
+4. `### Choosing the treatment`: the options, and why this one and not the others.
+5. `### Treatment`: one `> [!STAGE]` per stage, titled `n · timing: what`, each with **Do:** (appliance, wire, force), **Why:** (what the step achieves and the mechanism) and **Watch for:** (the sign that it is going wrong).
+6. `> [!LESSON]`: what this case teaches that the others do not.
+
+Cases are constructed for teaching unless they are the user's own documented cases; a constructed case must be realistic and consistent with the sources it cites. Real cases (with consent and anonymised records) are welcome and replace constructed ones.
+
 ## How the book teaches
 
 The book explains; it does not list. Each section works like a teacher reading a paper with a student who keeps asking why:
@@ -68,6 +83,6 @@ Boxes: every line starts with `>`; the first line names the kind and the title.
 > 2. …
 ```
 
-Kinds: `ASK` (the reader's question; the title is the question), `SOURCE` (what a study found; the title names it), `CASE` (numbered clinical case; a constructed example says so in its title), `STEPS` (numbered procedure, e.g. wire bending), `PEARL`, `PITFALL`, `KEY` (key points), `EVIDENCE`, `NOTE`, `DEFINITION`.
+Kinds: `STAGE` (one treatment stage: Do, Why, Watch for), `FINDINGS` (the records of a case, usually a table), `LESSON` (what a case teaches), `ASK` (the reader's question; the title is the question), `SOURCE` (what a study found; the title names it), `CASE` (numbered clinical case; a constructed example says so in its title), `STEPS` (numbered procedure, e.g. wire bending), `PEARL`, `PITFALL`, `KEY` (key points), `EVIDENCE`, `NOTE`, `DEFINITION`.
 
 A good chapter usually follows: what the clinician must recognise → how to diagnose it → treatment options by age and severity, with their evidence → mechanics in detail → at least one clinical case → pitfalls → key points.
