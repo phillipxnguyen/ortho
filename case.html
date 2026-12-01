@@ -3100,6 +3100,8 @@ async function exportDOCX() {
   "use strict";
   const C = window.OrthoConsult, CH = window.BOOK_CH || {}, SITE = window.BOOK_URL || "https://phillipxnguyen.github.io/ortho/";
   if (!C) return;
+  // On the book's site the app belongs inside the book page, under its menu.
+  try { if (window.top === window && location.href.startsWith(SITE)) { location.replace(SITE + "#case"); return; } } catch (e) {}
   const lang = () => { try { return LANG.cur === "en" ? "en" : "vi"; } catch (e) { return "vi"; } };
   const T = (vi, en) => lang() === "en" ? en : vi;
   const rec = () => { try { return REC && REC.f ? REC.f : null; } catch (e) { return null; } };
