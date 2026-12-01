@@ -247,12 +247,12 @@ pre.guide{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;backgr
 </style>
 
 <header class="top gut"><div class="in">
-  <div class="brand">Ortho <span>Library</span></div>
+  <div class="brand" style="display:flex;align-items:center;gap:9px"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26" style="flex:none"><rect width="32" height="32" rx="7" fill="#15233f"/><g fill="#f3f1ea"><rect x="11" y="10" width="10" height="12" rx="1.6"/><path d="M8.6 7.2h5.2a1 1 0 0 1 1 1v3.3H8.6a1 1 0 0 1-1-1V8.2a1 1 0 0 1 1-1z"/><path d="M18.2 7.2h5.2a1 1 0 0 1 1 1v2.3a1 1 0 0 1-1 1h-6.2V8.2a1 1 0 0 1 1-1z"/><path d="M7.6 21.5a1 1 0 0 1 1-1h6.2v3.3a1 1 0 0 1-1 1H8.6a1 1 0 0 1-1-1z"/><path d="M17.2 20.5h6.2a1 1 0 0 1 1 1v2.3a1 1 0 0 1-1 1h-5.2a1 1 0 0 1-1-1z"/></g><path d="M3 16h26" stroke="#15233f" stroke-width="3.6"/><path d="M3 16h26" stroke="#c9a45c" stroke-width="2" stroke-linecap="round"/></svg>Ortho Library</div>
   <nav class="views" aria-label="Views">
     <button data-view="outline">Outline</button>
     <button data-view="chapter">Chapter</button>
     <button data-view="map">Map</button>
-    <button data-view="consult">Bệnh án</button>
+    <button data-view="consult">Cases</button>
     <button data-view="refs">References</button>
     <button data-view="export">Export</button>
   </nav>
@@ -558,7 +558,7 @@ function mapView() {
   draw(document.getElementById("pathfig"));
 }
 
-/* ---------- consult (bệnh án) ---------- */
+/* ---------- case consult ---------- */
 const C = window.OrthoConsult;
 const CS = { rec: { code: "", complaint: "", notes: "" }, id: null, list: [], open: { base: true, sag: true }, ai: "", aiBusy: false, aiCtl: null, bookMd: "", listLoaded: false, confirmDel: false };
 try { const d = JSON.parse(localStorage.getItem("ortholib.consult") || "null"); if (d && d.rec) { CS.rec = d.rec; CS.id = d.id || null; } } catch (e) {}
@@ -574,29 +574,29 @@ function chapterLink(l) {
   return `<button class="lnk" data-ch="${esc(l.ch)}">Ch. ${c.n} ${esc(c.title)}${l.label ? " · " + esc(l.label) : ""}</button>`;
 }
 function control(f, r) {
-  if (f.type === "num") return `<div><input type="number" step="any" data-f="${f.id}" value="${esc(r[f.id] ?? "")}" aria-label="${esc(f.vi)}"><span class="u">${esc(f.unit === "y" ? "tuổi" : f.unit)}${f.hint ? " · " + esc(f.hint) : ""}</span></div>`;
-  return `<div class="chips">${f.options.map(o => `<button class="chip" data-f="${f.id}" data-v="${esc(o.v)}" aria-pressed="${r[f.id] === o.v}">${esc(o.vi)}</button>`).join("")}</div>`;
+  if (f.type === "num") return `<div><input type="number" step="any" data-f="${f.id}" value="${esc(r[f.id] ?? "")}" aria-label="${esc(f.en)}"><span class="u">${esc(f.unit === "y" ? "years" : f.unit)}${f.hint ? " · " + esc(f.hint) : ""}</span></div>`;
+  return `<div class="chips">${f.options.map(o => `<button class="chip" data-f="${f.id}" data-v="${esc(o.v)}" aria-pressed="${r[f.id] === o.v}">${esc(o.en)}</button>`).join("")}</div>`;
 }
-const rowHtml = (f, r) => `<div class="crow"><span class="lb">${esc(f.vi)}</span>${control(f, r)}</div>`;
+const rowHtml = (f, r) => `<div class="crow"><span class="lb">${esc(f.en)}</span>${control(f, r)}</div>`;
 function consultView() {
   if (!CS.listLoaded) loadCases();
   const r = CS.rec;
   app.innerHTML = `<div class="cons">
     <section>
-      <h1>Bệnh án</h1>
-      <p class="privacy">Ghi nhận định trước, số đo nếu có. Phần bên phải tự cập nhật: chẩn đoán khả dĩ, câu hỏi phân biệt còn thiếu, phương án và chương sách liên quan. Dùng mã bệnh nhân, không ghi tên; bệnh án lưu riêng cho tài khoản của bạn.</p>
+      <h1>Case consult</h1>
+      <p class="privacy">Record your impressions first and measurements if you have them. The panel updates as you go: likely diagnoses, the differential questions still open, treatment options and the chapters that teach them. Use a patient code, not a name; records are saved privately to your account.</p>
       <div class="cbar">
-        <select id="cpick" aria-label="Bệnh án đã lưu"><option value="">${CS.list.length ? "Mở bệnh án đã lưu…" : "Chưa có bệnh án đã lưu"}</option>${CS.list.map(c => `<option value="${esc(c.id)}"${c.id === CS.id ? " selected" : ""}>${esc(c.rec?.code || "(không mã)")} · ${esc((c.updated || "").slice(0, 10))}</option>`).join("")}</select>
-        <button class="btn small" id="cnew">Mới</button>
-        <button class="btn small primary" id="csave"${casesCol() ? "" : " disabled title=\"Cần đăng nhập để lưu\""}>Lưu</button>
-        ${CS.id ? `<button class="btn small danger" id="cdel">Xoá…</button>` : ""}
+        <select id="cpick" aria-label="Saved records"><option value="">${CS.list.length ? "Open a saved record…" : "No saved records yet"}</option>${CS.list.map(c => `<option value="${esc(c.id)}"${c.id === CS.id ? " selected" : ""}>${esc(c.rec?.code || "(no code)")} · ${esc((c.updated || "").slice(0, 10))}</option>`).join("")}</select>
+        <button class="btn small" id="cnew">New</button>
+        <button class="btn small primary" id="csave"${casesCol() ? "" : " disabled title=\"Sign in to save\""}>Save</button>
+        ${CS.id ? `<button class="btn small danger" id="cdel">Delete…</button>` : ""}
       </div>
       <div id="cdelwrap"></div>
       <div class="cform">
-        <div class="two"><label class="f">Mã BN<input type="text" id="ccode" value="${esc(r.code || "")}" placeholder="VD: 2026-031"></label><label class="f">Lý do đến khám<input type="text" id="ccomp" value="${esc(r.complaint || "")}" placeholder="Lời bệnh nhân"></label></div>
+        <div class="two"><label class="f">Patient code<input type="text" id="ccode" value="${esc(r.code || "")}" placeholder="e.g. 2026-031"></label><label class="f">Chief complaint<input type="text" id="ccomp" value="${esc(r.complaint || "")}" placeholder="In the patient&#39;s words"></label></div>
         ${C.AXES.map(ax => { const fs = C.FIELDS.filter(f => f.axis === ax.id); const n = fs.filter(f => r[f.id] !== undefined && r[f.id] !== "").length;
-          return `<details class="cax" data-ax="${ax.id}"${CS.open[ax.id] || n ? " open" : ""}><summary>${esc(ax.vi)}<span class="n">${n}/${fs.length}</span></summary>${fs.map(f => rowHtml(f, r)).join("")}</details>`; }).join("")}
-        <label class="f">Ghi chú lâm sàng<textarea id="cnotes" style="min-height:80px;font:15px/1.5 var(--text)" placeholder="Những gì không có ô để ghi">${esc(r.notes || "")}</textarea></label>
+          return `<details class="cax" data-ax="${ax.id}"${CS.open[ax.id] || n ? " open" : ""}><summary>${esc(ax.en)}<span class="n">${n}/${fs.length}</span></summary>${fs.map(f => rowHtml(f, r)).join("")}</details>`; }).join("")}
+        <label class="f">Clinical notes<textarea id="cnotes" style="min-height:80px;font:15px/1.5 var(--text)" placeholder="Anything without a field of its own">${esc(r.notes || "")}</textarea></label>
       </div>
     </section>
     <aside class="cpanel" id="cpanel"></aside>
@@ -618,39 +618,39 @@ function consultView() {
   $("cpick").onchange = e => { const c = CS.list.find(x => x.id === e.target.value); if (c) { CS.rec = JSON.parse(JSON.stringify(c.rec || {})); CS.id = c.id; CS.ai = c.ai || ""; CS.bookMd = ""; saveDraft(); consultView(); } };
   $("csave").onclick = async () => {
     const col = casesCol(); if (!col) return;
-    if (!CS.rec.code) { toast("Nhập mã bệnh nhân trước khi lưu"); $("ccode").focus(); return; }
+    if (!CS.rec.code) { toast("Enter a patient code before saving"); $("ccode").focus(); return; }
     const id = CS.id || ("case-" + Date.now().toString(36));
     const doc = { rec: CS.rec, ai: CS.ai || "", updated: now() };
-    try { await col.doc(id).set(doc); CS.id = id; saveDraft(); const i = CS.list.findIndex(x => x.id === id); if (i >= 0) CS.list[i] = { id, ...doc }; else CS.list.unshift({ id, ...doc }); toast("Đã lưu bệnh án"); consultView(); }
-    catch (er) { toast("Không lưu được: " + (er && er.code || "")); }
+    try { await col.doc(id).set(doc); CS.id = id; saveDraft(); const i = CS.list.findIndex(x => x.id === id); if (i >= 0) CS.list[i] = { id, ...doc }; else CS.list.unshift({ id, ...doc }); toast("Record saved"); consultView(); }
+    catch (er) { toast("Could not save: " + (er && er.code || "")); }
   };
   if (CS.id) $("cdel").onclick = () => {
-    $("cdelwrap").innerHTML = `<div class="confirm"><b>Xoá bệnh án ${esc(CS.rec.code || "")}?</b><span>Không khôi phục được.</span><div class="row"><button class="btn small danger" id="cdy">Xoá</button><button class="btn small" id="cdn">Giữ lại</button></div></div>`;
+    $("cdelwrap").innerHTML = `<div class="confirm"><b>Delete record ${esc(CS.rec.code || "")}?</b><span>This cannot be undone.</span><div class="row"><button class="btn small danger" id="cdy">Delete</button><button class="btn small" id="cdn">Keep it</button></div></div>`;
     $("cdn").onclick = () => { $("cdelwrap").innerHTML = ""; };
-    $("cdy").onclick = async () => { try { await casesCol().doc(CS.id).delete(); CS.list = CS.list.filter(x => x.id !== CS.id); CS.id = null; CS.rec = { code: "", complaint: "", notes: "" }; CS.ai = ""; saveDraft(); toast("Đã xoá"); consultView(); } catch (er) { toast("Không xoá được"); } };
+    $("cdy").onclick = async () => { try { await casesCol().doc(CS.id).delete(); CS.list = CS.list.filter(x => x.id !== CS.id); CS.id = null; CS.rec = { code: "", complaint: "", notes: "" }; CS.ai = ""; saveDraft(); toast("Deleted"); consultView(); } catch (er) { toast("Could not delete"); } };
   };
   panel();
 }
 function changed() { saveDraft(); app.querySelectorAll("details[data-ax]").forEach(d => { const fs = C.FIELDS.filter(f => f.axis === d.dataset.ax); d.querySelector(".n").textContent = fs.filter(f => CS.rec[f.id] !== undefined && CS.rec[f.id] !== "").length + "/" + fs.length; }); panel(); }
 function panel() {
   const el = document.getElementById("cpanel"); if (!el) return;
-  const r = CS.rec, a = C.analyse(r, "vi");
+  const r = CS.rec, a = C.analyse(r, "en");
   const asks = a.asks.slice(0, 6).map(k => C.fieldById[k]).filter(Boolean);
   el.innerHTML = `
-    ${a.summary ? `<div class="csum">${esc(a.summary)}</div>` : `<div class="cempty">Chưa đủ dữ liệu. Bắt đầu bằng nhận định nổi bật nhất: tương quan xương, cắn chìa, cắn chéo, cắn kéo, nghiêng mặt phẳng cắn…</div>`}
-    ${asks.length ? `<div class="casks"><h3>Hỏi thêm để phân biệt</h3><p class="wc" style="margin:0 0 6px">Chỉ những câu có thể đổi chẩn đoán hoặc kế hoạch.</p>${asks.map(f => rowHtml(f, r)).join("")}</div>` : ""}
-    ${a.flags.length ? `<div class="csafe"><b>Lưới an toàn</b><br>${a.flags.map(f => `${esc(f.text)} ${chapterLink(f.link)}`).join("<br>")}</div>` : ""}
-    ${a.hyps.length && a.unsure.length ? `<p class="wc" style="margin:0">Chưa hỏi lưới an toàn: ${a.unsure.map(k => esc(C.fieldById[k].vi)).join(", ")}.</p>` : ""}
+    ${a.summary ? `<div class="csum">${esc(a.summary)}</div>` : `<div class="cempty">Not enough yet. Start with the most striking finding: skeletal pattern, overjet, a crossbite, a scissor bite, an occlusal cant…</div>`}
+    ${asks.length ? `<div class="casks"><h3>To tell them apart, check</h3><p class="wc" style="margin:0 0 6px">Only the questions that could change the diagnosis or the plan.</p>${asks.map(f => rowHtml(f, r)).join("")}</div>` : ""}
+    ${a.flags.length ? `<div class="csafe"><b>Safety net</b><br>${a.flags.map(f => `${esc(f.text)} ${chapterLink(f.link)}`).join("<br>")}</div>` : ""}
+    ${a.hyps.length && a.unsure.length ? `<p class="wc" style="margin:0">Safety net not yet asked: ${a.unsure.map(k => esc(C.fieldById[k].en)).join(", ")}.</p>` : ""}
     ${a.hyps.map(h => `<div class="hyp"><div class="top"><h3>${esc(h.title)}</h3><span class="sc">${Math.round(h.score * 100)}%</span></div><div class="bar"><i style="width:${Math.round(h.score * 100)}%"></i></div>
-      ${h.support.length ? `<p class="sup">Dựa trên: ${esc(h.support.join("; "))}</p>` : ""}
+      ${h.support.length ? `<p class="sup">Based on: ${esc(h.support.join("; "))}</p>` : ""}
       ${h.options.map(op => `<div class="opt"><b>${esc(op.what)}</b>${op.why ? `<p>${esc(op.why)}</p>` : ""}${op.link ? chapterLink(op.link) : ""}</div>`).join("")}
     </div>`).join("")}
-    ${a.hyps.length ? `<div class="cai"><h3>Claude phân tích</h3>
-      <p class="wc" style="margin:0 0 8px">Claude đọc bệnh án này cùng các chương sách liên quan và lập luận theo cách của sách. Bệnh án (không có tên) được gửi cho Claude khi bạn bấm.</p>
-      <div class="row"><button class="btn small primary" id="cai"${sample ? "" : " disabled"}>${CS.aiBusy ? "Dừng" : CS.ai ? "Phân tích lại" : "Phân tích"}</button><button class="btn small" id="cbook">Chuyển thành ca cho sách</button></div>
-      ${sample ? "" : `<p class="wc">Chức năng này không có trong chế độ xem hiện tại.</p>`}
+    ${a.hyps.length ? `<div class="cai"><h3>Ask Claude</h3>
+      <p class="wc" style="margin:0 0 8px">Claude reads this record and the linked chapters and reasons through it the way the book does. The record (without a name) is sent to Claude only when you press Analyse.</p>
+      <div class="row"><button class="btn small primary" id="cai"${sample ? "" : " disabled"}>${CS.aiBusy ? "Stop" : CS.ai ? "Analyse again" : "Analyse"}</button><button class="btn small" id="cbook">Turn into a book case</button></div>
+      ${sample ? "" : `<p class="wc">Not available in this view.</p>`}
       <div class="out text" id="caiout">${CS.ai ? R.chapter({ n: 0, markdown: CS.ai }, S.refs).html : ""}</div>
-      ${CS.bookMd ? `<p class="wc">Dán vào một chương (ô soạn thảo) rồi sửa phần Do / Watch for:</p><textarea class="bookcase" id="cbookmd">${esc(CS.bookMd)}</textarea><button class="btn small" id="cbookcp">Sao chép</button>` : ""}
+      ${CS.bookMd ? `<p class="wc">Paste into a chapter&#39;s editor, then complete the Do and Watch for lines:</p><textarea class="bookcase" id="cbookmd">${esc(CS.bookMd)}</textarea><button class="btn small" id="cbookcp">Copy</button>` : ""}
     </div>` : ""}`;
   el.onclick = e => {
     const l = e.target.closest(".lnk[data-ch]"); if (l) { go("chapter", l.dataset.ch); return; }
@@ -659,7 +659,7 @@ function panel() {
   el.oninput = e => { const i = e.target.closest("input[data-f]"); if (i) { CS.rec[i.dataset.f] = i.value === "" ? "" : Number(i.value); syncForm(i.dataset.f); changed(); } };
   const ai = document.getElementById("cai"); if (ai) ai.onclick = () => CS.aiBusy ? CS.aiCtl?.abort() : runAI(a);
   const bk = document.getElementById("cbook"); if (bk) bk.onclick = () => { CS.bookMd = C.toBookCase(CS.rec, a, "en"); panel(); };
-  const cp = document.getElementById("cbookcp"); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(CS.bookMd); toast("Đã sao chép"); } catch (er) { toast("Không sao chép được"); } };
+  const cp = document.getElementById("cbookcp"); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(CS.bookMd); toast("Copied"); } catch (er) { toast("Could not copy"); } };
 }
 function syncForm(k) {
   const f = C.fieldById[k]; const form = app.querySelector(".cform"); if (!form) return;
@@ -669,40 +669,40 @@ function syncForm(k) {
 }
 async function runAI(a) {
   const r = CS.rec;
-  const rec = C.FIELDS.filter(f => r[f.id] !== undefined && r[f.id] !== "").map(f => `- ${f.vi} (${f.en}): ${C.valText(f.id, r, "vi")}`).join("\n");
+  const rec = C.FIELDS.filter(f => r[f.id] !== undefined && r[f.id] !== "").map(f => `- ${f.en}: ${C.valText(f.id, r, "en")}`).join("\n");
   const ids = [...new Set(a.hyps.flatMap(h => [...h.links, ...h.options.map(o => o.link)].filter(Boolean).map(l => l.ch)))];
   const chs = ids.map(id => S.chapters[id]).filter(c => c && c.markdown && c.markdown.trim());
   const ctx = chs.map(c => `=== Chapter ${c.n}: ${c.title} ===\n${c.markdown.slice(0, 14000)}`).join("\n\n");
   const eng = a.hyps.map(h => `* ${h.title} (${Math.round(h.score * 100)}%): ${h.support.join("; ")}`).join("\n");
-  const prompt = `Bạn là một bác sĩ chỉnh nha giàu kinh nghiệm đang hội chẩn cùng đồng nghiệp. Hãy lập luận theo cách của cuốn sách "Clinical Orthodontics" (trích đoạn bên dưới): đi từ dấu hiệu → mỗi dấu hiệu nói lên điều gì → chẩn đoán phân biệt → phương án, mỗi phương án nêu Làm gì / Vì sao (cơ chế) / Theo dõi gì.
+  const prompt = `You are an experienced orthodontist discussing a case with a colleague. Reason the way the textbook "Clinical Orthodontics" does (excerpts below): from each finding, to what it means, to the differential diagnosis, to the treatment options, giving for each option what to do, why (the mechanism) and what to watch for.
 
-Viết bằng tiếng Việt, thuật ngữ chuyên môn giữ tiếng Anh trong ngoặc khi cần. Dùng Markdown với các tiêu đề cấp ### theo đúng thứ tự:
-### Nhận định
-### Chẩn đoán phân biệt
-### Phương án điều trị
-### Cần kiểm tra thêm trước khi chốt
+Write in English. Use Markdown with these level-3 headings, in this order:
+### Assessment
+### Differential diagnosis
+### Treatment options
+### What to check before deciding
 
-Quy tắc: chỉ dựa trên dữ liệu bệnh án; điều gì chưa có dữ liệu thì nói rõ là chưa biết và cần khám gì. Không bịa số liệu nghiên cứu hay tài liệu tham khảo. Khi dùng ý từ sách thì nhắc tên chương. Đây là hỗ trợ suy luận, không thay thế khám lâm sàng.
+Rules: work only from the record; where data is missing, say so and say what to examine. Do not invent study results or references. When you use an idea from the book, name the chapter. This supports clinical reasoning; it does not replace examining the patient.
 
-BỆNH ÁN
-Lý do đến khám: ${r.complaint || "(không ghi)"}
-${rec || "(chưa có dữ liệu)"}
-Ghi chú: ${r.notes || "(không)"}
+RECORD
+Chief complaint: ${r.complaint || "(not recorded)"}
+${rec || "(no findings yet)"}
+Notes: ${r.notes || "(none)"}
 
-GỢI Ý CỦA BỘ LUẬT (có thể sai, hãy kiểm tra lại)
-${eng || "(không có)"}
+RULE-BASED SUGGESTIONS (may be wrong; check them)
+${eng || "(none)"}
 
-TRÍCH ĐOẠN SÁCH
-${ctx || "(các chương liên quan chưa được viết)"}`;
+BOOK EXCERPTS
+${ctx || "(the linked chapters are not written yet)"}`;
   CS.aiBusy = true; CS.aiCtl = new AbortController(); CS.ai = ""; panel();
   const out = () => document.getElementById("caiout");
   try {
     const res = await sample(prompt, { modelTier: "complex", cache: false, signal: CS.aiCtl.signal, onText: ({ text }) => { CS.ai = text; const o = out(); if (o) o.innerHTML = R.chapter({ n: 0, markdown: text }, S.refs).html; } });
     CS.ai = res.text;
   } catch (er) {
-    if (er && er.code === "not_granted") { sample = null; toast("Chưa được cấp quyền dùng Claude cho trang này"); }
-    else if (er && er.code === "rate_limited") toast("Claude đang bận, thử lại sau ít phút");
-    else if (er && er.name !== "AbortError" && er.code !== "aborted") toast("Không phân tích được: " + (er.code || er.message || ""));
+    if (er && er.code === "not_granted") { sample = null; toast("Claude has not been allowed for this page"); }
+    else if (er && er.code === "rate_limited") toast("Claude is busy; try again in a few minutes");
+    else if (er && er.name !== "AbortError" && er.code !== "aborted") toast("Could not analyse: " + (er.code || er.message || ""));
     if (er && er.text) CS.ai = er.text;
   } finally { CS.aiBusy = false; CS.aiCtl = null; panel(); }
 }

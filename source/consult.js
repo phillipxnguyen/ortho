@@ -15,10 +15,10 @@
     { axis: "sag", id: "maxilla", type: "one", vi: "Xương hàm trên", en: "Maxilla", options: [o("retro", "Lùi", "Retrusive"), o("normal", "Bình thường", "Normal"), o("pro", "Nhô", "Protrusive")] },
     { axis: "sag", id: "mandible", type: "one", vi: "Xương hàm dưới", en: "Mandible", options: [o("retro", "Lùi", "Retrusive"), o("normal", "Bình thường", "Normal"), o("pro", "Nhô", "Protrusive")] },
     { axis: "sag", id: "molar", type: "one", vi: "Khớp cắn răng (Angle)", en: "Molar relationship", options: [o("I", "Hạng I", "Class I"), o("II1", "Hạng II/1", "Class II/1"), o("II2", "Hạng II/2", "Class II/2"), o("III", "Hạng III", "Class III")] },
-    { axis: "sag", id: "overjet", type: "num", vi: "Cắn chìa", en: "Overjet", unit: "mm", hint: "âm = cắn ngược" },
+    { axis: "sag", id: "overjet", type: "num", vi: "Cắn chìa", en: "Overjet", unit: "mm", hint: "negative = reverse overjet" },
     { axis: "sag", id: "crco", type: "one", vi: "Trượt CR–CO ra trước", en: "Anterior CR–CO shift", options: [o("yes", "Có", "Yes"), o("no", "Không", "No")] },
     { axis: "ver", id: "vertical", type: "one", vi: "Kiểu mặt chiều đứng", en: "Vertical pattern", options: [o("low", "Góc thấp", "Low angle"), o("normal", "Trung bình", "Normal"), o("high", "Góc cao", "High angle")] },
-    { axis: "ver", id: "overbite", type: "num", vi: "Cắn phủ", en: "Overbite", unit: "mm", hint: "âm = cắn hở" },
+    { axis: "ver", id: "overbite", type: "num", vi: "Cắn phủ", en: "Overbite", unit: "mm", hint: "negative = open bite" },
     { axis: "ver", id: "habit", type: "one", vi: "Thói quen (mút ngón, đẩy lưỡi)", en: "Habit", options: [o("yes", "Có", "Yes"), o("no", "Không", "No")] },
     { axis: "tra", id: "xbite", type: "one", vi: "Cắn chéo răng sau", en: "Posterior crossbite", options: [o("none", "Không", "None"), o("right", "Bên phải", "Right"), o("left", "Bên trái", "Left"), o("both", "Hai bên", "Bilateral")] },
     { axis: "tra", id: "shift", type: "one", vi: "Đường giữa: há thẳng, cắn chặt lệch?", en: "Midline centred open, shifted closed?", options: [o("yes", "Có (trượt)", "Yes (shift)"), o("no", "Không đổi", "No change")] },
@@ -201,7 +201,7 @@
 
   /* ---------- Engine ---------- */
   function analyse(r, lang) {
-    const L = lang === "en" ? "en" : "vi";
+    const L = lang === "vi" ? "vi" : "en";
     const hyps = RULES.map(f => { try { return f(r, L); } catch (e) { return null; } }).filter(Boolean).sort((a, b) => b.score - a.score);
     const flags = SAFETY.filter(s => is(r, s.id, "yes")).map(s => ({ ...s, text: s[L] }));
     const unsure = SAFETY.filter(s => !has(r, s.id)).map(s => s.id);
@@ -214,12 +214,14 @@
     const who = [has(r, "age") ? (L === "vi" ? `${r.age} tuổi` : `${r.age}-year-old`) : "", growth(r) ? valText("growth", { growth: growth(r) }, L).toLowerCase() : ""].filter(Boolean).join(", ");
     const top = hyps.filter(h => h.score >= .5).map(h => h.title);
     if (!top.length) return "";
-    return (L === "vi" ? `Bệnh nhân${who ? " " + who : ""}. Hướng chẩn đoán: ` : `Patient${who ? ", " + who : ""}. Working diagnosis: `) + top.join("; ") + ".";
+    if (L === "vi") return `Bệnh nhân${who ? " " + who : ""}. Hướng chẩn đoán: ` + top.join("; ") + ".";
+    const age = has(r, "age") ? `A ${r.age}-year-old patient` : "A patient", g = growth(r);
+    const gs = g === "done" ? ", growth finished" : g === "peak" ? ", at the pubertal growth peak" : g === "growing" ? ", still growing" : "";
+    return `${age}${gs}. Working diagnosis: ${top.join("; ").replace(/^./, c => c.toLowerCase())}.`;
   }
 
   /* A record turned into the book's case format (for a chapter draft) */
   function toBookCase(r, a, lang) {
-    const L = lang === "en" ? "en" : "vi";
     const rows = FIELDS.filter(f => has(r, f.id) && f.axis !== "safe").map(f => `> | ${f.en} | ${valText(f.id, r, "en")} |`).join("\n");
     return `> [!CASE] ${r.code || "Patient"}${has(r, "age") ? `, aged ${r.age}` : ""}: "${(r.complaint || "").replace(/"/g, "'")}"\n> ${r.notes ? r.notes.replace(/\n/g, " ") : ""}\n\n### Records\n\n> [!FINDINGS] What we found\n> | Record | Finding |\n> |---|---|\n${rows}\n\n### Analysis\n\n${a.hyps.slice(0, 3).map(h => `> [!ASK] Why ${h.title.toLowerCase()}?\n\n${h.support.join("; ")}.`).join("\n\n")}\n\n### Treatment\n\n${(a.hyps[0]?.options || []).map((op, i) => `> [!STAGE] ${i + 1} · ${op.what}\n> **Do:** \n>\n> **Why:** ${op.why}\n>\n> **Watch for:** `).join("\n\n")}\n`;
   }

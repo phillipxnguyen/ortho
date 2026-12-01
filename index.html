@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clinical Orthodontics</title>
 <meta name="description" content="A clinical orthodontics textbook from diagnosis to the last wire bend.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -42,7 +43,7 @@ a{color:var(--blue)}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
 header.top .in{display:flex;align-items:center;gap:16px;min-height:52px;max-width:1100px;margin:0 auto}
 .brand{font:600 18px/1 var(--text);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand svg{width:26px;height:26px;color:var(--pc)}
+.brand svg{width:28px;height:28px;flex:none}
 .progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;background:var(--pc);z-index:30;width:0;transition:width .1s linear}
 .top nav{margin-left:auto;display:flex;gap:18px}
 .top nav a{font:500 15px var(--head);color:var(--soft);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
@@ -209,12 +210,12 @@ footer{border-top:1px solid var(--rule);padding-block:20px 36px;font:14px var(--
 footer .in{max-width:1100px;margin:0 auto}
 @media(max-width:860px){.cover .in{grid-template-columns:minmax(0,1fr)}.cover .art{max-width:420px;width:100%;margin:0 auto;aspect-ratio:5/3.6}.parts{grid-template-columns:minmax(0,1fr)}.find input{flex:1 1 100%}}
 @media(max-width:980px){.chap{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
-@media(max-width:600px){.brand{font-size:16px;white-space:nowrap;gap:7px}.brand svg{width:22px;height:22px}.top nav{gap:12px}.top nav a{font-size:14px}.cover .art{margin-top:-8px}.text h2.sec{font-size:21px}body{font-size:16.5px}}
+@media(max-width:600px){.brand{font-size:16px;white-space:nowrap;gap:7px}.brand svg{width:24px;height:24px}.top nav{gap:12px}.top nav a{font-size:14px}.cover .art{margin-top:-8px}.text h2.sec{font-size:21px}body{font-size:16.5px}}
 </style>
 </head>
 <body>
 <header class="top gut"><div class="in">
-  <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7c0 11 4.6 19 11 19s11-8 11-19" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><rect x="4" y="11" width="4" height="3.4" rx=".8"/><rect x="7.6" y="18" width="4" height="3.4" rx=".8"/><rect x="14" y="22.4" width="4" height="3.4" rx=".8"/><rect x="20.4" y="18" width="4" height="3.4" rx=".8"/><rect x="24" y="11" width="4" height="3.4" rx=".8"/></g></svg>Clinical Orthodontics</a>
+  <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15233f"/><g fill="#f3f1ea"><rect x="11" y="10" width="10" height="12" rx="1.6"/><path d="M8.6 7.2h5.2a1 1 0 0 1 1 1v3.3H8.6a1 1 0 0 1-1-1V8.2a1 1 0 0 1 1-1z"/><path d="M18.2 7.2h5.2a1 1 0 0 1 1 1v2.3a1 1 0 0 1-1 1h-6.2V8.2a1 1 0 0 1 1-1z"/><path d="M7.6 21.5a1 1 0 0 1 1-1h6.2v3.3a1 1 0 0 1-1 1H8.6a1 1 0 0 1-1-1z"/><path d="M17.2 20.5h6.2a1 1 0 0 1 1 1v2.3a1 1 0 0 1-1 1h-5.2a1 1 0 0 1-1-1z"/></g><path d="M3 16h26" stroke="#15233f" stroke-width="3.6"/><path d="M3 16h26" stroke="#c9a45c" stroke-width="2" stroke-linecap="round"/></svg>Clinical Orthodontics</a>
   <nav><a href="#" data-nav="home">Contents</a><a href="#map" data-nav="map">Map</a><a href="#references" data-nav="refs">References</a></nav>
 </div></header>
 <div class="progress" id="progress" aria-hidden="true"></div>
