@@ -563,10 +563,10 @@ const C = window.OrthoConsult;
 const CS = { rec: { code: "", complaint: "", notes: "" }, id: null, list: [], open: { base: true, sag: true }, ai: "", aiBusy: false, aiCtl: null, bookMd: "", listLoaded: false, confirmDel: false };
 try { const d = JSON.parse(localStorage.getItem("ortholib.consult") || "null"); if (d && d.rec) { CS.rec = d.rec; CS.id = d.id || null; } } catch (e) {}
 const saveDraft = () => { try { localStorage.setItem("ortholib.consult", JSON.stringify({ rec: CS.rec, id: CS.id })); } catch (e) {} };
-const casesCol = () => db && me ? db.collection("data/users/" + me + "/cases") : null;
+const casesCol = () => db && me ? db.collection("data/users/" + me) : null; // private per user; case documents are "case-…"
 async function loadCases() {
   const col = casesCol(); if (!col) { CS.listLoaded = true; return; }
-  try { const s = await col.get(); CS.list = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.updated || "").localeCompare(a.updated || "")); } catch (e) { CS.list = []; }
+  try { const s = await col.get(); CS.list = s.docs.filter(d => d.id.startsWith("case-")).map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.updated || "").localeCompare(a.updated || "")); } catch (e) { CS.list = []; }
   CS.listLoaded = true; if (S.view === "consult") consultView();
 }
 function chapterLink(l) {
@@ -619,7 +619,7 @@ function consultView() {
   $("csave").onclick = async () => {
     const col = casesCol(); if (!col) return;
     if (!CS.rec.code) { toast("Nhập mã bệnh nhân trước khi lưu"); $("ccode").focus(); return; }
-    const id = CS.id || ("k" + Date.now().toString(36));
+    const id = CS.id || ("case-" + Date.now().toString(36));
     const doc = { rec: CS.rec, ai: CS.ai || "", updated: now() };
     try { await col.doc(id).set(doc); CS.id = id; saveDraft(); const i = CS.list.findIndex(x => x.id === id); if (i >= 0) CS.list[i] = { id, ...doc }; else CS.list.unshift({ id, ...doc }); toast("Đã lưu bệnh án"); consultView(); }
     catch (er) { toast("Không lưu được: " + (er && er.code || "")); }
