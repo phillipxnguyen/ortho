@@ -34,6 +34,7 @@ def main(src, out):
         json.dump(lib, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
     shutil.copyfile(os.path.join(here, "render.js"), os.path.join(out, "render.js"))
+    shutil.copyfile(os.path.join(here, "consult.js"), os.path.join(out, "consult.js"))
     st = {}
     for c in lib["chapters"]: st[c.get("status", "planned")] = st.get(c.get("status", "planned"), 0) + 1
     print(f"{len(lib['chapters'])} chapters ({', '.join(f'{v} {k}' for k, v in st.items())}), {written} with text, {len(lib.get('refs', []))} references")

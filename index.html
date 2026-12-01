@@ -206,6 +206,52 @@ pre.code{overflow-x:auto;background:var(--tint);padding:12px;font:14px/1.5 ui-mo
 .ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .ptabs button{font:500 14px var(--head);border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:5px 10px;border-radius:5px;cursor:pointer}
 .ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* case record */
+.cons{max-width:1100px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;padding-block:32px 80px}
+.cons h1{font:700 34px/1.2 var(--text);margin:0 0 6px}
+.cons .lede{font:15px/1.5 var(--head);color:var(--soft);margin:0 0 12px}
+.cbtn{font:600 14px var(--head);padding:7px 12px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.cbtn.pri{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.cbtn.dng{color:#b3261e;border-color:#b3261e}
+.cbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.cbar select,.cform input[type=text],.cform textarea,.crow input[type=number]{font:16px var(--head);border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);padding:7px 10px}
+.cform{display:flex;flex-direction:column;gap:10px}
+.cform .two{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px}
+.cform label{display:flex;flex-direction:column;gap:4px;font:600 13px var(--head);color:var(--soft)}
+.cform textarea{min-height:80px;font:15px/1.5 var(--text)}
+.cax{border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.cax>summary{cursor:pointer;font:700 15px var(--head);display:flex;gap:8px;align-items:baseline;list-style:none}
+.cax>summary::-webkit-details-marker{display:none}
+.cax>summary .n{font:500 12px var(--head);color:var(--soft);margin-left:auto}
+.crow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+.crow:first-of-type{border-top:0}
+.crow .lb{font:500 14px var(--head)}
+.crow input[type=number]{width:110px;padding:5px 8px}
+.crow .u{font:13px var(--head);color:var(--soft);margin-left:6px}
+.chipset{display:flex;gap:4px;flex-wrap:wrap}
+.chip{font:500 13px var(--head);border:1px solid var(--rule);background:var(--bg);border-radius:99px;padding:4px 10px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+.cpanel{position:sticky;top:calc(70px + env(safe-area-inset-top,0px));max-height:calc(100vh - 86px);overflow:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px}
+.csum{font:600 17px/1.45 var(--text);background:var(--tint);border-left:3px solid var(--gold);padding:12px 14px}
+.cempty{color:var(--soft);font:15px var(--head);border:1px dashed var(--rule);border-radius:8px;padding:16px}
+.casks,.hyp{border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.casks h3{font:700 15px var(--head);margin:0 0 2px}
+.casks .crow{grid-template-columns:minmax(0,12em) minmax(0,1fr)}
+.cnote{font:13px/1.45 var(--head);color:var(--soft);margin:0}
+.hyp .top{display:flex;gap:10px;align-items:baseline}
+.hyp .top h3{flex:1;margin:0;font:700 16px/1.3 var(--head)}
+.hyp .sc{font:600 12px var(--head);color:var(--soft)}
+.hyp .bar{height:4px;background:var(--tint);border-radius:9px;margin:6px 0 8px;overflow:hidden}
+.hyp .bar i{display:block;height:100%;background:var(--gold)}
+.hyp .sup{font:13.5px/1.45 var(--head);color:var(--soft);margin:0 0 8px}
+.opt{border-top:1px solid var(--rule);padding:8px 0 4px}
+.opt b{display:block;font:600 14.5px/1.4 var(--head)}
+.opt p{margin:3px 0 4px;font:14.5px/1.55 var(--text)}
+.opt a{font:600 13px var(--head)}
+.csafe{border:1px solid var(--rule);border-left:3px solid #b3261e;border-radius:6px;padding:10px 12px;font:14px/1.6 var(--head)}
+.cconfirm{background:var(--tint);border-radius:8px;padding:10px 12px;font:14px var(--head);display:flex;flex-direction:column;gap:8px}
+@media(max-width:1000px){.cons{grid-template-columns:minmax(0,1fr)}.cpanel{position:static;max-height:none}}
+@media(max-width:600px){.crow,.casks .crow{grid-template-columns:minmax(0,1fr)}.cform .two{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--rule);padding-block:20px 36px;font:14px var(--head);color:var(--soft)}
 footer .in{max-width:1100px;margin:0 auto}
 @media(max-width:860px){.cover .in{grid-template-columns:minmax(0,1fr)}.cover .art{max-width:420px;width:100%;margin:0 auto;aspect-ratio:5/3.6}.parts{grid-template-columns:minmax(0,1fr)}.find input{flex:1 1 100%}}
@@ -216,12 +262,13 @@ footer .in{max-width:1100px;margin:0 auto}
 <body>
 <header class="top gut"><div class="in">
   <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15233f"/><path d="M16 9.5c-2.6-1.6-6-2.2-9.5-1.7v14.6c3.5-.5 6.9.1 9.5 1.7 2.6-1.6 6-2.2 9.5-1.7V7.8C22 7.3 18.6 7.9 16 9.5z" fill="none" stroke="#f3f1ea" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 9.5v14.6" stroke="#f3f1ea" stroke-width="1.2"/><path d="M8.5 13.5 Q16 19.5 23.5 13.5" fill="none" stroke="#c9a45c" stroke-width="1.6" stroke-linecap="round"/></svg>Clinical Orthodontics</a>
-  <nav><a href="#" data-nav="home">Contents</a><a href="#map" data-nav="map">Map</a><a href="#references" data-nav="refs">References</a></nav>
+  <nav><a href="#" data-nav="home">Contents</a><a href="#map" data-nav="map">Map</a><a href="#case" data-nav="case">Case record</a><a href="#references" data-nav="refs">References</a></nav>
 </div></header>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <main id="app" class="gut"><p class="empty">Loading the book…</p></main>
 <footer class="gut"><div class="in">Clinical content is for professional education and follows published guidance; it is not treatment advice for a particular patient.</div></footer>
 <script src="render.js"></script>
+<script src="consult.js"></script>
 <script src="data.js"></script>
 <script>
 {
@@ -326,6 +373,7 @@ function chapter(n) {
   </div>`;
   spy();
   draw();
+  if (pendingSec) { const t = document.getElementById(pendingSec); pendingSec = null; if (t) setTimeout(() => t.scrollIntoView(), 50); }
 }
 
 /* Diagrams: Mermaid is loaded only when a page has one */
@@ -376,6 +424,102 @@ function spy() {
   document.querySelectorAll(".text h2.sec[id], .text section.planned[id]").forEach(h => spyObs.observe(h));
 }
 
+
+/* ---------- case record: diagnosis-first, linked to the book; stored only in this browser ---------- */
+const CO = window.OrthoConsult;
+const KS = "ortho.cases";
+const blank = () => ({ code: "", complaint: "", notes: "" });
+const CR = { rec: blank(), id: null, open: { base: true, sag: true }, confirm: false };
+const readCases = () => { try { return JSON.parse(localStorage.getItem(KS) || "[]"); } catch (e) { return []; } };
+const writeCases = l => { try { localStorage.setItem(KS, JSON.stringify(l)); return true; } catch (e) { return false; } };
+try { const d = JSON.parse(localStorage.getItem(KS + ".draft") || "null"); if (d && d.rec) { CR.rec = d.rec; CR.id = d.id || null; } } catch (e) {}
+const saveDraftCR = () => { try { localStorage.setItem(KS + ".draft", JSON.stringify({ rec: CR.rec, id: CR.id })); } catch (e) {} };
+let pendingSec = null;
+function chLink(l) {
+  const c = chapters.find(x => x.id === l.ch); if (!c) return "";
+  const sec = l.sec ? `s${c.n}-${l.sec}` : "";
+  return `<a href="#ch-${c.n}" data-sec="${sec}">Chapter ${c.n}: ${esc(c.title)}${l.label ? " · " + esc(l.label) : ""} →</a>`;
+}
+function ctl(f, r) {
+  if (f.type === "num") return `<div><input type="number" step="any" data-f="${f.id}" value="${esc(r[f.id] ?? "")}" aria-label="${esc(f.en)}"><span class="u">${esc(f.unit === "y" ? "years" : f.unit)}${f.hint ? " · " + esc(f.hint) : ""}</span></div>`;
+  return `<div class="chipset">${f.options.map(o => `<button class="chip" data-f="${f.id}" data-v="${esc(o.v)}" aria-pressed="${r[f.id] === o.v}">${esc(o.en)}</button>`).join("")}</div>`;
+}
+const rowCR = (f, r) => `<div class="crow"><span class="lb">${esc(f.en)}</span>${ctl(f, r)}</div>`;
+const filled = (r, k) => r[k] !== undefined && r[k] !== "";
+function caseRecord() {
+  document.title = "Case record · " + B.meta.title;
+  document.body.removeAttribute("data-part");
+  const r = CR.rec, list = readCases();
+  app.innerHTML = `<div class="cons">
+    <section>
+      <h1>Case record</h1>
+      <p class="lede">Record your impressions first, measurements if you have them. The panel updates as you go: the likely diagnoses and the findings behind them, the differential questions still open, a safety net, and treatment options with their reasons, each linked to the chapter that teaches it. Records stay in this browser only; nothing is sent anywhere. Use a patient code, not a name.</p>
+      <div class="cbar">
+        <select id="cpick" aria-label="Saved records"><option value="">${list.length ? "Open a saved record…" : "No saved records yet"}</option>${list.map(c => `<option value="${esc(c.id)}"${c.id === CR.id ? " selected" : ""}>${esc(c.rec.code || "(no code)")} · ${esc((c.updated || "").slice(0, 10))}</option>`).join("")}</select>
+        <button class="cbtn" id="cnew">New</button>
+        <button class="cbtn pri" id="csave">Save</button>
+        ${CR.id ? `<button class="cbtn dng" id="cdel">Delete…</button>` : ""}
+      </div>
+      <div id="cdelwrap"></div>
+      <div class="cform">
+        <div class="two"><label>Patient code<input type="text" id="ccode" value="${esc(r.code || "")}" placeholder="e.g. 2026-031"></label><label>Chief complaint<input type="text" id="ccomp" value="${esc(r.complaint || "")}" placeholder="In the patient&#39;s words"></label></div>
+        ${CO.AXES.map(ax => { const fs = CO.FIELDS.filter(f => f.axis === ax.id); const n = fs.filter(f => filled(r, f.id)).length;
+          return `<details class="cax" data-ax="${ax.id}"${CR.open[ax.id] || n ? " open" : ""}><summary>${esc(ax.en)}<span class="n">${n}/${fs.length}</span></summary>${fs.map(f => rowCR(f, r)).join("")}</details>`; }).join("")}
+        <label>Clinical notes<textarea id="cnotes" placeholder="Anything without a field of its own">${esc(r.notes || "")}</textarea></label>
+      </div>
+    </section>
+    <aside class="cpanel" id="cpanel"></aside>
+  </div>`;
+  const $ = id => document.getElementById(id), form = app.querySelector(".cform");
+  form.addEventListener("click", e => { const b = e.target.closest(".chip[data-f]"); if (!b) return; e.preventDefault(); setVal(b.dataset.f, CR.rec[b.dataset.f] === b.dataset.v ? "" : b.dataset.v); });
+  form.addEventListener("input", e => { const i = e.target.closest("input[data-f]"); if (i) setVal(i.dataset.f, i.value === "" ? "" : Number(i.value), i); });
+  form.addEventListener("toggle", e => { const d = e.target.closest("details[data-ax]"); if (d) CR.open[d.dataset.ax] = d.open; }, true);
+  $("ccode").oninput = e => { CR.rec.code = e.target.value; saveDraftCR(); };
+  $("ccomp").oninput = e => { CR.rec.complaint = e.target.value; saveDraftCR(); };
+  $("cnotes").oninput = e => { CR.rec.notes = e.target.value; saveDraftCR(); };
+  $("cnew").onclick = () => { CR.rec = blank(); CR.id = null; saveDraftCR(); caseRecord(); };
+  $("cpick").onchange = e => { const c = readCases().find(x => x.id === e.target.value); if (c) { CR.rec = JSON.parse(JSON.stringify(c.rec)); CR.id = c.id; saveDraftCR(); caseRecord(); } };
+  $("csave").onclick = () => {
+    if (!CR.rec.code) { $("ccode").focus(); $("ccode").placeholder = "Enter a patient code to save"; return; }
+    const l = readCases(), id = CR.id || "case-" + Date.now().toString(36), doc = { id, rec: CR.rec, updated: new Date().toISOString() };
+    const i = l.findIndex(x => x.id === id); if (i >= 0) l[i] = doc; else l.unshift(doc);
+    if (writeCases(l)) { CR.id = id; saveDraftCR(); caseRecord(); }
+  };
+  if (CR.id) $("cdel").onclick = () => {
+    $("cdelwrap").innerHTML = `<div class="cconfirm"><b>Delete record ${esc(CR.rec.code || "")} from this browser?</b><div class="cbar" style="margin:0"><button class="cbtn dng" id="cdy">Delete</button><button class="cbtn" id="cdn">Keep it</button></div></div>`;
+    $("cdn").onclick = () => { $("cdelwrap").innerHTML = ""; };
+    $("cdy").onclick = () => { writeCases(readCases().filter(x => x.id !== CR.id)); CR.rec = blank(); CR.id = null; saveDraftCR(); caseRecord(); };
+  };
+  panelCR();
+}
+function setVal(k, v, srcInput) {
+  CR.rec[k] = v; saveDraftCR();
+  const f = CO.fieldById[k], form = app.querySelector(".cform");
+  if (f.type === "num") { const i = form.querySelector(`input[data-f="${k}"]`); if (i && i !== srcInput) i.value = v ?? ""; }
+  else form.querySelectorAll(`.chip[data-f="${k}"]`).forEach(x => x.setAttribute("aria-pressed", CR.rec[k] === x.dataset.v));
+  const d = form.querySelector(`details[data-ax="${f.axis}"]`); if (d) { d.open = true; const fs = CO.FIELDS.filter(x => x.axis === f.axis); d.querySelector(".n").textContent = fs.filter(x => filled(CR.rec, x.id)).length + "/" + fs.length; }
+  panelCR(srcInput && srcInput.closest("#cpanel") ? k : null);
+}
+function panelCR(keepFocus) {
+  const el = document.getElementById("cpanel"); if (!el) return;
+  const r = CR.rec, a = CO.analyse(r, "en"), asks = a.asks.slice(0, 6).map(k => CO.fieldById[k]).filter(Boolean);
+  el.innerHTML = `
+    ${a.summary ? `<div class="csum">${esc(a.summary)}</div>` : `<div class="cempty">Start with the most striking finding: skeletal pattern, overjet, a crossbite, a scissor bite, an occlusal cant…</div>`}
+    ${asks.length ? `<div class="casks"><h3>To tell them apart, check</h3><p class="cnote">Only the questions that could change the diagnosis or the plan.</p>${asks.map(f => rowCR(f, r)).join("")}</div>` : ""}
+    ${a.flags.length ? `<div class="csafe"><b>Safety net</b><br>${a.flags.map(f => `${esc(f.text)} ${chLink(f.link)}`).join("<br>")}</div>` : ""}
+    ${a.hyps.length && a.unsure.length ? `<p class="cnote">Safety net not yet asked: ${a.unsure.map(k => esc(CO.fieldById[k].en)).join(", ")}.</p>` : ""}
+    ${a.hyps.map(h => `<div class="hyp"><div class="top"><h3>${esc(h.title)}</h3><span class="sc">${Math.round(h.score * 100)}%</span></div><div class="bar"><i style="width:${Math.round(h.score * 100)}%"></i></div>
+      ${h.support.length ? `<p class="sup">Based on: ${esc(h.support.join("; "))}</p>` : ""}
+      ${h.options.map(op => `<div class="opt"><b>${esc(op.what)}</b>${op.why ? `<p>${esc(op.why)}</p>` : ""}${op.link ? chLink(op.link) : ""}</div>`).join("")}</div>`).join("")}
+    ${a.hyps.length ? `<p class="cnote">Suggestions follow simple rules drawn from the book; they support clinical reasoning and do not replace examining the patient.</p>` : ""}`;
+  el.onclick = e => {
+    const b = e.target.closest(".chip[data-f]"); if (b) { setVal(b.dataset.f, CR.rec[b.dataset.f] === b.dataset.v ? "" : b.dataset.v); return; }
+    const l = e.target.closest("a[data-sec]"); if (l && l.dataset.sec) pendingSec = l.dataset.sec;
+  };
+  el.oninput = e => { const i = e.target.closest("input[data-f]"); if (i) { CR.rec[i.dataset.f] = i.value === "" ? "" : Number(i.value); saveDraftCR(); const fi = app.querySelector(`.cform input[data-f="${i.dataset.f}"]`); if (fi) fi.value = i.value; } };
+  el.onchange = e => { const i = e.target.closest("input[data-f]"); if (i) panelCR(); };
+}
+
 function route() {
   const h = location.hash.slice(1);
   let m;
@@ -383,8 +527,9 @@ function route() {
   if ((m = h.match(/^ch-(\d+)$/))) { chapter(+m[1]); document.body.dataset.view = "ch-" + m[1]; }
   else if (h === "references") { references(); document.body.dataset.view = "refs"; }
   else if (h === "map") { bookMap(); document.body.dataset.view = "map"; }
+  else if (h === "case") { caseRecord(); document.body.dataset.view = "case"; }
   else { home(); document.body.dataset.view = "home"; }
-  document.querySelectorAll(".top nav a").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === (["refs", "home", "map"].includes(document.body.dataset.view) ? document.body.dataset.view : "")));
+  document.querySelectorAll(".top nav a").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === (["refs", "home", "map", "case"].includes(document.body.dataset.view) ? document.body.dataset.view : "")));
   if (prevView !== document.body.dataset.view) window.scrollTo(0, 0);
 }
 addEventListener("hashchange", route);

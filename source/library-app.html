@@ -252,7 +252,7 @@ pre.guide{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;backgr
     <button data-view="outline">Outline</button>
     <button data-view="chapter">Chapter</button>
     <button data-view="map">Map</button>
-    <button data-view="consult">Cases</button>
+    <button data-view="consult">Case record</button>
     <button data-view="refs">References</button>
     <button data-view="export">Export</button>
   </nav>
@@ -583,7 +583,7 @@ function consultView() {
   const r = CS.rec;
   app.innerHTML = `<div class="cons">
     <section>
-      <h1>Case consult</h1>
+      <h1>Case record</h1>
       <p class="privacy">Record your impressions first and measurements if you have them. The panel updates as you go: likely diagnoses, the differential questions still open, treatment options and the chapters that teach them. Use a patient code, not a name; records are saved privately to your account.</p>
       <div class="cbar">
         <select id="cpick" aria-label="Saved records"><option value="">${CS.list.length ? "Open a saved record…" : "No saved records yet"}</option>${CS.list.map(c => `<option value="${esc(c.id)}"${c.id === CS.id ? " selected" : ""}>${esc(c.rec?.code || "(no code)")} · ${esc((c.updated || "").slice(0, 10))}</option>`).join("")}</select>
