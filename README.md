@@ -37,6 +37,10 @@ The outline is complete: 10 parts and 57 chapters. Written so far (drafts): chap
 
 The site has a **Case record** page: the same diagnosis-first engine as the Library, running in the browser. Records are kept only in that browser and never sent anywhere. Each suggested option links to the section of the chapter that teaches it.
 
+## From the clinic record
+
+The clinic's own record app (used to write the record and export it as PowerPoint and Word) can carry the book's decision support: `source/make_clinic.py` adds a "Decision support" button that reads the record being written and shows the likely diagnoses, the questions still open, the safety net and the options, linked to the book. It also exports an anonymised case (structured clinical fields only, age instead of birth date; no identity, free text or photos) that the Case record page and the Library import. Both also import the clinic app's own backup file and leave out the identity on the way in. One record, written once, serves the clinic, the decision support and the book.
+
 ## Case consult (in the Library)
 
 The Library app has a **Cases** view for clinicians. It works diagnosis-first: enter the striking findings (and measurements if you have them); the panel beside the record updates as you go with the likely diagnoses and the findings behind each, only the differential questions that could still change the diagnosis or the plan (answerable in place), a safety net (TMJ, periodontium, medical history, root resorption), and treatment options with their reasons, each linked to the chapter and case in the book that teaches it. "Analyse" asks Claude to reason over the record and the linked chapters in the book's style. Records use a patient code, are saved privately per account, and can be turned into a case draft for a chapter.

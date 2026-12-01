@@ -459,7 +459,9 @@ function caseRecord() {
         <button class="cbtn" id="cnew">New</button>
         <button class="cbtn pri" id="csave">Save</button>
         ${CR.id ? `<button class="cbtn dng" id="cdel">Delete…</button>` : ""}
+        <button class="cbtn" id="cimp" title="A case exported from the clinic record app, or that app's own backup (.json)">Import…</button><input type="file" id="cimpf" accept=".json,application/json" hidden>
       </div>
+      <p class="cnote" id="cimpmsg"></p>
       <div id="cdelwrap"></div>
       <div class="cform">
         <div class="two"><label>Patient code<input type="text" id="ccode" value="${esc(r.code || "")}" placeholder="e.g. 2026-031"></label><label>Chief complaint<input type="text" id="ccomp" value="${esc(r.complaint || "")}" placeholder="In the patient&#39;s words"></label></div>
@@ -478,6 +480,12 @@ function caseRecord() {
   $("ccomp").oninput = e => { CR.rec.complaint = e.target.value; saveDraftCR(); };
   $("cnotes").oninput = e => { CR.rec.notes = e.target.value; saveDraftCR(); };
   $("cnew").onclick = () => { CR.rec = blank(); CR.id = null; saveDraftCR(); caseRecord(); };
+  $("cimp").onclick = () => $("cimpf").click();
+  $("cimpf").onchange = async e => {
+    const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+    try { const x = CO.importAny(JSON.parse(await file.text())); CR.rec = Object.assign(blank(), x.rec); CR.id = null; saveDraftCR(); caseRecord(); document.getElementById("cimpmsg").textContent = `Imported from ${x.from}. Check the findings, then add a patient code to save.`; }
+    catch (er) { document.getElementById("cimpmsg").textContent = "That file is not a case record."; }
+  };
   $("cpick").onchange = e => { const c = readCases().find(x => x.id === e.target.value); if (c) { CR.rec = JSON.parse(JSON.stringify(c.rec)); CR.id = c.id; saveDraftCR(); caseRecord(); } };
   $("csave").onclick = () => {
     if (!CR.rec.code) { $("ccode").focus(); $("ccode").placeholder = "Enter a patient code to save"; return; }

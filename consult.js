@@ -20,14 +20,17 @@
     { axis: "ver", id: "vertical", type: "one", vi: "Kiểu mặt chiều đứng", en: "Vertical pattern", options: [o("low", "Góc thấp", "Low angle"), o("normal", "Trung bình", "Normal"), o("high", "Góc cao", "High angle")] },
     { axis: "ver", id: "overbite", type: "num", vi: "Cắn phủ", en: "Overbite", unit: "mm", hint: "negative = open bite" },
     { axis: "ver", id: "habit", type: "one", vi: "Thói quen (mút ngón, đẩy lưỡi)", en: "Habit", options: [o("yes", "Có", "Yes"), o("no", "Không", "No")] },
-    { axis: "tra", id: "xbite", type: "one", vi: "Cắn chéo răng sau", en: "Posterior crossbite", options: [o("none", "Không", "None"), o("right", "Bên phải", "Right"), o("left", "Bên trái", "Left"), o("both", "Hai bên", "Bilateral")] },
+    { axis: "tra", id: "xbite", type: "one", vi: "Cắn chéo răng sau", en: "Posterior crossbite", options: [o("none", "Không", "None"), o("right", "Bên phải", "Right"), o("left", "Bên trái", "Left"), o("both", "Hai bên", "Bilateral"), o("unsp", "Có, chưa ghi bên", "Yes, side not recorded")] },
     { axis: "tra", id: "shift", type: "one", vi: "Đường giữa: há thẳng, cắn chặt lệch?", en: "Midline centred open, shifted closed?", options: [o("yes", "Có (trượt)", "Yes (shift)"), o("no", "Không đổi", "No change")] },
     { axis: "tra", id: "scissor", type: "one", vi: "Cắn kéo (scissor bite)", en: "Scissor bite", options: [o("none", "Không", "None"), o("molar", "Một răng cối", "One molar"), o("segment", "Cả nhóm răng sau", "Whole segment")] },
+    { axis: "tra", id: "cantSeen", type: "one", vi: "Nghiêng mặt phẳng cắn (nhìn thấy)", en: "Occlusal cant seen", options: [o("no", "Không", "None"), o("right", "Bên phải cao hơn", "Right side higher"), o("left", "Bên trái cao hơn", "Left side higher")] },
     { axis: "tra", id: "cant", type: "num", vi: "Nghiêng mặt phẳng cắn", en: "Occlusal cant", unit: "°" },
+    { axis: "tra", id: "chinSeen", type: "one", vi: "Cằm lệch (nhìn thấy)", en: "Chin deviation seen", options: [o("no", "Không", "No"), o("right", "Lệch phải", "To the right"), o("left", "Lệch trái", "To the left")] },
     { axis: "tra", id: "chin", type: "num", vi: "Lệch cằm", en: "Chin deviation", unit: "mm" },
     { axis: "tra", id: "mandAsym", type: "one", vi: "Hàm dưới bất cân xứng (PA/CBCT)", en: "Mandible asymmetric (PA/CBCT)", options: [o("yes", "Có", "Yes"), o("no", "Không", "No")] },
     { axis: "tra", id: "progress", type: "one", vi: "Bất cân xứng đang tiến triển", en: "Asymmetry progressing", options: [o("yes", "Có", "Yes"), o("no", "Không", "No")] },
     { axis: "tra", id: "overerupt", type: "one", vi: "Răng trồi bên thấp / răng mất đối diện", en: "Over-erupted teeth on the low side", options: [o("yes", "Có", "Yes"), o("no", "Không", "No")] },
+    { axis: "den", id: "crowdGrade", type: "one", vi: "Mức chen chúc", en: "Crowding", options: [o("none", "Không", "None"), o("mild", "Nhẹ", "Mild"), o("moderate", "Trung bình", "Moderate"), o("severe", "Nặng", "Severe")] },
     { axis: "den", id: "crowdU", type: "num", vi: "Chen chúc hàm trên", en: "Upper crowding", unit: "mm" },
     { axis: "den", id: "crowdL", type: "num", vi: "Chen chúc hàm dưới", en: "Lower crowding", unit: "mm" },
     { axis: "den", id: "spacing", type: "one", vi: "Thưa / khe giữa", en: "Spacing", options: [o("yes", "Có", "Yes"), o("no", "Không", "No")] },
@@ -79,9 +82,9 @@
      Links are { ch: chapter id, sec?: section index (1-based), label } so they survive renumbering. */
   const RULES = [
     function functionalShift(r, L) {
-      const uni = is(r, "xbite", "right") || is(r, "xbite", "left");
+      const uni = is(r, "xbite", "right") || is(r, "xbite", "left") || is(r, "xbite", "unsp");
       if (!uni) return null;
-      const sup = [ev("xbite", r, L)]; let s = .45; const ask = [];
+      const sup = [ev("xbite", r, L)]; let s = is(r, "xbite", "unsp") ? .35 : .45; const ask = is(r, "xbite", "unsp") ? ["xbite"] : [];
       if (is(r, "shift", "yes")) { s = .9; sup.push(ev("shift", r, L)); }
       else if (is(r, "shift", "no")) s = .2; else ask.push("shift");
       if (!has(r, "age") && !has(r, "growth")) ask.push("age");
@@ -91,22 +94,27 @@
       return { id: "shift", title: L === "vi" ? "Cắn chéo răng sau chức năng, trượt hàm dưới sang bên" : "Functional posterior crossbite with mandibular lateral displacement", score: s, support: sup, ask, options: opts, links: [{ ch: "c20b", sec: 2, label: "Case 1" }, { ch: "c16" }] };
     },
     function dentalCant(r, L) {
-      const c = num(r, "cant"); if (c == null || Math.abs(c) < 1.5) return null;
-      let s = .4; const sup = [ev("cant", r, L) + ` (≈ ${cantMm(c)} mm ${L === "vi" ? "ở răng cối lớn 1" : "at the first molars"})`]; const ask = [];
+      const c = num(r, "cant"), seen = has(r, "cantSeen") && !is(r, "cantSeen", "no");
+      if ((c == null || Math.abs(c) < 1.5) && !(c == null && seen)) return null;
+      let s = c == null ? .3 : .4; const ask = [];
+      const sup = [c != null ? ev("cant", r, L) + ` (≈ ${cantMm(c)} mm ${L === "vi" ? "ở răng cối lớn 1" : "at the first molars"})` : ev("cantSeen", r, L)];
+      if (c == null) ask.push("cant");
       if (is(r, "mandAsym", "no")) { s += .25; sup.push(ev("mandAsym", r, L)); } else if (is(r, "mandAsym", "yes")) s -= .3; else ask.push("mandAsym");
       if (is(r, "overerupt", "yes")) { s += .25; sup.push(ev("overerupt", r, L)); } else if (!has(r, "overerupt")) ask.push("overerupt");
       if (num(r, "chin") > 3) s -= .2; else if (!has(r, "chin")) ask.push("chin");
       if (!has(r, "shift")) ask.push("shift");
-      const mm = cantMm(c), opts = [{ what: L === "vi" ? "Lún nhóm răng sau bên thấp bằng minivis má + khẩu cái, giữ hàm đối diện" : "Intrude the low posterior segment against buccal and palatal miniscrews; hold the opposing teeth", why: L === "vi" ? `Dây cung và thun chỉ chuyển độ nghiêng từ chỗ này sang chỗ khác; muốn nâng một bên mà bên kia không hạ thì cần neo ngoài cung răng. Lực từ hai phía đi qua tâm cản của nhóm răng nên răng lún mà không nghiêng ra má. Cần ≈ ${mm} mm; các báo cáo đạt khoảng 3 mm.` : `Archwires and elastics move a cant around the mouth; lifting one side without dropping the other needs anchorage outside the dentition. Pulling from both sides keeps the force through the segment's centre of resistance. About ${mm} mm is needed; reports achieved about 3 mm.`, link: { ch: "c20b", sec: 3, label: "Case 2" } }];
-      if (mm > 4) opts.push({ what: L === "vi" ? "Cân nhắc giới hạn: > 4 mm vượt mức lún thường đạt được" : "Check the limit: more than about 4 mm is beyond the intrusion usually achieved", why: L === "vi" ? "Nếu phần lớn độ nghiêng nằm ở xương, xem xét phẫu thuật." : "If most of the cant is in the bone, consider surgery.", link: { ch: "c20b", sec: 4, label: "Case 3" } });
+      const mm = c == null ? null : cantMm(c), opts = [{ what: L === "vi" ? "Lún nhóm răng sau bên thấp bằng minivis má + khẩu cái, giữ hàm đối diện" : "Intrude the low posterior segment against buccal and palatal miniscrews; hold the opposing teeth", why: L === "vi" ? `Dây cung và thun chỉ chuyển độ nghiêng từ chỗ này sang chỗ khác; muốn nâng một bên mà bên kia không hạ thì cần neo ngoài cung răng. Lực từ hai phía đi qua tâm cản của nhóm răng nên răng lún mà không nghiêng ra má. ${mm == null ? "Đo độ nghiêng (độ hoặc mm) để biết lượng cần lún" : `Cần ≈ ${mm} mm`}; các báo cáo đạt khoảng 3 mm.` : `Archwires and elastics move a cant around the mouth; lifting one side without dropping the other needs anchorage outside the dentition. Pulling from both sides keeps the force through the segment's centre of resistance. ${mm == null ? "Measure the cant (degrees or mm) to know how much intrusion is needed" : `About ${mm} mm is needed`}; reports achieved about 3 mm.`, link: { ch: "c20b", sec: 3, label: "Case 2" } }];
+      if (mm != null && mm > 4) opts.push({ what: L === "vi" ? "Cân nhắc giới hạn: > 4 mm vượt mức lún thường đạt được" : "Check the limit: more than about 4 mm is beyond the intrusion usually achieved", why: L === "vi" ? "Nếu phần lớn độ nghiêng nằm ở xương, xem xét phẫu thuật." : "If most of the cant is in the bone, consider surgery.", link: { ch: "c20b", sec: 4, label: "Case 3" } });
       return { id: "dcant", title: L === "vi" ? "Nghiêng mặt phẳng cắn do răng (trồi răng)" : "Dental cant (over-eruption)", score: Math.max(.05, Math.min(1, s)), support: sup, ask, options: opts, links: [{ ch: "c20b", sec: 3, label: "Case 2" }] };
     },
     function skeletalAsym(r, L) {
       const c = num(r, "cant"), chin = num(r, "chin");
-      if (!is(r, "mandAsym", "yes") && !(chin != null && chin > 3)) return null;
+      const chinSeen = has(r, "chinSeen") && !is(r, "chinSeen", "no");
+      if (!is(r, "mandAsym", "yes") && !(chin != null && chin > 3) && !chinSeen) return null;
       let s = .5; const sup = []; const ask = [];
       if (is(r, "mandAsym", "yes")) { s += .25; sup.push(ev("mandAsym", r, L)); } else ask.push("mandAsym");
-      if (chin != null) sup.push(ev("chin", r, L));
+      if (chin != null) sup.push(ev("chin", r, L)); else if (chinSeen) { sup.push(ev("chinSeen", r, L)); s -= .15; }
+      if (has(r, "cantSeen") && !is(r, "cantSeen", "no") && c == null) sup.push(ev("cantSeen", r, L));
       if (c != null) { sup.push(ev("cant", r, L)); if (Math.abs(c) >= 4) s += .1; }
       if (is(r, "shift", "yes")) s -= .3; else if (!has(r, "shift")) ask.push("shift");
       if (!has(r, "progress")) ask.push("progress");
@@ -180,10 +188,13 @@
         options: [{ what: is(r, "vertical", "high") ? (L === "vi" ? "Ưu tiên lún răng cửa (cung tiện ích, cung lún)" : "Prefer incisor intrusion (utility or intrusion arch)") : (L === "vi" ? "Lún răng cửa và/hoặc làm trồi răng sau, dàn phẳng đường cong Spee" : "Incisor intrusion and/or posterior extrusion; level the curve of Spee"), why: L === "vi" ? "Ở mặt góc cao, làm trồi răng sau sẽ xoay hàm dưới mở ra và làm dài mặt thêm." : "In a high-angle face, extruding posterior teeth rotates the mandible open and lengthens the face.", link: { ch: "c15" } }], links: [{ ch: "c15" }] };
     },
     function crowding(r, L) {
-      const u = num(r, "crowdU") || 0, l = num(r, "crowdL") || 0; const m = Math.max(u, l); if (m <= 0) return null;
-      const sup = ["crowdU", "crowdL", "lips"].filter(k => has(r, k)).map(k => ev(k, r, L)); const ask = has(r, "lips") ? [] : ["lips"];
-      const ext = m > 7 || is(r, "lips", "pro");
-      return { id: "crowd", title: L === "vi" ? "Chen chúc" : "Crowding", score: .5 + Math.min(.4, m / 20), support: sup, ask,
+      const u = num(r, "crowdU") || 0, l = num(r, "crowdL") || 0; const m = Math.max(u, l);
+      const g = r.crowdGrade; if (m <= 0 && (!g || g === "none")) return null;
+      const sup = ["crowdGrade", "crowdU", "crowdL", "lips"].filter(k => has(r, k) && !(k === "crowdGrade" && m > 0)).map(k => ev(k, r, L)); const ask = has(r, "lips") ? [] : ["lips"];
+      if (m <= 0) ask.push("crowdU", "crowdL");
+      const ext = m > 7 || g === "severe" || is(r, "lips", "pro");
+      const sev = m > 0 ? m : { mild: 2, moderate: 5, severe: 8 }[g] || 0;
+      return { id: "crowd", title: L === "vi" ? "Chen chúc" : "Crowding", score: .5 + Math.min(.4, sev / 20), support: sup, ask,
         options: [{ what: ext ? (L === "vi" ? "Cân nhắc nhổ răng (môi nhô hoặc thiếu khoảng nhiều)" : "Consider extractions (protrusive lips or large deficiency)") : (L === "vi" ? "Không nhổ: nong, mài kẽ, ngả nhẹ răng cửa" : "Non-extraction: expansion, IPR, slight proclination"), why: L === "vi" ? "Quyết định nhổ hay không phụ thuộc vào lượng thiếu khoảng và mô mềm chịu được đến đâu, không chỉ vào con số mm." : "Extraction depends on the deficiency and on how much the soft tissues can take, not on the millimetres alone.", link: { ch: "c09" } }], links: [{ ch: "c09" }] };
     },
     function spacing(r, L) { if (!is(r, "spacing", "yes")) return null; return { id: "space", title: L === "vi" ? "Thưa răng" : "Spacing", score: .5, support: [ev("spacing", r, L)], ask: has(r, "perio") ? [] : ["perio"], options: [{ what: L === "vi" ? "Tìm nguyên nhân (thắng, thiếu răng, nha chu) trước khi đóng; duy trì cố định" : "Find the cause (frenum, missing teeth, periodontal migration) before closing; bonded retention", why: L === "vi" ? "Đóng khe mà không xử lý nguyên nhân thì khe mở lại." : "Closing a space without removing its cause lets it reopen.", link: { ch: "c10" } }], links: [{ ch: "c10" }] }; },
@@ -202,7 +213,7 @@
   /* ---------- Engine ---------- */
   function analyse(r, lang) {
     const L = lang === "vi" ? "vi" : "en";
-    const hyps = RULES.map(f => { try { return f(r, L); } catch (e) { return null; } }).filter(Boolean).sort((a, b) => b.score - a.score);
+    const hyps = RULES.map(f => { try { return f(r, L); } catch (e) { return null; } }).filter(h => h && h.score >= .15).sort((a, b) => b.score - a.score);
     const flags = SAFETY.filter(s => is(r, s.id, "yes")).map(s => ({ ...s, text: s[L] }));
     const unsure = SAFETY.filter(s => !has(r, s.id)).map(s => s.id);
     // differential questions: union of the "ask" lists, ordered by the best hypothesis that needs them
@@ -217,7 +228,7 @@
     if (L === "vi") return `Bệnh nhân${who ? " " + who : ""}. Hướng chẩn đoán: ` + top.join("; ") + ".";
     const age = has(r, "age") ? `A ${r.age}-year-old patient` : "A patient", g = growth(r);
     const gs = g === "done" ? ", growth finished" : g === "peak" ? ", at the pubertal growth peak" : g === "growing" ? ", still growing" : "";
-    return `${age}${gs}. Working diagnosis: ${top.join("; ").replace(/^./, c => c.toLowerCase())}.`;
+    return `${age}${gs}. Working diagnosis: ${top.map(t => /^Class /.test(t) ? t : t.replace(/^./, c => c.toLowerCase())).join("; ")}.`;
   }
 
   /* A record turned into the book's case format (for a chapter draft) */
@@ -226,7 +237,92 @@
     return `> [!CASE] ${r.code || "Patient"}${has(r, "age") ? `, aged ${r.age}` : ""}: "${(r.complaint || "").replace(/"/g, "'")}"\n> ${r.notes ? r.notes.replace(/\n/g, " ") : ""}\n\n### Records\n\n> [!FINDINGS] What we found\n> | Record | Finding |\n> |---|---|\n${rows}\n\n### Analysis\n\n${a.hyps.slice(0, 3).map(h => `> [!ASK] Why ${h.title.toLowerCase()}?\n\n${h.support.join("; ")}.`).join("\n\n")}\n\n### Treatment\n\n${(a.hyps[0]?.options || []).map((op, i) => `> [!STAGE] ${i + 1} · ${op.what}\n> **Do:** \n>\n> **Why:** ${op.why}\n>\n> **Watch for:** `).join("\n\n")}\n`;
   }
 
-  const api = { FIELDS, AXES, SAFETY, fieldById, analyse, valText, label, cantMm, toBookCase, growth };
+  /* ---------- Reading a record from the clinic record app ----------
+     The clinic app stores Vietnamese option labels (English in brackets on screen). Only an allow-list of
+     structured clinical fields is read; names, ID numbers, addresses, phones, guardians, dates, free text
+     and photos are never read or exported. */
+  const CLINIC_ALLOW = ["dob", "examDate", "sex", "cc", "oj", "ob", "r3r", "r3l", "r6r", "r6l", "spacing", "sys", "meds", "coop",
+    "f_thirds", "f_mid", "f_vert", "f_lips", "p_type", "p_nl", "p_lm", "p_eline", "tmj_pain", "tmj_click", "tmj_limit", "tmj_path",
+    "gummy", "canting", "inc_rest", "inc_smile", "smile_line", "smile_arc", "buccal", "oh", "ging", "perio", "biotype", "recess",
+    "anom", "openA", "openP", "xA", "xP", "shift", "crowd", "midU", "midL", "arch_u", "arch_l", "w6_u", "w6_l", "wE_u", "wE_l",
+    "sp_u", "sp_l", "spee_u", "spee_l", "pn_8", "pn_cond", "pn_root", "pn_ramus", "pa_trans", "pa_sym", "hab_brux", "hab_suck",
+    "hab_tongue", "hx_cleft", "hx_ortho", "hx_trauma", "cc_stage", "cc_profile", "cc_maxpos", "cc_class", "cc_growth", "cc_mlen",
+    "cc_u1", "cc_l1", "cc_ul", "cc_ll", "dx", "goals", "duration", "rx",
+    "c_conv", "c_maxd", "c_lfh", "c_nbaxi", "c_mpfh", "c_facial", "c_fax", "c_u1fh", "c_l1mp", "c_u6ptv", "c_l6ptv", "c_ul", "c_ll"];
+  const low = v => (Array.isArray(v) ? v.join(" ") : String(v ?? "")).toLowerCase();
+  const yes = v => /^(có|yes)$/i.test(String(v ?? "").trim());
+  const no = v => /^(không|no)$/i.test(String(v ?? "").trim());
+  const nr = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isNaN(n) ? null : n; };
+  function clinicAge(f) {
+    const d = String(f.dob || ""); const y = parseInt(d.slice(0, 4), 10); if (isNaN(y)) return null;
+    const ex = f.examDate ? new Date(f.examDate) : new Date(); let a = ex.getFullYear() - y;
+    const p = d.split("-").map(x => parseInt(x, 10)); if (p[1] && (ex.getMonth() + 1 < p[1] || (ex.getMonth() + 1 === p[1] && p[2] && ex.getDate() < p[2]))) a--;
+    return a >= 0 && a < 100 ? a : null;
+  }
+  function molarClass(f) {
+    const v = [f.r6r, f.r6l].map(low).filter(Boolean); if (!v.length) return null;
+    if (v.some(x => /iii/.test(x))) return "III";
+    if (v.some(x => /ii|hạng ii|½ hạng ii|class ii/.test(x))) return /ngả trong|retro/.test(low(f.cc_u1)) ? "II2" : "II1";
+    if (v.every(x => /hạng i$|class i$/.test(x.trim()))) return "I";
+    return null;
+  }
+  function fromClinic(f) {
+    f = f || {}; const r = { code: "", complaint: "", notes: "" }; const notes = [];
+    const age = clinicAge(f); if (age != null) r.age = age;
+    const st = low(f.cc_stage); if (/tăng trưởng|growing/.test(st)) r.growth = "growing"; else if (/trưởng thành|adult/.test(st)) r.growth = "done";
+    const cl = low(f.cc_class);
+    if (/iii/.test(cl)) r.skeletal = "III"; else if (/ii/.test(cl)) r.skeletal = "II"; else if (/hạng i|class i/.test(cl)) r.skeletal = "I";
+    if (/xht ra trước|maxillary protrusion/.test(cl)) r.maxilla = "pro";
+    if (/xhd lùi|mandibular retrusion/.test(cl)) r.mandible = "retro";
+    const mx = low(f.cc_maxpos); if (/ra trước|protrusive/.test(mx)) r.maxilla = "pro"; else if (/lùi|retrusive/.test(mx)) r.maxilla = "retro"; else if (/bình thường|normal/.test(mx) && !r.maxilla) r.maxilla = "normal";
+    const mc = molarClass(f); if (mc) r.molar = mc;
+    const oj = nr(f.oj); if (oj != null) r.overjet = oj;
+    if (yes(f.openA)) { r.overbite = -1; notes.push("Anterior open bite recorded; overbite set to −1 mm (amount not recorded)."); }
+    else { const ob = nr(f.ob); if (ob != null) { r.overbite = Math.round(ob / 10 * 10) / 10; notes.push(`Overbite ${ob}% converted to about ${r.overbite} mm, assuming a 10 mm crown.`); } }
+    const gr = low(f.cc_growth); if (/góc mở|hyper/.test(gr)) r.vertical = "high"; else if (/góc đóng|hypo/.test(gr)) r.vertical = "low"; else if (/trung bình|normo/.test(gr)) r.vertical = "normal";
+    if (yes(f.hab_suck) || yes(f.hab_tongue)) r.habit = "yes"; else if (no(f.hab_suck) && no(f.hab_tongue)) r.habit = "no";
+    if (yes(f.xP)) r.xbite = "unsp"; else if (no(f.xP)) r.xbite = "none";
+    const sh = low(f.shift); if (/^(có|yes)/.test(sh)) r.shift = "yes"; else if (/^(không|no)$/.test(sh.trim())) r.shift = "no";
+    const ca = low(f.canting); if (/p cao|right side higher|right higher/.test(ca)) r.cantSeen = "right"; else if (/t cao|left side higher|left higher/.test(ca)) r.cantSeen = "left"; else if (/^(không|none)/.test(ca)) r.cantSeen = "no";
+    const fm = low(f.f_mid); if (/lệch phải|to the right/.test(fm)) r.chinSeen = "right"; else if (/lệch trái|to the left/.test(fm)) r.chinSeen = "left"; else if (/cân đối|symmetric/.test(fm)) r.chinSeen = "no";
+    const ps = low(f.pa_sym) + " " + low(f.pn_ramus) + " " + low(f.pn_cond);
+    if (/bất cân xứng|asymmetr|lệch|tiêu|thon/.test(ps)) r.mandAsym = "yes"; else if (/cân xứng|cân đối|symmetric/.test(ps)) r.mandAsym = "no";
+    const cr = low(f.crowd); if (/nặng|severe/.test(cr)) r.crowdGrade = "severe"; else if (/trung bình|moderate/.test(cr)) r.crowdGrade = "moderate"; else if (/nhẹ|mild/.test(cr)) r.crowdGrade = "mild"; else if (/^(không|none)/.test(cr)) r.crowdGrade = "none";
+    const su = nr(f.sp_u), sl = nr(f.sp_l); if (su != null && su < 0) r.crowdU = -su; if (sl != null && sl < 0) r.crowdL = -sl;
+    if ((su != null && su < 0) || (sl != null && sl < 0)) notes.push("Crowding taken from the space analysis (negative values).");
+    const sp = low(f.spacing); if (sp && !/^(không|none)/.test(sp)) r.spacing = "yes"; else if (sp) r.spacing = "no";
+    const an = low(f.anom); if (/ngầm|impacted/.test(an)) r.impacted = "yes"; if (/thiếu|missing/.test(an)) r.missing = "yes";
+    if (/^(không|none)/.test(an)) { r.impacted = "no"; r.missing = "no"; }
+    const el = low(f.p_eline); if (/trước|ahead/.test(el)) r.lips = "pro"; else if (/sau|behind/.test(el)) r.lips = "retro"; else if (/chạm|on e/.test(el)) r.lips = "normal";
+    const fl = low(f.f_lips); if (/không khép|incompetent|căng cơ|strain/.test(fl)) r.incompetent = "yes"; else if (/khép kín|competent/.test(fl)) r.incompetent = "no";
+    if ([f.tmj_pain, f.tmj_click, f.tmj_limit].some(yes)) r.tmj = "yes"; else if ([f.tmj_pain, f.tmj_click, f.tmj_limit].every(no)) r.tmj = "no";
+    const pe = low(f.perio); if (pe) r.perio = /bình thường|chưa phát hiện|normal|none/.test(pe) ? "no" : "yes";
+    const sy = low(f.sys); if (sy) r.systemic = /^chưa phát hiện|no abnormal/.test(sy.trim()) ? "no" : "yes";
+    const rt = low(f.pn_root); if (rt) r.rootres = /tiêu|resorp/.test(rt) ? "yes" : "no";
+    const cc = Array.isArray(f.cc) ? f.cc : f.cc ? [f.cc] : []; r.complaint = cc.join(", ");
+    r.notes = notes.join(" ");
+    return { rec: r, notes };
+  }
+  /* Only allow-listed clinical fields, with age instead of birth date: safe to share for teaching */
+  function anonClinic(f, tr) {
+    const out = {}; f = f || {}; const t = v => tr ? (Array.isArray(v) ? v.map(x => tr(x)) : typeof v === "string" ? tr(v) : v) : v;
+    for (const k of CLINIC_ALLOW) if (k !== "dob" && k !== "examDate" && f[k] != null && f[k] !== "") out[k] = t(f[k]);
+    const a = clinicAge(f); if (a != null) out.age = a;
+    return out;
+  }
+  function anonExport(f, tr) {
+    const { rec, notes } = fromClinic(f);
+    if (tr && Array.isArray(f.cc)) rec.complaint = f.cc.map(x => tr(x)).join(", ");
+    return { format: "ortho-case/1", source: "clinic-record", created: new Date().toISOString().slice(0, 10), rec, clinical: anonClinic(f, tr), notes };
+  }
+  /* Accepts an anonymised case or the clinic app's own JSON export ({ v, rec: { f }, photos }) */
+  function importAny(d) {
+    if (d && d.format === "ortho-case/1" && d.rec) return { rec: d.rec, from: "an anonymised case" };
+    if (d && d.rec && d.rec.f) { const x = fromClinic(d.rec.f); return { rec: x.rec, from: "a clinic record (identity, free text and photos left out)" }; }
+    throw new Error("Not a case file");
+  }
+
+  const api = { fromClinic, anonClinic, anonExport, importAny, CLINIC_ALLOW, FIELDS, AXES, SAFETY, fieldById, analyse, valText, label, cantMm, toBookCase, growth };
   root.OrthoConsult = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

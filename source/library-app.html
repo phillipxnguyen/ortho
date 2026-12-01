@@ -590,7 +590,9 @@ function consultView() {
         <button class="btn small" id="cnew">New</button>
         <button class="btn small primary" id="csave"${casesCol() ? "" : " disabled title=\"Sign in to save\""}>Save</button>
         ${CS.id ? `<button class="btn small danger" id="cdel">Delete…</button>` : ""}
+        <button class="btn small" id="cimp" title="A case exported from the clinic record app, or that app's own backup (.json)">Import…</button><input type="file" id="cimpf" accept=".json,application/json" hidden>
       </div>
+      <p class="privacy" id="cimpmsg"></p>
       <div id="cdelwrap"></div>
       <div class="cform">
         <div class="two"><label class="f">Patient code<input type="text" id="ccode" value="${esc(r.code || "")}" placeholder="e.g. 2026-031"></label><label class="f">Chief complaint<input type="text" id="ccomp" value="${esc(r.complaint || "")}" placeholder="In the patient&#39;s words"></label></div>
@@ -615,6 +617,12 @@ function consultView() {
   $("ccomp").oninput = e => { CS.rec.complaint = e.target.value; saveDraft(); };
   $("cnotes").oninput = e => { CS.rec.notes = e.target.value; saveDraft(); };
   $("cnew").onclick = () => { CS.rec = { code: "", complaint: "", notes: "" }; CS.id = null; CS.ai = ""; CS.bookMd = ""; saveDraft(); consultView(); };
+  $("cimp").onclick = () => $("cimpf").click();
+  $("cimpf").onchange = async e => {
+    const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+    try { const x = C.importAny(JSON.parse(await file.text())); CS.rec = Object.assign({ code: "", complaint: "", notes: "" }, x.rec); CS.id = null; CS.ai = ""; CS.bookMd = ""; saveDraft(); consultView(); document.getElementById("cimpmsg").textContent = `Imported from ${x.from}. Check the findings, then add a patient code to save.`; }
+    catch (er) { document.getElementById("cimpmsg").textContent = "That file is not a case record."; }
+  };
   $("cpick").onchange = e => { const c = CS.list.find(x => x.id === e.target.value); if (c) { CS.rec = JSON.parse(JSON.stringify(c.rec || {})); CS.id = c.id; CS.ai = c.ai || ""; CS.bookMd = ""; saveDraft(); consultView(); } };
   $("csave").onclick = async () => {
     const col = casesCol(); if (!col) return;
