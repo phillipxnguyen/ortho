@@ -18,7 +18,9 @@
     { axis: "sag", id: "overjet", type: "num", vi: "Cắn chìa", en: "Overjet", unit: "mm", hint: "negative = reverse overjet" },
     { axis: "sag", id: "crco", type: "one", vi: "Trượt CR–CO ra trước", en: "Anterior CR–CO shift", options: [o("yes", "Có", "Yes"), o("no", "Không", "No")] },
     { axis: "ver", id: "vertical", type: "one", vi: "Kiểu mặt chiều đứng", en: "Vertical pattern", options: [o("low", "Góc thấp", "Low angle"), o("normal", "Trung bình", "Normal"), o("high", "Góc cao", "High angle")] },
-    { axis: "ver", id: "overbite", type: "num", vi: "Cắn phủ", en: "Overbite", unit: "mm", hint: "negative = open bite" },
+    { axis: "ver", id: "deep", type: "one", vi: "Cắn sâu", en: "Deep bite", options: [o("yes", "Có", "Yes"), o("no", "Không", "No")] },
+    { axis: "ver", id: "open", type: "one", vi: "Cắn hở răng trước", en: "Anterior open bite", options: [o("yes", "Có", "Yes"), o("no", "Không", "No")] },
+    { axis: "ver", id: "ob", type: "num", vi: "Cắn phủ (OB)", en: "Overbite (OB)", unit: "%" },
     { axis: "ver", id: "habit", type: "one", vi: "Thói quen (mút ngón, đẩy lưỡi)", en: "Habit", options: [o("yes", "Có", "Yes"), o("no", "Không", "No")] },
     { axis: "tra", id: "xbite", type: "one", vi: "Cắn chéo răng sau", en: "Posterior crossbite", options: [o("none", "Không", "None"), o("right", "Bên phải", "Right"), o("left", "Bên trái", "Left"), o("both", "Hai bên", "Bilateral"), o("unsp", "Có, chưa ghi bên", "Yes, side not recorded")] },
     { axis: "tra", id: "shift", type: "one", vi: "Đường giữa: há thẳng, cắn chặt lệch?", en: "Midline centred open, shifted closed?", options: [o("yes", "Có (trượt)", "Yes (shift)"), o("no", "Không đổi", "No change")] },
@@ -69,7 +71,7 @@
   const label = (k, lang) => { const f = fieldById[k]; return f ? f[lang] : k; };
   function valText(k, r, lang) {
     const f = fieldById[k]; if (!f || !has(r, k)) return "";
-    if (f.type === "num") return `${r[k]}${f.unit === "y" ? (lang === "vi" ? " tuổi" : " y") : f.unit === "°" ? "°" : " " + f.unit}`;
+    if (f.type === "num") return `${r[k]}${f.unit === "y" ? (lang === "vi" ? " tuổi" : " y") : f.unit === "°" || f.unit === "%" ? f.unit : " " + f.unit}`;
     const op = f.options.find(x => x.v === r[k]); return op ? op[lang] : r[k];
   }
   const ev = (k, r, lang) => `${label(k, lang)}: ${valText(k, r, lang)}`;
@@ -98,12 +100,11 @@
       if ((c == null || Math.abs(c) < 1.5) && !(c == null && seen)) return null;
       let s = c == null ? .3 : .4; const ask = [];
       const sup = [c != null ? ev("cant", r, L) + ` (≈ ${cantMm(c)} mm ${L === "vi" ? "ở răng cối lớn 1" : "at the first molars"})` : ev("cantSeen", r, L)];
-      if (c == null) ask.push("cant");
       if (is(r, "mandAsym", "no")) { s += .25; sup.push(ev("mandAsym", r, L)); } else if (is(r, "mandAsym", "yes")) s -= .3; else ask.push("mandAsym");
       if (is(r, "overerupt", "yes")) { s += .25; sup.push(ev("overerupt", r, L)); } else if (!has(r, "overerupt")) ask.push("overerupt");
-      if (num(r, "chin") > 3) s -= .2; else if (!has(r, "chin")) ask.push("chin");
+      if (num(r, "chin") > 3 || (has(r, "chinSeen") && !is(r, "chinSeen", "no"))) s -= .2; else if (!has(r, "chin") && !has(r, "chinSeen")) ask.push("chinSeen");
       if (!has(r, "shift")) ask.push("shift");
-      const mm = c == null ? null : cantMm(c), opts = [{ what: L === "vi" ? "Lún nhóm răng sau bên thấp bằng minivis má + khẩu cái, giữ hàm đối diện" : "Intrude the low posterior segment against buccal and palatal miniscrews; hold the opposing teeth", why: L === "vi" ? `Dây cung và thun chỉ chuyển độ nghiêng từ chỗ này sang chỗ khác; muốn nâng một bên mà bên kia không hạ thì cần neo ngoài cung răng. Lực từ hai phía đi qua tâm cản của nhóm răng nên răng lún mà không nghiêng ra má. ${mm == null ? "Đo độ nghiêng (độ hoặc mm) để biết lượng cần lún" : `Cần ≈ ${mm} mm`}; các báo cáo đạt khoảng 3 mm.` : `Archwires and elastics move a cant around the mouth; lifting one side without dropping the other needs anchorage outside the dentition. Pulling from both sides keeps the force through the segment's centre of resistance. ${mm == null ? "Measure the cant (degrees or mm) to know how much intrusion is needed" : `About ${mm} mm is needed`}; reports achieved about 3 mm.`, link: { ch: "c20b", sec: 3, label: "Case 2" } }];
+      const mm = c == null ? null : cantMm(c), opts = [{ what: L === "vi" ? "Lún nhóm răng sau bên thấp bằng minivis má + khẩu cái, giữ hàm đối diện" : "Intrude the low posterior segment against buccal and palatal miniscrews; hold the opposing teeth", why: L === "vi" ? `Dây cung và thun chỉ chuyển độ nghiêng từ chỗ này sang chỗ khác; muốn nâng một bên mà bên kia không hạ thì cần neo ngoài cung răng. Lực từ hai phía đi qua tâm cản của nhóm răng nên răng lún mà không nghiêng ra má. ${mm == null ? "Các báo cáo lún được khoảng 3 mm." : `Cần ≈ ${mm} mm; các báo cáo lún được khoảng 3 mm.`}` : `Archwires and elastics move a cant around the mouth; lifting one side without dropping the other needs anchorage outside the dentition. Pulling from both sides keeps the force through the segment's centre of resistance. ${mm == null ? "Reports achieved about 3 mm of intrusion." : `About ${mm} mm is needed; reports achieved about 3 mm of intrusion.`}`, link: { ch: "c20b", sec: 3, label: "Case 2" } }];
       if (mm != null && mm > 4) opts.push({ what: L === "vi" ? "Cân nhắc giới hạn: > 4 mm vượt mức lún thường đạt được" : "Check the limit: more than about 4 mm is beyond the intrusion usually achieved", why: L === "vi" ? "Nếu phần lớn độ nghiêng nằm ở xương, xem xét phẫu thuật." : "If most of the cant is in the bone, consider surgery.", link: { ch: "c20b", sec: 4, label: "Case 3" } });
       return { id: "dcant", title: L === "vi" ? "Nghiêng mặt phẳng cắn do răng (trồi răng)" : "Dental cant (over-eruption)", score: Math.max(.05, Math.min(1, s)), support: sup, ask, options: opts, links: [{ ch: "c20b", sec: 3, label: "Case 2" }] };
     },
@@ -127,8 +128,8 @@
     function scissor(r, L) {
       if (!has(r, "scissor") || is(r, "scissor", "none")) return null;
       const seg = is(r, "scissor", "segment"); const sup = [ev("scissor", r, L)]; const ask = [];
-      const deep = num(r, "overbite") != null && num(r, "overbite") > 4;
-      if (deep) sup.push(ev("overbite", r, L));
+      const deep = is(r, "deep", "yes");
+      if (deep) sup.push(ev("deep", r, L) + (has(r, "ob") ? ` (OB ${r.ob}%)` : ""));
       if (seg && !has(r, "mandAsym")) ask.push("mandAsym");
       const opts = seg ? [
         { what: L === "vi" ? "Đo độ rộng cung răng so với nền xương (CBCT) để biết lệch ở răng hay ở xương" : "Measure arch widths against basal bone (CBCT): teeth or jaws?", why: L === "vi" ? "Cả nhóm răng bị cắn kéo thường là vấn đề xương; Brodie một bên đi kèm hàm dưới bất cân xứng." : "A whole segment in scissor bite is usually a jaw problem; unilateral Brodie bite is associated with an asymmetric mandible.", link: { ch: "c16b", sec: 4, label: "Case 3" } },
@@ -156,7 +157,7 @@
     },
     function classII2(r, L) {
       if (!is(r, "molar", "II2")) return null;
-      return { id: "c2d2", title: L === "vi" ? "Sai khớp cắn hạng II tiểu loại 2" : "Class II division 2", score: .85, support: [ev("molar", r, L)].concat(has(r, "overbite") ? [ev("overbite", r, L)] : []), ask: has(r, "overbite") ? [] : ["overbite"],
+      return { id: "c2d2", title: L === "vi" ? "Sai khớp cắn hạng II tiểu loại 2" : "Class II division 2", score: .85, support: [ev("molar", r, L)].concat(["deep", "ob"].filter(k => has(r, k)).map(k => ev(k, r, L))), ask: has(r, "deep") ? [] : ["deep"],
         options: [{ what: L === "vi" ? "Torque và làm lún răng cửa, mở khớp cắn" : "Torque and intrude the incisors; open the bite", why: L === "vi" ? "Răng cửa ngả trong khoá hàm dưới; góc giữa hai răng cửa lớn làm cắn sâu tái phát nếu không sửa." : "Retroclined incisors lock the mandible; a large interincisal angle lets the deep bite relapse if left.", link: { ch: "c12" } }], links: [{ ch: "c12" }] };
     },
     function classIII(r, L) {
@@ -173,8 +174,8 @@
       return { id: "c3", title: pseudo ? (L === "vi" ? "Hạng III giả (trượt chức năng)" : "Pseudo-Class III (functional shift)") : (L === "vi" ? "Sai khớp cắn hạng III" : "Class III malocclusion"), score: pseudo ? .9 : .75, support: sup, ask, options: opts, links: [{ ch: "c13" }, { ch: "c17" }] };
     },
     function openBite(r, L) {
-      const ob = num(r, "overbite"); if (ob == null || ob >= 0) return null;
-      const sup = [ev("overbite", r, L)].concat(["vertical", "habit"].filter(k => has(r, k)).map(k => ev(k, r, L)));
+      if (!is(r, "open", "yes")) return null;
+      const sup = ["open", "ob", "vertical", "habit"].filter(k => has(r, k)).map(k => ev(k, r, L));
       const ask = ["vertical", "habit"].filter(k => !has(r, k)); if (!has(r, "tmj")) ask.push("tmj");
       const opts = [];
       if (is(r, "habit", "yes") && growing(r)) opts.push({ what: L === "vi" ? "Kiểm soát thói quen (lưới chặn lưỡi, tập chức năng)" : "Control the habit (crib or spurs, myofunctional therapy)", why: L === "vi" ? "Cắn hở do răng ở trẻ thường tự đóng khi bỏ thói quen." : "A dental open bite in a child often closes once the habit stops.", link: { ch: "c14" } });
@@ -183,8 +184,8 @@
       return { id: "aob", title: L === "vi" ? "Cắn hở răng trước" : "Anterior open bite", score: .8, support: sup, ask, options: opts, links: [{ ch: "c14" }] };
     },
     function deepBite(r, L) {
-      const ob = num(r, "overbite"); if (ob == null || ob <= 4 || is(r, "molar", "II2")) return null;
-      return { id: "deep", title: L === "vi" ? "Cắn sâu" : "Deep bite", score: .6, support: [ev("overbite", r, L)].concat(has(r, "vertical") ? [ev("vertical", r, L)] : []), ask: has(r, "vertical") ? [] : ["vertical"],
+      if (!is(r, "deep", "yes") || is(r, "molar", "II2")) return null;
+      return { id: "deep", title: L === "vi" ? "Cắn sâu" : "Deep bite", score: .6, support: ["deep", "ob", "vertical"].filter(k => has(r, k)).map(k => ev(k, r, L)), ask: has(r, "vertical") ? [] : ["vertical"],
         options: [{ what: is(r, "vertical", "high") ? (L === "vi" ? "Ưu tiên lún răng cửa (cung tiện ích, cung lún)" : "Prefer incisor intrusion (utility or intrusion arch)") : (L === "vi" ? "Lún răng cửa và/hoặc làm trồi răng sau, dàn phẳng đường cong Spee" : "Incisor intrusion and/or posterior extrusion; level the curve of Spee"), why: L === "vi" ? "Ở mặt góc cao, làm trồi răng sau sẽ xoay hàm dưới mở ra và làm dài mặt thêm." : "In a high-angle face, extruding posterior teeth rotates the mandible open and lengthens the face.", link: { ch: "c15" } }], links: [{ ch: "c15" }] };
     },
     function crowding(r, L) {
@@ -277,8 +278,9 @@
     const mx = low(f.cc_maxpos); if (/ra trước|protrusive/.test(mx)) r.maxilla = "pro"; else if (/lùi|retrusive/.test(mx)) r.maxilla = "retro"; else if (/bình thường|normal/.test(mx) && !r.maxilla) r.maxilla = "normal";
     const mc = molarClass(f); if (mc) r.molar = mc;
     const oj = nr(f.oj); if (oj != null) r.overjet = oj;
-    if (yes(f.openA)) { r.overbite = -1; notes.push("Anterior open bite recorded; overbite set to −1 mm (amount not recorded)."); }
-    else { const ob = nr(f.ob); if (ob != null) { r.overbite = Math.round(ob / 10 * 10) / 10; notes.push(`Overbite ${ob}% converted to about ${r.overbite} mm, assuming a 10 mm crown.`); } }
+    const obp = nr(f.ob); if (obp != null) r.ob = obp;
+    if (yes(f.openA)) r.open = "yes"; else if (no(f.openA)) r.open = "no";
+    if (/cắn sâu|khớp cắn sâu|deep bite/.test(low(f.dx) + " " + low(f.cc))) r.deep = "yes";
     const gr = low(f.cc_growth); if (/góc mở|hyper/.test(gr)) r.vertical = "high"; else if (/góc đóng|hypo/.test(gr)) r.vertical = "low"; else if (/trung bình|normo/.test(gr)) r.vertical = "normal";
     if (yes(f.hab_suck) || yes(f.hab_tongue)) r.habit = "yes"; else if (no(f.hab_suck) && no(f.hab_tongue)) r.habit = "no";
     if (yes(f.xP)) r.xbite = "unsp"; else if (no(f.xP)) r.xbite = "none";
