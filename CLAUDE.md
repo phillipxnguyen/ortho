@@ -7,6 +7,7 @@ The master copy of the book lives in the user's **Ortho Library** artifact on cl
 ## Files
 
 - `index.html`: the reading site. Loads `render.js` and `data.js`.
+- `case.html`: the Case record (the clinic record app with decision support). Built, never hand-edited.
 - `render.js`: the Markdown renderer shared by the site and the Library app. Edit `source/render.js`; the build copies it.
 - `data.js`: the book. Built, never hand-edited.
 - `source/library.json`: the last Library export the site was built from.
@@ -14,7 +15,7 @@ The master copy of the book lives in the user's **Ortho Library** artifact on cl
 - `source/export_from_dump.py`: turns an `ArtifactData` dump (`out_dir` of `chapters`, `refs`, `book`) into an export for `make_web.py`.
 - `source/outline.md`: the original outline, used once to seed the Library. The Library is now the master.
 - `source/consult.js`: the case consult engine (record schema, rules, safety net), inlined into the Library app by `make_library.py`. Rules link to chapters by id and section index. Keep each option's "why" consistent with the chapter it links to.
-- `source/clinic-bridge.js` and `source/make_clinic.py`: add the book's decision support to the user's clinic record app (`python3 source/make_clinic.py <clinic-record.html> <out.html>`). The bridge only reads the app's record (`REC.f`), adds a "Decision support" panel and an anonymised export, and leaves writing, saving and the PPTX/DOCX exports untouched. The clinic app itself (branding, prices, patients) is never committed; it stays with the user.
+- `source/clinic-bridge.js` and `source/make_clinic.py`: add the book's decision support to the user's clinic record app (`python3 source/make_clinic.py <clinic-record.html> <out.html>`). The bridge only reads the app's record (`REC.f`), adds a "Decision support" panel and an anonymised export, and leaves writing, saving and the PPTX/DOCX exports untouched. The user chose to publish their clinic app (with the clinic branding) on the site: `source/clinic-app.html` is the original, `case.html` is built from it by `make_web.py` (through `make_clinic.py`) and is the site's Case record. Never edit `case.html` by hand; to change the clinic app, replace `source/clinic-app.html` with the user's new version. The clinic app keeps its own Vietnamese/English toggle.
 - `source/library-app.html`: the Library app; `python3 source/make_library.py <out.html>` inlines `render.js` and the result is published to the Library artifact's URL.
 - `source/WRITING.md`: the chapter format.
 - `source/relations.json`: the first set of chapter links; the Library's `builds_on` field is now the master.

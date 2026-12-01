@@ -35,7 +35,7 @@ The outline is complete: 10 parts and 57 chapters. Written so far (drafts): chap
 
 ## Case record
 
-The site has a **Case record** page: the same diagnosis-first engine as the Library, running in the browser. Records are kept only in that browser and never sent anywhere. Each suggested option links to the section of the chapter that teaches it.
+**Case record** in the site's menu opens the clinic record app (`case.html`): write the record, export it as PowerPoint (4:3 or 16:9) and Word, print, back up and restore, in Vietnamese or English. Records and photos stay in that browser. Its toolbar adds **Decision support**, which reads the record as it is written and shows the likely diagnoses, what to record next to tell them apart, the safety net and the treatment options with their reasons, linked to the book, and **← Book** to return to the book.
 
 ## From the clinic record
 
