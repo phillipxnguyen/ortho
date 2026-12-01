@@ -142,6 +142,17 @@ article.text{max-width:none}
 .box-findings{background:var(--bg);border:1px solid var(--rule);border-top:3px solid var(--pc);border-left:1px solid var(--rule)}
 .box-findings table{font-size:14.5px}
 .box-lesson{background:var(--pc-tint,var(--tint));border-left:3px solid var(--pc)}
+.box-setup{background:var(--bg);border:1.5px solid var(--pc,var(--blue));border-left-width:1.5px}
+.box-setup .bk{color:var(--pc,var(--blue))}
+.box-setup table{font-size:14.5px}
+.box-setup td:first-child{font-weight:600;white-space:nowrap}
+.box-protocol{background:var(--pc-tint,var(--tint));border-left:4px solid var(--pc,var(--blue))}
+.box-protocol ol{counter-reset:pr;list-style:none;padding-left:0}
+.box-protocol ol>li{counter-increment:pr;display:grid;grid-template-columns:2em minmax(0,1fr);margin:9px 0}
+.box-protocol ol>li::before{content:counter(pr);font:700 15px/1.6 var(--head);color:var(--bg);background:var(--pc,var(--blue));border-radius:50%;width:1.6em;height:1.6em;text-align:center}
+.box-fix{background:var(--bg);border:1px solid var(--rule);border-left:4px solid #b3261e}
+.box-fix .bk{color:#b3261e}
+.box-fix td:first-child{font-weight:600}
 .box-pitfall{border-left-color:var(--ink)}.box-pitfall .bk{color:var(--ink)}
 .box-steps ol{padding-left:26px}
 .box-steps ol>li{margin:8px 0}

@@ -8,7 +8,8 @@
   const BOXES = {
     CASE: "Clinical case", STEPS: "Step by step", PEARL: "Clinical pearl", PITFALL: "Pitfall",
     KEY: "Key points", EVIDENCE: "Evidence", NOTE: "Note", DEFINITION: "Definition",
-    ASK: "The reader asks", SOURCE: "What the source says", STAGE: "Stage", FINDINGS: "Findings", LESSON: "What this case teaches"
+    ASK: "The reader asks", SOURCE: "What the source says", STAGE: "Stage", FINDINGS: "Findings", LESSON: "What this case teaches",
+    SETUP: "Setup", PROTOCOL: "Protocol", FIX: "If this happens"
   };
   const STATUS = { planned: "Planned", draft: "Draft", reviewed: "Reviewed", ready: "Book-ready" };
 
