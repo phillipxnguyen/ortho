@@ -25,8 +25,8 @@ The outline is complete: 10 parts, 55 chapters, 283 planned sections. Chapters a
 
 ## The site
 
-- **Contents as an archwire:** the home page draws every chapter as a bracket on an archwire, coloured by status (empty: planned, amber: draft, blue: reviewed, green: book-ready). Click a bracket to open the chapter. Below it, the contents by part, with a search that also looks inside section plans and chapter text.
-- **Chapter pages:** an opener with the part, the chapter number, title and summary, then numbered sections (11.1, 11.2…) with a section list beside the text that follows your place. Clinical cases, step-by-step procedures (such as wire bends), clinical pearls, pitfalls, key points and evidence each have their own box; figures and tables are numbered; citations are numbered and listed at the end of the chapter.
+- **Contents:** the home page lists every part and chapter with a one-line summary; chapters that are written show their status (Draft, Reviewed, Book-ready). A search also looks inside section plans and chapter text.
+- **Chapter pages:** a plain textbook layout in Source Serif and Source Sans: the chapter number, title, part and summary, then numbered sections (11.1, 11.2…) with a section list beside the text that follows your place. Clinical cases, step-by-step procedures (such as wire bends), clinical pearls, pitfalls, key points and evidence each have their own box; figures and tables are numbered; citations are numbered and listed at the end of the chapter.
 - **References:** every source in one list; sources not yet checked against PubMed, the DOI or the publisher are marked *unverified*.
 - Works on a phone, and in light and dark mode.
 

@@ -1,21 +1,15 @@
 <title>Ortho Library</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
-/* VOICE work: the author's desk for a clinical orthodontics textbook
-   IDEA the contents as an archwire: one bracket per chapter, filled in as chapters move from planned to book-ready
-   PICTURE the arch across the top of the Outline, each bracket a link into its chapter
-   COLOUR white, near-black ink, ultramarine working colour, amber drafts, green book-ready (same as the published site)
-   TYPE Archivo for headings and controls, Literata for the text being written
-   LAYOUT laptop: arch + tallies, then parts in two columns; chapter: details column beside a split editor/preview. Phone: one column, editor and preview as tabs */
+/* Plain working tool: white, black text, one sober blue. Same type as the published book. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#14171c,#e9ebef);--soft:light-dark(#5b6270,#9aa2b1);--rule:light-dark(#e2e5ea,#2a2e37);
-  --tint:light-dark(#f3f5fa,#171a21);--blue:light-dark(#2238b5,#8d9cff);--blue-soft:light-dark(#e8ebfb,#1d2240);
-  --amber:light-dark(#b87500,#f0b54a);--amber-soft:light-dark(#fbf1dd,#33270f);--green:light-dark(#11795a,#5fd0a6);--green-soft:light-dark(#e2f4ed,#10291f);
-  --red:light-dark(#b42318,#f3877c);--red-soft:light-dark(#fdecea,#3a1714);
-  --steel1:light-dark(#9aa1ab,#6b7380);--steel2:light-dark(#e7eaee,#c9ced6);
-  --head:"Archivo",system-ui,sans-serif;--text:"Literata",Georgia,serif}
+  --bg:light-dark(#ffffff,#121417);--ink:light-dark(#1a1a1a,#e6e6e6);--soft:light-dark(#5f6368,#a0a4aa);--rule:light-dark(#dadce0,#2e3135);
+  --tint:light-dark(#f6f7f8,#1a1d21);--blue:light-dark(#1f4e8c,#8fb3e8);--blue-soft:light-dark(#eaf0f8,#1b2533);
+  --amber:var(--ink);--amber-soft:var(--tint);--green:var(--ink);--green-soft:var(--tint);--red:light-dark(#b3261e,#f2b8b5);--red-soft:light-dark(#fcefee,#2b1a19);
+  --steel1:var(--soft);--steel2:var(--rule);
+  --head:"Source Sans 3",system-ui,sans-serif;--text:"Source Serif 4",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -24,8 +18,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
 header.top .in{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wrap}
-.brand{font:700 17px/1 var(--head);font-stretch:112%;letter-spacing:-.01em}
-.brand span{color:var(--blue)}
+.brand{font:600 17px/1 var(--head)}
 .views{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
 .views button{font:600 14px var(--head);color:var(--soft);background:none;border:0;padding:8px 11px;border-radius:8px;cursor:pointer}
 .views button[aria-current=page]{color:var(--ink);background:var(--tint)}
@@ -33,10 +26,10 @@ header.top .in{display:flex;align-items:center;gap:14px;min-height:56px;flex-wra
 .sync{font:500 13px var(--head);color:var(--soft);white-space:nowrap}
 .sync.err{color:var(--red)}
 main{padding-block:24px 80px}
-h1{font:800 clamp(30px,4vw,44px)/1.04 var(--head);font-stretch:112%;letter-spacing:-.02em;margin:0 0 6px}
+h1{font:700 clamp(26px,3vw,32px)/1.2 var(--head);margin:0 0 6px}
 .lede{color:var(--soft);margin:0 0 18px;max-width:64ch}
 button,input,select,textarea{font:inherit;color:inherit}
-.btn{font:600 14px var(--head);padding:8px 13px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:38px}
+.btn{font:600 14px var(--head);padding:7px 12px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:38px}
 .btn:hover{border-color:var(--soft)}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:var(--bg)}
 .btn.danger{color:var(--red);border-color:var(--red)}
@@ -52,7 +45,7 @@ label.f{display:flex;flex-direction:column;gap:4px;font:600 13px var(--head);col
 /* outline */
 .ohead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;margin-bottom:10px}
 .tally{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;justify-content:start;margin:14px 0}
-.tally b{display:block;font:700 30px/1 var(--head);font-stretch:112%;font-variant-numeric:tabular-nums}
+.tally b{display:block;font:700 22px/1 var(--head);font-variant-numeric:tabular-nums}
 .tally span{font:500 13px var(--head);color:var(--soft);display:flex;gap:6px;align-items:center;margin-top:4px}
 .dot{width:10px;height:10px;border-radius:3px;display:inline-block;border:1.5px solid var(--steel1)}
 .dot.st-draft{background:var(--amber);border-color:var(--amber)}.dot.st-reviewed{background:var(--blue);border-color:var(--blue)}.dot.st-ready{background:var(--green);border-color:var(--green)}
@@ -69,17 +62,17 @@ label.f{display:flex;flex-direction:column;gap:4px;font:600 13px var(--head);col
 .a-br.st-draft .a-slot,.a-br.st-reviewed .a-slot,.a-br.st-ready .a-slot{stroke:var(--bg)}
 .a-part{font:700 13px var(--head);fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .a-tick{stroke:var(--rule);stroke-width:1.5}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:2px solid var(--ink);padding-block:14px}
+.toolbar{max-width:900px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--rule);padding-block:14px}
 .toolbar input{flex:1 1 240px;width:auto}
 .toolbar select{width:auto}
-.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px}
+.parts{max-width:900px}
 .part{padding-top:16px}
 .part h2{display:flex;gap:10px;align-items:baseline;font:700 18px/1.2 var(--head);margin:0;padding-bottom:8px;border-bottom:1px solid var(--rule)}
-.part h2 .pn{font:800 20px/1 var(--head);font-stretch:115%;color:var(--blue)}
+.part h2 .pn{color:var(--soft)}
 .part h2 .grow{flex:1}
 .ch{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--rule);cursor:pointer;align-items:start}
 .ch:hover .t{color:var(--blue)}
-.ch .n{font:700 19px/1.25 var(--head);font-stretch:112%;color:var(--soft);font-variant-numeric:tabular-nums}
+.ch .n{font:600 16px/1.35 var(--head);color:var(--soft);font-variant-numeric:tabular-nums}
 .ch .t{font:600 16px/1.3 var(--head)}
 .ch .m{grid-column:2/4;font-size:13px;color:var(--soft)}
 .addch{margin:8px 0 0}
@@ -111,7 +104,7 @@ label.f{display:flex;flex-direction:column;gap:4px;font:600 13px var(--head);col
 /* rendered text (same as the site) */
 .text{font:16.5px/1.62 var(--text)}
 .text h2.sec{display:flex;gap:12px;align-items:baseline;font:700 23px/1.2 var(--head);letter-spacing:-.015em;margin:30px 0 12px;border:0;padding:0;background:none}
-.text h2.sec .sn{font:800 16px var(--head);color:var(--blue);flex:none}
+.text h2.sec .sn{color:var(--blue);flex:none}
 .text h3.sub{font:700 19px/1.25 var(--head);margin:24px 0 8px}
 .text h4.minor{font:700 16px var(--head);margin:18px 0 6px}
 .text p{margin:0 0 12px}
@@ -122,19 +115,12 @@ label.f{display:flex;flex-direction:column;gap:4px;font:600 13px var(--head);col
 .text blockquote{margin:0 0 14px;padding-left:16px;border-left:3px solid var(--rule);color:var(--soft)}
 .planned .plan{color:var(--soft)}
 .plan-note{margin-top:24px;padding:12px 14px;background:var(--tint);border-radius:10px;font:500 14px var(--head);color:var(--soft)}
-.box{margin:18px 0;border-radius:12px;background:var(--tint);padding:14px 18px 4px;border-top:4px solid var(--soft)}
-.box .bh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
-.box .bk{font:700 13px var(--head);color:var(--soft)}
-.box .bt{font:700 17px/1.3 var(--head)}
-.box-case{background:var(--blue-soft);border-color:var(--blue)}.box-case .bk{color:var(--blue)}
-.box-steps{background:var(--bg);border:1px solid var(--rule);border-top:4px solid var(--ink)}.box-steps .bk{color:var(--ink)}
-.box-steps ol{counter-reset:st;list-style:none;padding-left:0}
-.box-steps ol>li{counter-increment:st;display:grid;grid-template-columns:2em minmax(0,1fr);margin:8px 0}
-.box-steps ol>li::before{content:counter(st);font:800 17px/1.4 var(--head);color:var(--blue)}
-.box-pearl{background:var(--green-soft);border-color:var(--green)}.box-pearl .bk{color:var(--green)}
-.box-pitfall{background:var(--red-soft);border-color:var(--red)}.box-pitfall .bk{color:var(--red)}
-.box-key{background:var(--amber-soft);border-color:var(--amber)}.box-key .bk{color:var(--amber)}
-.box-evidence{border-color:var(--blue)}
+.box{margin:18px 0;padding:12px 16px 4px;background:var(--tint);border-left:3px solid var(--blue)}
+.box .bh{margin-bottom:6px}
+.box .bk{display:block;font:600 12px var(--head);text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
+.box .bt{display:block;font:700 16px/1.35 var(--head)}
+.box-pitfall{border-left-color:var(--ink)}.box-pitfall .bk{color:var(--ink)}
+.box-steps ol{padding-left:24px}
 figure{margin:20px 0}
 figcaption{font:14px/1.45 var(--head);color:var(--soft);margin-top:6px}
 figcaption b{color:var(--ink)}
@@ -280,25 +266,16 @@ function outline() {
   const cs = chapters(), c = counts(), total = cs.length || 1;
   const words = cs.reduce((n, x) => n + R.words(x.markdown), 0);
   app.innerHTML = `
-  <section class="ohead">
-    <div>
+  <section style="margin-bottom:14px;max-width:900px">
       <h1>${esc(S.meta?.title || "Untitled")}</h1>
-      <p class="lede">${esc(S.meta?.subtitle || "")}</p>
-      <div class="tally">${STATES.map(s => `<div><b>${c[s]}</b><span><i class="dot st-${s}"></i>${ST[s]}</span></div>`).join("")}</div>
-      <div class="meter" title="Progress by chapter status"><i style="width:${100 * c.draft / total}%;background:var(--amber)"></i><i style="width:${100 * c.reviewed / total}%;background:var(--blue)"></i><i style="width:${100 * c.ready / total}%;background:var(--green)"></i></div>
-      <p class="wc" style="margin-top:10px">${S.parts.length} parts · ${cs.length} chapters · ${cs.reduce((n, x) => n + (x.sections || []).length, 0)} sections · ${words.toLocaleString("en")} words written</p>
-    </div>
-    <div class="archbox" id="arch"></div>
+      <p class="lede" style="margin-bottom:8px">${esc(S.meta?.subtitle || "")}</p>
+      <p class="wc">${cs.length} chapters: ${STATES.map(s => `${c[s]} ${ST[s].toLowerCase()}`).join(" · ")} · ${words.toLocaleString("en")} words written</p>
   </section>
   <div class="toolbar">
     <input type="search" id="oq" placeholder="Find a chapter or section" value="${esc(S.q)}" aria-label="Find a chapter or section">
     <select id="ofs" aria-label="Filter by status"><option value="">All statuses</option>${STATES.map(s => `<option value="${s}"${S.fst === s ? " selected" : ""}>${ST[s]}</option>`).join("")}</select>
   </div>
   <div class="parts" id="parts"></div>`;
-  const box = document.getElementById("arch");
-  const draw = () => { const W = box.clientWidth, H = box.clientHeight; if (W) box.innerHTML = R.arch(cs, S.parts, W, H); };
-  new ResizeObserver(draw).observe(box);
-  box.onclick = e => { const g = e.target.closest("[data-ch]"); if (g) go("chapter", g.dataset.ch); };
   const oq = document.getElementById("oq"), ofs = document.getElementById("ofs");
   oq.oninput = () => { S.q = oq.value; partsList(); };
   ofs.onchange = () => { S.fst = ofs.value; partsList(); };
@@ -309,7 +286,7 @@ function partsList() {
   const html = S.parts.map(p => {
     const rows = chapters().filter(c => c.part === p.id).filter(c => !S.fst || (c.status || "planned") === S.fst).filter(c => !t || (c.title + " " + c.summary + " " + (c.sections || []).map(s => s.title + " " + s.plan).join(" ") + " " + (c.markdown || "")).toLowerCase().includes(t));
     if ((t || S.fst) && !rows.length) return "";
-    return `<section class="part"><h2><span class="pn">${esc(p.n)}</span><span class="grow">${esc(p.title)}</span></h2>
+    return `<section class="part"><h2><span class="pn">Part ${esc(p.n)}</span><span class="grow">${esc(p.title)}</span></h2>
       ${rows.map(c => { const w = R.words(c.markdown); return `<div class="ch" data-id="${esc(c.id)}" tabindex="0" role="button"><span class="n">${c.n}</span><span class="t">${esc(c.title)}</span><span class="pill st-${esc(c.status || "planned")}">${ST[c.status] || "Planned"}</span><span class="m">${(c.sections || []).length} sections${w ? " · " + w.toLocaleString("en") + " words" : ""}${c.updated ? " · edited " + new Date(c.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : ""}</span></div>`; }).join("")}
       ${t || S.fst ? "" : `<button class="btn small addch" data-part="${esc(p.id)}">+ Chapter in Part ${esc(p.n)}</button>`}</section>`;
   }).join("");

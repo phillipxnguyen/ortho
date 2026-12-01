@@ -160,41 +160,7 @@
   /* Word count of written text */
   function words(md) { return (String(md || "").replace(/<!--[\s\S]*?-->/g, "").match(/[A-Za-z0-9’'-]+/g) || []).length; }
 
-  /* The contents drawn as an archwire: one bracket per chapter, coloured by status. */
-  function arch(chapters, parts, W, H, opts) {
-    opts = opts || {};
-    const n = chapters.length; if (!n) return "";
-    const padX = 34, top = 30, bottom = H - 26;
-    const cx = W / 2, rx = W / 2 - padX, ry = bottom - top;
-    // a U-shaped arch: parametric half-ellipse flattened at the front
-    const pt = t => { const a = Math.PI * t; return [cx - rx * Math.cos(a), top + ry * Math.pow(Math.sin(a), 0.75)]; };
-    const N = 120; let d = "";
-    for (let k = 0; k <= N; k++) { const [x, y] = pt(k / N); d += (k ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
-    const bw = Math.max(9, Math.min(22, (Math.PI * rx) / n * 0.62)), bh = bw * 1.15;
-    let marks = "", labels = "";
-    let lastPart = null;
-    chapters.forEach((c, i) => {
-      const t = (i + 0.5) / n, [x, y] = pt(t), [x2, y2] = pt(Math.min(1, t + 0.002));
-      const ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
-      if (c.part !== lastPart) {
-        const p = parts.find(p => p.id === c.part);
-        if (p && lastPart !== null) {
-          const [px, py] = pt(i / n), nx = px - cx, ny = py - (top + ry * .35), nl = Math.hypot(nx, ny) || 1;
-          marks += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${(px + nx / nl * 16).toFixed(1)}" y2="${(py + ny / nl * 16).toFixed(1)}" class="a-tick"/>`;
-        }
-        if (p) {
-          const [lx, ly] = pt((i + Math.max(1, chapters.filter(q => q.part === c.part).length) / 2) / n);
-          const nx = lx - cx, ny = ly - (top + ry * .35), nl = Math.hypot(nx, ny) || 1;
-          if (opts.labels !== false) labels += `<text class="a-part" x="${(lx - nx / nl * (bh + 16)).toFixed(1)}" y="${(ly - ny / nl * (bh + 16) + 4).toFixed(1)}" text-anchor="middle">${esc(p.n)}</text>`;
-        }
-        lastPart = c.part;
-      }
-      marks += `<g class="a-br st-${esc(c.status || "planned")}" data-ch="${esc(c.id)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><title>${c.n}. ${esc(c.title)} (${STATUS[c.status] || "Planned"})</title><rect x="${(-bw / 2).toFixed(1)}" y="${(-bh / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2.5"/><line x1="${(-bw / 2).toFixed(1)}" x2="${(bw / 2).toFixed(1)}" y1="0" y2="0" class="a-slot"/></g>`;
-    });
-    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="archsvg" role="img" aria-label="Chapters drawn as brackets on an archwire"><path d="${d}" class="a-wire"/><path d="${d}" class="a-wire-hi"/>${marks}${labels}</svg>`;
-  }
-
-  const api = { esc, inline: (s, refs) => inline(s, newCtx(0, refs)), blocks, chapter, reference, words, arch, BOXES, STATUS };
+  const api = { esc, inline: (s, refs) => inline(s, newCtx(0, refs)), blocks, chapter, reference, words, BOXES, STATUS };
   root.OrthoMD = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
