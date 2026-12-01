@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clinical Orthodontics</title>
+<meta name="description" content="A clinical orthodontics textbook from diagnosis to the last wire bend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* VOICE work: a clinical textbook for dentists in training
+   IDEA the book's contents as an archwire: every chapter is a bracket, filled as it is written
+   PICTURE a large arch of 55 brackets, coloured by chapter status, each one a link
+   COLOUR white paper, near-black ink, ultramarine as the working colour, amber for drafts, green for book-ready
+   TYPE Archivo (wide, for headings and numbers) + Literata (reading text)
+   LAYOUT laptop: title band with the arch beside it, contents below in two columns; chapter: section rail + 70ch text. Phone: one column */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#14171c,#e9ebef);--soft:light-dark(#5b6270,#9aa2b1);--rule:light-dark(#e2e5ea,#272b33);
+  --tint:light-dark(#f3f5fa,#171a21);--blue:light-dark(#2238b5,#8d9cff);--blue-soft:light-dark(#e8ebfb,#1d2240);
+  --amber:light-dark(#b87500,#f0b54a);--amber-soft:light-dark(#fbf1dd,#33270f);--green:light-dark(#11795a,#5fd0a6);--green-soft:light-dark(#e2f4ed,#10291f);
+  --red:light-dark(#b42318,#f3877c);--red-soft:light-dark(#fdecea,#3a1714);
+  --steel1:light-dark(#9aa1ab,#6b7380);--steel2:light-dark(#e7eaee,#c9ced6);
+  --head:"Archivo",system-ui,sans-serif;--text:"Literata",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--text);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+a{color:var(--blue)}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+header.top .in{display:flex;align-items:center;gap:16px;min-height:56px;max-width:1240px;margin:0 auto}
+.brand{font:700 17px/1 var(--head);font-stretch:112%;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--blue)}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{font:600 14px var(--head);color:var(--soft);text-decoration:none;padding:8px 10px;border-radius:8px}
+.top nav a[aria-current=page],.top nav a:hover{color:var(--ink);background:var(--tint)}
+main{max-width:1240px;margin:0 auto}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding-block:44px 28px}
+.hero h1{font:800 clamp(38px,5.4vw,64px)/1.02 var(--head);font-stretch:115%;letter-spacing:-.025em;margin:0 0 14px}
+.hero .sub{font-size:20px;color:var(--soft);margin:0 0 22px;max-width:30ch}
+.tally{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;justify-content:start;margin:0 0 18px}
+.tally div{display:flex;flex-direction:column}
+.tally b{font:700 30px/1 var(--head);font-stretch:112%;font-variant-numeric:tabular-nums}
+.tally span{font:500 13px var(--head);color:var(--soft);display:flex;align-items:center;gap:6px;margin-top:4px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;border:1.5px solid var(--steel1)}
+.dot.st-draft{background:var(--amber);border-color:var(--amber)}.dot.st-reviewed{background:var(--blue);border-color:var(--blue)}.dot.st-ready{background:var(--green);border-color:var(--green)}
+.hero .meta{font-size:15px;color:var(--soft);margin:0}
+.archbox{position:relative;height:clamp(260px,34vw,400px)}
+.archbox svg{position:absolute;inset:0;width:100%;height:100%}
+.a-wire{fill:none;stroke:var(--steel1);stroke-width:4;stroke-linecap:round}
+.a-wire-hi{fill:none;stroke:var(--steel2);stroke-width:1.2;transform:translateY(-1px)}
+.a-br rect{fill:var(--bg);stroke:var(--steel1);stroke-width:1.6}
+.a-br .a-slot{stroke:var(--steel1);stroke-width:1.2}
+.a-br{cursor:pointer}
+.a-br:hover rect{stroke:var(--ink);stroke-width:2.4}
+.a-br.st-draft rect{fill:var(--amber);stroke:var(--amber)}.a-br.st-reviewed rect{fill:var(--blue);stroke:var(--blue)}.a-br.st-ready rect{fill:var(--green);stroke:var(--green)}
+.a-br.st-draft .a-slot,.a-br.st-reviewed .a-slot,.a-br.st-ready .a-slot{stroke:var(--bg)}
+.a-part{font:700 13px var(--head);fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.a-tick{stroke:var(--rule);stroke-width:1.5}
+.find{display:flex;gap:12px;align-items:center;border-top:2px solid var(--ink);padding-block:16px;flex-wrap:wrap}
+.find input{flex:1 1 260px;font:16px var(--text);padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+.find .hint{font:500 14px var(--head);color:var(--soft)}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px;padding-bottom:64px}
+.part{break-inside:avoid;padding-top:18px}
+.part h2{display:flex;gap:12px;align-items:baseline;font:700 13px/1.2 var(--head);letter-spacing:.02em;color:var(--blue);margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.part h2 .pn{font:800 22px/1 var(--head);font-stretch:115%}
+.part h2 .pt{font-size:18px;color:var(--ink);letter-spacing:-.01em}
+.chrow{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.chrow:hover .ct{color:var(--blue)}
+.chrow .cn{font:700 20px/1.2 var(--head);font-stretch:112%;color:var(--soft);font-variant-numeric:tabular-nums}
+.chrow .ct{font:600 17px/1.3 var(--head);letter-spacing:-.005em}
+.chrow .cs{grid-column:2/4;font-size:15px;color:var(--soft);line-height:1.45}
+.chrow .match{grid-column:2/4;font:13px var(--head);color:var(--blue)}
+.pill{font:600 12px/1 var(--head);padding:5px 8px;border-radius:999px;white-space:nowrap;align-self:start;color:var(--soft);border:1px solid var(--rule)}
+.pill.st-draft{background:var(--amber-soft);color:var(--amber);border-color:transparent}.pill.st-reviewed{background:var(--blue-soft);color:var(--blue);border-color:transparent}.pill.st-ready{background:var(--green-soft);color:var(--green);border-color:transparent}
+.empty{color:var(--soft);padding:24px 0}
+/* chapter */
+.chap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:36px 80px}
+.rail{position:sticky;top:calc(80px + env(safe-area-inset-top,0px));align-self:start;max-height:calc(100vh - 100px);overflow:auto;font:500 14px/1.35 var(--head)}
+.rail .rk{font:600 13px var(--head);color:var(--soft);margin:0 0 10px}
+.rail a{display:grid;grid-template-columns:2.6em minmax(0,1fr);padding:6px 0;color:var(--soft);text-decoration:none;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+.rail a:hover{color:var(--ink)}
+.rail a.on{color:var(--ink);border-left-color:var(--blue)}
+.rail a b{font-weight:700;font-variant-numeric:tabular-nums}
+.opener{border-bottom:2px solid var(--ink);padding-bottom:24px;margin-bottom:28px}
+.opener .kick{font:600 14px var(--head);color:var(--blue);margin:0 0 6px}
+.opener .num{font:800 clamp(64px,9vw,112px)/.9 var(--head);font-stretch:118%;color:var(--blue);letter-spacing:-.03em}
+.opener h1{font:800 clamp(30px,4vw,46px)/1.05 var(--head);font-stretch:108%;letter-spacing:-.02em;margin:10px 0 12px;max-width:22ch}
+.opener .sum{font-size:19px;color:var(--soft);margin:0;max-width:60ch}
+.opener .facts{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin-top:16px;font:500 14px var(--head);color:var(--soft)}
+article.text{max-width:70ch}
+.text h2.sec{display:flex;gap:14px;align-items:baseline;font:700 26px/1.2 var(--head);letter-spacing:-.015em;margin:44px 0 14px;scroll-margin-top:90px}
+.text h2.sec .sn{font:800 18px var(--head);font-stretch:112%;color:var(--blue);font-variant-numeric:tabular-nums;flex:none}
+.text h2.sec.plain{font-size:20px}
+.text h3.sub{font:700 20px/1.25 var(--head);margin:30px 0 10px}
+.text h4.minor{font:700 16px var(--head);margin:22px 0 6px}
+.text p{margin:0 0 14px}
+.text ul,.text ol{margin:0 0 16px;padding-left:24px}
+.text li{margin:4px 0}
+.text code{font:15px ui-monospace,Menlo,monospace;background:var(--tint);padding:1px 5px;border-radius:4px}
+.text sup.cite{font:600 11px var(--head);margin-left:1px}
+.text sup.cite a{text-decoration:none}
+.text blockquote{margin:0 0 16px;padding-left:18px;border-left:3px solid var(--rule);color:var(--soft)}
+.text hr{border:0;border-top:1px solid var(--rule);margin:30px 0}
+.planned .plan{color:var(--soft);margin:0 0 6px}
+.plan-note{margin-top:36px;padding:14px 16px;background:var(--tint);border-radius:10px;font:500 15px var(--head);color:var(--soft)}
+.box{margin:22px 0;border-radius:12px;background:var(--tint);padding:16px 20px 6px;border-top:4px solid var(--soft)}
+.box .bh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.box .bk{font:700 13px var(--head);color:var(--soft)}
+.box .bt{font:700 18px/1.3 var(--head)}
+.box-case{background:var(--blue-soft);border-color:var(--blue)}.box-case .bk{color:var(--blue)}
+.box-steps{background:var(--bg);border:1px solid var(--rule);border-top:4px solid var(--ink)}.box-steps .bk{color:var(--ink)}
+.box-steps ol{counter-reset:st;list-style:none;padding-left:0}
+.box-steps ol>li{counter-increment:st;display:grid;grid-template-columns:2.2em minmax(0,1fr);margin:10px 0}
+.box-steps ol>li::before{content:counter(st);font:800 18px/1.4 var(--head);color:var(--blue)}
+.box-pearl{background:var(--green-soft);border-color:var(--green)}.box-pearl .bk{color:var(--green)}
+.box-pitfall{background:var(--red-soft);border-color:var(--red)}.box-pitfall .bk{color:var(--red)}
+.box-key{background:var(--amber-soft);border-color:var(--amber)}.box-key .bk{color:var(--amber)}
+.box-evidence{border-color:var(--blue)}
+figure{margin:26px 0}
+figure img{display:block;max-width:100%;border-radius:8px}
+figcaption{font:14px/1.45 var(--head);color:var(--soft);margin-top:8px}
+figcaption b{color:var(--ink)}
+.figtodo{height:220px;border:1.5px dashed var(--steel1);border-radius:10px;display:grid;place-content:center;text-align:center;color:var(--soft);font:600 15px var(--head);gap:4px}
+.figtodo small{font-weight:400;max-width:40ch}
+.tbl figcaption{margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font:15px/1.4 var(--head);width:100%}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:8px 10px;vertical-align:top}
+.chrefs ol{font-size:15px;padding-left:28px}
+.unverified{font:600 11px var(--head);color:var(--amber);background:var(--amber-soft);padding:2px 6px;border-radius:5px;white-space:nowrap}
+.missing{color:var(--red)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px;padding-top:20px;border-top:1px solid var(--rule)}
+.pager a{text-decoration:none;color:var(--ink);font:600 16px/1.3 var(--head);display:flex;flex-direction:column;gap:4px}
+.pager a small{font-weight:500;color:var(--soft);font-size:13px}
+.pager a.nx{text-align:right}
+.refs{max-width:80ch;padding-block:36px 80px}
+.refs h1{font:800 40px/1.05 var(--head);font-stretch:110%;letter-spacing:-.02em;margin:0 0 10px}
+.refs ol{padding-left:26px}
+.refs li{margin:10px 0}
+footer{border-top:1px solid var(--rule);padding-block:22px 40px;font:14px var(--head);color:var(--soft)}
+footer .in{max-width:1240px;margin:0 auto}
+@media(max-width:980px){.chap{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:28px}.parts{grid-template-columns:minmax(0,1fr)}.archbox{height:clamp(220px,58vw,340px)}}
+@media(max-width:600px){.tally{grid-template-columns:repeat(2,auto)}.top nav a{padding:8px 7px}.text h2.sec{font-size:22px}body{font-size:16.5px}}
+@media(prefers-reduced-motion:no-preference){.a-br rect{transition:stroke-width .15s}}
+</style>
+</head>
+<body>
+<header class="top gut"><div class="in">
+  <a class="brand" href="#">Clinical <span>Orthodontics</span></a>
+  <nav><a href="#" data-nav="home">Contents</a><a href="#references" data-nav="refs">References</a></nav>
+</div></header>
+<main id="app" class="gut"><p class="empty">Loading the book…</p></main>
+<footer class="gut"><div class="in">Clinical content is for professional education and follows published guidance; it is not treatment advice for a particular patient.</div></footer>
+<script src="render.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const B = window.ORTHO, R = window.OrthoMD, app = document.getElementById("app");
+const esc = R.esc;
+const chapters = B.chapters.slice().sort((a, b) => a.n - b.n);
+const refsByKey = Object.fromEntries((B.refs || []).map(r => [r.key, r]));
+const partOf = c => B.parts.find(p => p.id === c.part) || { n: "", title: "" };
+const ST = R.STATUS;
+let q = "";
+try { q = sessionStorage.getItem("ortho.q") || ""; } catch (e) {}
+
+function count(st) { return chapters.filter(c => (c.status || "planned") === st).length; }
+
+function home() {
+  document.title = B.meta.title;
+  const written = chapters.filter(c => c.markdown && c.markdown.trim()).length;
+  app.innerHTML = `
+  <section class="hero">
+    <div>
+      <h1>${esc(B.meta.title)}</h1>
+      <p class="sub">${esc(B.meta.subtitle)}</p>
+      <div class="tally">
+        ${["planned", "draft", "reviewed", "ready"].map(s => `<div><b>${count(s)}</b><span><i class="dot st-${s}"></i>${ST[s]}</span></div>`).join("")}
+      </div>
+      <p class="meta">${B.parts.length} parts · ${chapters.length} chapters · ${chapters.reduce((n, c) => n + (c.sections || []).length, 0)} planned sections · ${written} written${B.meta.author ? " · " + esc(B.meta.author) : ""}</p>
+    </div>
+    <div class="archbox" id="arch"></div>
+  </section>
+  <div class="find"><input id="q" type="search" placeholder="Find a topic: open bite, T-loop, MARPE…" value="${esc(q)}" aria-label="Find a topic"><span class="hint" id="qn"></span></div>
+  <div class="parts" id="parts"></div>`;
+  const box = document.getElementById("arch");
+  const draw = () => { const W = box.clientWidth, H = box.clientHeight; if (W) box.innerHTML = R.arch(chapters, B.parts, W, H); };
+  const ro = new ResizeObserver(draw); ro.observe(box);
+  box.addEventListener("click", e => { const g = e.target.closest("[data-ch]"); if (g) location.hash = "ch-" + Number(g.dataset.ch.slice(1)); });
+  const inp = document.getElementById("q");
+  inp.addEventListener("input", () => { q = inp.value; try { sessionStorage.setItem("ortho.q", q); } catch (e) {} list(); });
+  list();
+}
+
+function list() {
+  const t = q.trim().toLowerCase();
+  let shown = 0;
+  const html = B.parts.map(p => {
+    const rows = chapters.filter(c => c.part === p.id).map(c => {
+      let match = "";
+      if (t) {
+        const hay = (c.title + " " + c.summary).toLowerCase();
+        const sec = (c.sections || []).find(s => (s.title + " " + s.plan).toLowerCase().includes(t));
+        const inText = c.markdown && c.markdown.toLowerCase().includes(t);
+        if (!hay.includes(t) && !sec && !inText) return "";
+        if (sec && !hay.includes(t)) match = `<span class="match">${esc(sec.title)}</span>`;
+        else if (inText && !hay.includes(t)) match = `<span class="match">Found in the text</span>`;
+      }
+      shown++;
+      return `<a class="chrow" href="#ch-${c.n}"><span class="cn">${c.n}</span><span class="ct">${esc(c.title)}</span><span class="pill st-${esc(c.status || "planned")}">${ST[c.status] || "Planned"}</span><span class="cs">${esc(c.summary)}</span>${match}</a>`;
+    }).join("");
+    return rows ? `<section class="part"><h2><span class="pn">${esc(p.n)}</span><span class="pt">${esc(p.title)}</span></h2>${rows}</section>` : "";
+  }).join("");
+  document.getElementById("parts").innerHTML = html || `<p class="empty">Nothing matches “${esc(q)}”.</p>`;
+  document.getElementById("qn").textContent = t ? `${shown} chapter${shown === 1 ? "" : "s"}` : "";
+}
+
+function chapter(n) {
+  const i = chapters.findIndex(c => c.n === n);
+  if (i < 0) return home();
+  const c = chapters[i], p = partOf(c), r = R.chapter(c, refsByKey, { figBase: "figures/" });
+  const prev = chapters[i - 1], next = chapters[i + 1];
+  document.title = `${c.n}. ${c.title} · ${B.meta.title}`;
+  app.innerHTML = `
+  <div class="chap">
+    <nav class="rail" aria-label="Sections"><p class="rk">Chapter ${c.n}</p>${r.toc.map(s => `<a href="#${s.id}" data-sec="${s.id}"><b>${s.n}</b><span>${esc(s.title)}</span></a>`).join("")}</nav>
+    <div>
+      <header class="opener">
+        <p class="kick">Part ${esc(p.n)} · ${esc(p.title)}</p>
+        <div class="num">${c.n}</div>
+        <h1>${esc(c.title)}</h1>
+        <p class="sum">${R.inline(c.summary, refsByKey)}</p>
+        <div class="facts"><span class="pill st-${esc(c.status || "planned")}">${ST[c.status] || "Planned"}</span><span>${r.toc.length} section${r.toc.length === 1 ? "" : "s"}</span>${r.counts.cases ? `<span>${r.counts.cases} case${r.counts.cases === 1 ? "" : "s"}</span>` : ""}${r.counts.figures ? `<span>${r.counts.figures} figure${r.counts.figures === 1 ? "" : "s"}</span>` : ""}</div>
+      </header>
+      <article class="text">${r.html}</article>
+      <nav class="pager">${prev ? `<a href="#ch-${prev.n}"><small>← Chapter ${prev.n}</small>${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="nx" href="#ch-${next.n}"><small>Chapter ${next.n} →</small>${esc(next.title)}</a>` : ""}</nav>
+    </div>
+  </div>`;
+  spy();
+}
+
+function references() {
+  document.title = "References · " + B.meta.title;
+  const refs = (B.refs || []).slice().sort((a, b) => a.cite.localeCompare(b.cite));
+  const un = refs.filter(r => !r.verified).length;
+  app.innerHTML = `<section class="refs"><h1>References</h1><p class="sub" style="color:var(--soft)">Every source the book relies on. ${un ? `${un} of ${refs.length} are still marked <span class="unverified">unverified</span> and will be checked against PubMed, the DOI or the publisher before the book is printed.` : "All entries have been checked."}</p><ol>${refs.map(r => `<li id="ref-${esc(r.key)}">${R.reference(r)}</li>`).join("")}</ol></section>`;
+}
+
+let spyObs = null;
+function spy() {
+  if (spyObs) spyObs.disconnect();
+  const links = [...document.querySelectorAll(".rail a")];
+  spyObs = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.dataset.sec === e.target.id)); });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  document.querySelectorAll(".text h2.sec[id], .text section.planned[id]").forEach(h => spyObs.observe(h));
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  let m;
+  const prevView = document.body.dataset.view;
+  if ((m = h.match(/^ch-(\d+)$/))) { chapter(+m[1]); document.body.dataset.view = "ch-" + m[1]; }
+  else if (h === "references") { references(); document.body.dataset.view = "refs"; }
+  else { home(); document.body.dataset.view = "home"; }
+  document.querySelectorAll(".top nav a").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === (document.body.dataset.view === "refs" ? "refs" : document.body.dataset.view === "home" ? "home" : "")));
+  if (prevView !== document.body.dataset.view) window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#s"], a[href^="#ref-"]'); if (!a) return;
+  const el = document.getElementById(a.getAttribute("href").slice(1)); if (!el) return;
+  e.preventDefault(); el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
+route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<title>Ortho Library</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* VOICE work: the author's desk for a clinical orthodontics textbook
+   IDEA the contents as an archwire: one bracket per chapter, filled in as chapters move from planned to book-ready
+   PICTURE the arch across the top of the Outline, each bracket a link into its chapter
+   COLOUR white, near-black ink, ultramarine working colour, amber drafts, green book-ready (same as the published site)
+   TYPE Archivo for headings and controls, Literata for the text being written
+   LAYOUT laptop: arch + tallies, then parts in two columns; chapter: details column beside a split editor/preview. Phone: one column, editor and preview as tabs */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#14171c,#e9ebef);--soft:light-dark(#5b6270,#9aa2b1);--rule:light-dark(#e2e5ea,#2a2e37);
+  --tint:light-dark(#f3f5fa,#171a21);--blue:light-dark(#2238b5,#8d9cff);--blue-soft:light-dark(#e8ebfb,#1d2240);
+  --amber:light-dark(#b87500,#f0b54a);--amber-soft:light-dark(#fbf1dd,#33270f);--green:light-dark(#11795a,#5fd0a6);--green-soft:light-dark(#e2f4ed,#10291f);
+  --red:light-dark(#b42318,#f3877c);--red-soft:light-dark(#fdecea,#3a1714);
+  --steel1:light-dark(#9aa1ab,#6b7380);--steel2:light-dark(#e7eaee,#c9ced6);
+  --head:"Archivo",system-ui,sans-serif;--text:"Literata",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--head);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+.gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+header.top .in{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wrap}
+.brand{font:700 17px/1 var(--head);font-stretch:112%;letter-spacing:-.01em}
+.brand span{color:var(--blue)}
+.views{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.views button{font:600 14px var(--head);color:var(--soft);background:none;border:0;padding:8px 11px;border-radius:8px;cursor:pointer}
+.views button[aria-current=page]{color:var(--ink);background:var(--tint)}
+.views button:hover{color:var(--ink)}
+.sync{font:500 13px var(--head);color:var(--soft);white-space:nowrap}
+.sync.err{color:var(--red)}
+main{padding-block:24px 80px}
+h1{font:800 clamp(30px,4vw,44px)/1.04 var(--head);font-stretch:112%;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--soft);margin:0 0 18px;max-width:64ch}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{font:600 14px var(--head);padding:8px 13px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:38px}
+.btn:hover{border-color:var(--soft)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.btn.danger{color:var(--red);border-color:var(--red)}
+.btn.small{padding:4px 9px;min-height:30px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],input[type=number],input[type=search],select,textarea{font-size:16px;border:1px solid var(--rule);border-radius:9px;background:var(--bg);padding:8px 11px;width:100%}
+label.f{display:flex;flex-direction:column;gap:4px;font:600 13px var(--head);color:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{font:600 12px/1 var(--head);padding:5px 8px;border-radius:999px;white-space:nowrap;color:var(--soft);border:1px solid var(--rule)}
+.st-draft.pill{background:var(--amber-soft);color:var(--amber);border-color:transparent}.st-reviewed.pill{background:var(--blue-soft);color:var(--blue);border-color:transparent}.st-ready.pill{background:var(--green-soft);color:var(--green);border-color:transparent}
+.empty{border:1px dashed var(--rule);border-radius:14px;padding:28px;max-width:640px}
+.empty h2{font:700 22px var(--head);margin:0 0 8px}
+/* outline */
+.ohead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;margin-bottom:10px}
+.tally{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;justify-content:start;margin:14px 0}
+.tally b{display:block;font:700 30px/1 var(--head);font-stretch:112%;font-variant-numeric:tabular-nums}
+.tally span{font:500 13px var(--head);color:var(--soft);display:flex;gap:6px;align-items:center;margin-top:4px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;border:1.5px solid var(--steel1)}
+.dot.st-draft{background:var(--amber);border-color:var(--amber)}.dot.st-reviewed{background:var(--blue);border-color:var(--blue)}.dot.st-ready{background:var(--green);border-color:var(--green)}
+.meter{height:8px;background:var(--tint);border-radius:99px;overflow:hidden;display:flex;max-width:420px}
+.meter i{display:block;height:100%}
+.archbox{position:relative;height:clamp(220px,28vw,330px)}
+.archbox svg{position:absolute;inset:0;width:100%;height:100%}
+.a-wire{fill:none;stroke:var(--steel1);stroke-width:4;stroke-linecap:round}
+.a-wire-hi{fill:none;stroke:var(--steel2);stroke-width:1.2;transform:translateY(-1px)}
+.a-br rect{fill:var(--bg);stroke:var(--steel1);stroke-width:1.6}
+.a-br .a-slot{stroke:var(--steel1);stroke-width:1.2}
+.a-br{cursor:pointer}.a-br:hover rect{stroke:var(--ink);stroke-width:2.4}
+.a-br.st-draft rect{fill:var(--amber);stroke:var(--amber)}.a-br.st-reviewed rect{fill:var(--blue);stroke:var(--blue)}.a-br.st-ready rect{fill:var(--green);stroke:var(--green)}
+.a-br.st-draft .a-slot,.a-br.st-reviewed .a-slot,.a-br.st-ready .a-slot{stroke:var(--bg)}
+.a-part{font:700 13px var(--head);fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.a-tick{stroke:var(--rule);stroke-width:1.5}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:2px solid var(--ink);padding-block:14px}
+.toolbar input{flex:1 1 240px;width:auto}
+.toolbar select{width:auto}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px}
+.part{padding-top:16px}
+.part h2{display:flex;gap:10px;align-items:baseline;font:700 18px/1.2 var(--head);margin:0;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.part h2 .pn{font:800 20px/1 var(--head);font-stretch:115%;color:var(--blue)}
+.part h2 .grow{flex:1}
+.ch{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--rule);cursor:pointer;align-items:start}
+.ch:hover .t{color:var(--blue)}
+.ch .n{font:700 19px/1.25 var(--head);font-stretch:112%;color:var(--soft);font-variant-numeric:tabular-nums}
+.ch .t{font:600 16px/1.3 var(--head)}
+.ch .m{grid-column:2/4;font-size:13px;color:var(--soft)}
+.addch{margin:8px 0 0}
+/* chapter */
+.cgrid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:calc(72px + env(safe-area-inset-top,0px));max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
+.side .two{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px}
+.side textarea{min-height:84px;resize:vertical;font:15px/1.45 var(--text)}
+.secs{display:flex;flex-direction:column;gap:8px}
+.sec{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.sec .sh{display:flex;gap:6px;align-items:center}
+.sec .sh b{font:700 13px var(--head);color:var(--blue);font-variant-numeric:tabular-nums;min-width:2.6em}
+.sec input{padding:5px 8px;font-size:15px}
+.sec textarea{min-height:52px;font:14px/1.4 var(--text);padding:5px 8px}
+.ico{border:0;background:none;color:var(--soft);cursor:pointer;padding:4px 6px;border-radius:6px;font:600 14px var(--head)}
+.ico:hover{background:var(--tint);color:var(--ink)}
+.chtop{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.chtop .kick{font:600 14px var(--head);color:var(--blue)}
+.chtop h1{flex:1 1 300px;margin:0}
+.ins{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.ins .lbl{font:600 13px var(--head);color:var(--soft);margin-right:2px}
+.tabs{display:none;gap:4px;margin-bottom:8px}
+.tabs button{font:600 14px var(--head);border:1px solid var(--rule);background:var(--bg);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+#md{min-height:70vh;font:14.5px/1.6 ui-monospace,Menlo,Consolas,monospace;resize:vertical;tab-size:2}
+.pv{border:1px solid var(--rule);border-radius:12px;padding:4px 22px 22px;max-height:calc(100vh - 150px);overflow:auto;position:sticky;top:calc(72px + env(safe-area-inset-top,0px))}
+.wc{font:500 13px var(--head);color:var(--soft)}
+/* rendered text (same as the site) */
+.text{font:16.5px/1.62 var(--text)}
+.text h2.sec{display:flex;gap:12px;align-items:baseline;font:700 23px/1.2 var(--head);letter-spacing:-.015em;margin:30px 0 12px;border:0;padding:0;background:none}
+.text h2.sec .sn{font:800 16px var(--head);color:var(--blue);flex:none}
+.text h3.sub{font:700 19px/1.25 var(--head);margin:24px 0 8px}
+.text h4.minor{font:700 16px var(--head);margin:18px 0 6px}
+.text p{margin:0 0 12px}
+.text ul,.text ol{margin:0 0 14px;padding-left:22px}
+.text code{font:14px ui-monospace,Menlo,monospace;background:var(--tint);padding:1px 5px;border-radius:4px}
+.text sup.cite{font:600 11px var(--head)}
+.text sup.cite a{text-decoration:none;color:var(--blue)}
+.text blockquote{margin:0 0 14px;padding-left:16px;border-left:3px solid var(--rule);color:var(--soft)}
+.planned .plan{color:var(--soft)}
+.plan-note{margin-top:24px;padding:12px 14px;background:var(--tint);border-radius:10px;font:500 14px var(--head);color:var(--soft)}
+.box{margin:18px 0;border-radius:12px;background:var(--tint);padding:14px 18px 4px;border-top:4px solid var(--soft)}
+.box .bh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.box .bk{font:700 13px var(--head);color:var(--soft)}
+.box .bt{font:700 17px/1.3 var(--head)}
+.box-case{background:var(--blue-soft);border-color:var(--blue)}.box-case .bk{color:var(--blue)}
+.box-steps{background:var(--bg);border:1px solid var(--rule);border-top:4px solid var(--ink)}.box-steps .bk{color:var(--ink)}
+.box-steps ol{counter-reset:st;list-style:none;padding-left:0}
+.box-steps ol>li{counter-increment:st;display:grid;grid-template-columns:2em minmax(0,1fr);margin:8px 0}
+.box-steps ol>li::before{content:counter(st);font:800 17px/1.4 var(--head);color:var(--blue)}
+.box-pearl{background:var(--green-soft);border-color:var(--green)}.box-pearl .bk{color:var(--green)}
+.box-pitfall{background:var(--red-soft);border-color:var(--red)}.box-pitfall .bk{color:var(--red)}
+.box-key{background:var(--amber-soft);border-color:var(--amber)}.box-key .bk{color:var(--amber)}
+.box-evidence{border-color:var(--blue)}
+figure{margin:20px 0}
+figcaption{font:14px/1.45 var(--head);color:var(--soft);margin-top:6px}
+figcaption b{color:var(--ink)}
+.figtodo{height:160px;border:1.5px dashed var(--steel1);border-radius:10px;display:grid;place-content:center;text-align:center;color:var(--soft);font:600 15px var(--head);gap:4px;padding:10px}
+.figtodo small{font-weight:400}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font:14.5px/1.4 var(--head);width:100%}
+th{text-align:left;border-bottom:2px solid var(--ink);padding:7px 9px}
+td{border-bottom:1px solid var(--rule);padding:7px 9px;vertical-align:top}
+.chrefs ol{font-size:14.5px}
+.unverified{font:600 11px var(--head);color:var(--amber);background:var(--amber-soft);padding:2px 6px;border-radius:5px;white-space:nowrap}
+.missing{color:var(--red);font-weight:600}
+/* references */
+.rlist{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.r{display:grid;grid-template-columns:10em minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:start}
+.r .k{font:600 14px ui-monospace,Menlo,monospace;color:var(--blue);overflow-wrap:anywhere}
+.r .c{font:15px/1.45 var(--text)}
+.r .u{font:13px var(--head);color:var(--soft);margin-top:4px}
+.rform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;background:var(--tint);border-radius:12px;padding:16px;margin:0 0 16px}
+.rform .wide{grid-column:1/-1}
+.chk{display:flex;gap:8px;align-items:center;font:600 14px var(--head)}
+.chk input{width:18px;height:18px}
+/* export */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--rule);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card h2{font:700 20px var(--head);margin:0}
+.card p{margin:0;color:var(--soft)}
+pre.guide{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;background:var(--tint);border-radius:10px;padding:12px;max-height:300px;overflow:auto;margin:0}
+.confirm{background:var(--red-soft);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font:600 14px var(--head);padding:10px 16px;border-radius:10px;z-index:30;max-width:calc(100% - 32px)}
+@media(max-width:1100px){.cgrid{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;overflow:visible}}
+@media(max-width:900px){.ohead,.parts,.cards{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.tabs{display:flex}.split[data-tab=write] .pv,.split[data-tab=preview] .edw{display:none}.pv{position:static;max-height:none}}
+@media(max-width:600px){.tally{grid-template-columns:repeat(2,auto)}.r{grid-template-columns:minmax(0,1fr)}.rform{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="top gut"><div class="in">
+  <div class="brand">Ortho <span>Library</span></div>
+  <nav class="views" aria-label="Views">
+    <button data-view="outline">Outline</button>
+    <button data-view="chapter">Chapter</button>
+    <button data-view="refs">References</button>
+    <button data-view="export">Export</button>
+  </nav>
+  <span class="sync" id="sync">Connecting…</span>
+</div></header>
+<main class="gut" id="app"><div class="empty"><h2>Opening the library…</h2><p class="lede">The outline, chapters and references are loading.</p></div></main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/*RENDER*/
+</script>
+<script>
+{
+"use strict";
+const R = window.OrthoMD, esc = R.esc, app = document.getElementById("app"), syncEl = document.getElementById("sync");
+const ST = R.STATUS, STATES = ["planned", "draft", "reviewed", "ready"];
+const S = { meta: null, parts: [], chapters: {}, refs: {}, loaded: { meta: false, ch: false, refs: false }, view: "outline", cid: null, q: "", fst: "", tab: "write", rEdit: null, rq: "", rOnlyUn: false, armImport: null, failed: false };
+let db = null, downloads = null;
+try { const p = JSON.parse(localStorage.getItem("ortholib.prefs") || "{}"); if (p.cid) S.cid = p.cid; if (p.tab) S.tab = p.tab; } catch (e) {}
+const saveP = () => { try { localStorage.setItem("ortholib.prefs", JSON.stringify({ cid: S.cid, tab: S.tab })); } catch (e) {} };
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
+const chapters = () => Object.values(S.chapters).sort((a, b) => a.n - b.n);
+const refsByKey = () => S.refs;
+const ready = () => S.loaded.meta && S.loaded.ch && S.loaded.refs;
+const now = () => new Date().toISOString();
+function setSync(t, err) { syncEl.textContent = t; syncEl.classList.toggle("err", !!err); }
+
+/* ---------- writes: one in flight per document, latest wins ---------- */
+const pending = new Map(), inflight = new Set();
+function queueWrite(path, data, delay) {
+  const cur = pending.get(path); if (cur) clearTimeout(cur.t);
+  setSync("Saving…");
+  const t = setTimeout(() => flush(path), delay ?? 900);
+  pending.set(path, { data, t });
+}
+async function flush(path) {
+  if (inflight.has(path)) { const p = pending.get(path); if (p) { clearTimeout(p.t); p.t = setTimeout(() => flush(path), 400); } return; }
+  const p = pending.get(path); if (!p) return; pending.delete(path);
+  inflight.add(path);
+  try { if (p.data === null) await db.doc(path).delete(); else await db.doc(path).set(p.data); if (!pending.size && inflight.size === 1) setSync("All changes saved"); }
+  catch (e) { setSync("Not saved: " + (e && e.code || "error"), true); toast("Could not save. " + (e && e.message || "")); }
+  finally { inflight.delete(path); }
+}
+const saveChapter = (c, delay) => { c.updated = now(); queueWrite("chapters/" + c.id, strip(c), delay); };
+const saveMeta = () => queueWrite("book/meta", { meta: S.meta, parts: S.parts }, 300);
+const saveRef = r => queueWrite("refs/" + r.key, r, 200);
+const strip = c => ({ id: c.id, part: c.part, n: c.n, title: c.title, summary: c.summary || "", status: c.status || "planned", sections: c.sections || [], markdown: c.markdown || "", updated: c.updated || "" });
+
+/* ---------- connect ---------- */
+(async () => {
+  const timer = setTimeout(() => { if (!ready()) { S.failed = true; render(); } }, 10000);
+  const [d, dl] = await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("downloads")]).catch(() => [null, null]);
+  db = d; downloads = dl;
+  if (!db) { clearTimeout(timer); S.failed = true; setSync("Offline", true); render(); return; }
+  let booted = false;
+  const done = () => { if (ready()) { booted = true; clearTimeout(timer); S.failed = false; setSync(pending.size ? "Saving…" : "All changes saved"); render(); } };
+  const err = e => { setSync("Sync error: " + (e && e.code || ""), true); };
+  db.doc("book/meta").onSnapshot(s => { const v = s.exists ? s.data() : null; S.meta = v ? v.meta : null; S.parts = v ? v.parts || [] : []; S.loaded.meta = true; booted ? softRender() : done(); }, err);
+  db.collection("chapters").onSnapshot(s => {
+    for (const ch of s.docChanges()) {
+      const id = ch.doc.id;
+      if (ch.type === "removed") { delete S.chapters[id]; continue; }
+      if (pending.has("chapters/" + id) || (S.view === "chapter" && S.cid === id && document.activeElement && document.activeElement.closest && document.activeElement.closest(".cgrid"))) continue;
+      S.chapters[id] = Object.assign({ id }, ch.doc.data());
+    }
+    S.loaded.ch = true; booted ? softRender() : done();
+  }, err);
+  db.collection("refs").onSnapshot(s => {
+    for (const ch of s.docChanges()) { if (ch.type === "removed") delete S.refs[ch.doc.id]; else S.refs[ch.doc.id] = Object.assign({ key: ch.doc.id }, ch.doc.data()); }
+    S.loaded.refs = true; booted ? softRender() : done();
+  }, err);
+})();
+/* Re-render on remote changes unless the person is typing in this view */
+function softRender() {
+  const a = document.activeElement;
+  if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && app.contains(a)) { if (S.view === "chapter") preview(); return; }
+  render();
+}
+
+/* ---------- routing ---------- */
+document.querySelector(".views").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) go(b.dataset.view); });
+function go(view, cid) {
+  S.view = view; if (cid) { S.cid = cid; saveP(); }
+  const h = view === "chapter" && S.cid ? "ch-" + S.cid : view;
+  if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) {} }
+  render(); window.scrollTo(0, 0);
+}
+function fromHash() { const h = location.hash.slice(1); let m; if ((m = h.match(/^ch-(c[0-9a-z]+)$/))) { S.view = "chapter"; S.cid = m[1]; } else if (["outline", "refs", "export"].includes(h)) S.view = h; }
+addEventListener("hashchange", () => { fromHash(); render(); });
+fromHash();
+
+function render() {
+  document.querySelectorAll(".views button").forEach(b => b.dataset.view === S.view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (S.failed && !ready()) { app.innerHTML = `<div class="empty"><h2>The library could not be opened</h2><p class="lede">This page keeps the book in shared storage, which needs you to be signed in to claude.ai and to allow storage for this page. Reload to try again; nothing has been lost.</p></div>`; return; }
+  if (!ready()) return;
+  if (!S.meta && !chapters().length) { app.innerHTML = `<div class="empty"><h2>The library is empty</h2><p class="lede">Ask Claude to seed it from the outline in the repository, or import an export file on the Export page.</p><button class="btn primary" data-go="export">Go to Export</button></div>`; app.querySelector("[data-go]").onclick = () => go("export"); return; }
+  ({ outline, chapter: chapterView, refs: refsView, export: exportView })[S.view]();
+}
+
+/* ---------- outline ---------- */
+function counts() { const c = { planned: 0, draft: 0, reviewed: 0, ready: 0 }; chapters().forEach(x => c[x.status || "planned"]++); return c; }
+function outline() {
+  const cs = chapters(), c = counts(), total = cs.length || 1;
+  const words = cs.reduce((n, x) => n + R.words(x.markdown), 0);
+  app.innerHTML = `
+  <section class="ohead">
+    <div>
+      <h1>${esc(S.meta?.title || "Untitled")}</h1>
+      <p class="lede">${esc(S.meta?.subtitle || "")}</p>
+      <div class="tally">${STATES.map(s => `<div><b>${c[s]}</b><span><i class="dot st-${s}"></i>${ST[s]}</span></div>`).join("")}</div>
+      <div class="meter" title="Progress by chapter status"><i style="width:${100 * c.draft / total}%;background:var(--amber)"></i><i style="width:${100 * c.reviewed / total}%;background:var(--blue)"></i><i style="width:${100 * c.ready / total}%;background:var(--green)"></i></div>
+      <p class="wc" style="margin-top:10px">${S.parts.length} parts · ${cs.length} chapters · ${cs.reduce((n, x) => n + (x.sections || []).length, 0)} sections · ${words.toLocaleString("en")} words written</p>
+    </div>
+    <div class="archbox" id="arch"></div>
+  </section>
+  <div class="toolbar">
+    <input type="search" id="oq" placeholder="Find a chapter or section" value="${esc(S.q)}" aria-label="Find a chapter or section">
+    <select id="ofs" aria-label="Filter by status"><option value="">All statuses</option>${STATES.map(s => `<option value="${s}"${S.fst === s ? " selected" : ""}>${ST[s]}</option>`).join("")}</select>
+  </div>
+  <div class="parts" id="parts"></div>`;
+  const box = document.getElementById("arch");
+  const draw = () => { const W = box.clientWidth, H = box.clientHeight; if (W) box.innerHTML = R.arch(cs, S.parts, W, H); };
+  new ResizeObserver(draw).observe(box);
+  box.onclick = e => { const g = e.target.closest("[data-ch]"); if (g) go("chapter", g.dataset.ch); };
+  const oq = document.getElementById("oq"), ofs = document.getElementById("ofs");
+  oq.oninput = () => { S.q = oq.value; partsList(); };
+  ofs.onchange = () => { S.fst = ofs.value; partsList(); };
+  partsList();
+}
+function partsList() {
+  const t = S.q.trim().toLowerCase();
+  const html = S.parts.map(p => {
+    const rows = chapters().filter(c => c.part === p.id).filter(c => !S.fst || (c.status || "planned") === S.fst).filter(c => !t || (c.title + " " + c.summary + " " + (c.sections || []).map(s => s.title + " " + s.plan).join(" ") + " " + (c.markdown || "")).toLowerCase().includes(t));
+    if ((t || S.fst) && !rows.length) return "";
+    return `<section class="part"><h2><span class="pn">${esc(p.n)}</span><span class="grow">${esc(p.title)}</span></h2>
+      ${rows.map(c => { const w = R.words(c.markdown); return `<div class="ch" data-id="${esc(c.id)}" tabindex="0" role="button"><span class="n">${c.n}</span><span class="t">${esc(c.title)}</span><span class="pill st-${esc(c.status || "planned")}">${ST[c.status] || "Planned"}</span><span class="m">${(c.sections || []).length} sections${w ? " · " + w.toLocaleString("en") + " words" : ""}${c.updated ? " · edited " + new Date(c.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : ""}</span></div>`; }).join("")}
+      ${t || S.fst ? "" : `<button class="btn small addch" data-part="${esc(p.id)}">+ Chapter in Part ${esc(p.n)}</button>`}</section>`;
+  }).join("");
+  const el = document.getElementById("parts");
+  el.innerHTML = html || `<p class="lede">Nothing matches.</p>`;
+  el.onclick = e => {
+    const c = e.target.closest(".ch"); if (c) return go("chapter", c.dataset.id);
+    const a = e.target.closest(".addch"); if (a) addChapter(a.dataset.part);
+  };
+  el.onkeydown = e => { const c = e.target.closest(".ch"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go("chapter", c.dataset.id); } };
+}
+function addChapter(partId) {
+  const cs = chapters(), inPart = cs.filter(c => c.part === partId);
+  const n = inPart.length ? Math.max(...inPart.map(c => c.n)) + 1 : (cs.length ? Math.max(...cs.map(c => c.n)) + 1 : 1);
+  // make room: renumber later chapters
+  cs.filter(c => c.n >= n).forEach(c => { c.n++; saveChapter(c, 200); });
+  const id = "c" + Date.now().toString(36);
+  const c = { id, part: partId, n, title: "New chapter", summary: "", status: "planned", sections: [], markdown: "", updated: now() };
+  S.chapters[id] = c; saveChapter(c, 0); go("chapter", id);
+}
+
+/* ---------- chapter ---------- */
+function chapterView() {
+  const cs = chapters();
+  let c = S.chapters[S.cid] || cs[0];
+  if (!c) { app.innerHTML = `<div class="empty"><h2>No chapters yet</h2></div>`; return; }
+  S.cid = c.id;
+  const i = cs.indexOf(c), prev = cs[i - 1], next = cs[i + 1];
+  const part = S.parts.find(p => p.id === c.part);
+  app.innerHTML = `
+  <div class="chtop">
+    <div style="flex:1 1 300px"><div class="kick">Part ${esc(part?.n || "")} · ${esc(part?.title || "")}</div><h1>${c.n}. ${esc(c.title)}</h1></div>
+    <div class="row"><select id="jump" aria-label="Go to chapter" style="width:auto;max-width:260px">${cs.map(x => `<option value="${esc(x.id)}"${x.id === c.id ? " selected" : ""}>${x.n}. ${esc(x.title)}</option>`).join("")}</select>
+    <button class="btn small" id="prev" ${prev ? "" : "disabled"} aria-label="Previous chapter">←</button><button class="btn small" id="next" ${next ? "" : "disabled"} aria-label="Next chapter">→</button></div>
+  </div>
+  <div class="cgrid">
+    <aside class="side">
+      <div class="two"><label class="f">No.<input type="number" id="cn" min="1" value="${c.n}"></label><label class="f">Status<select id="cst">${STATES.map(s => `<option value="${s}"${(c.status || "planned") === s ? " selected" : ""}>${ST[s]}</option>`).join("")}</select></label></div>
+      <label class="f">Title<input type="text" id="ct" value="${esc(c.title)}"></label>
+      <label class="f">Part<select id="cp">${S.parts.map(p => `<option value="${esc(p.id)}"${p.id === c.part ? " selected" : ""}>${esc(p.n)}. ${esc(p.title)}</option>`).join("")}</select></label>
+      <label class="f">Summary<textarea id="csum">${esc(c.summary)}</textarea></label>
+      <div class="row" style="justify-content:space-between"><b style="font:700 15px var(--head)">Section plan</b><button class="btn small" id="addsec">+ Section</button></div>
+      <div class="secs" id="secs"></div>
+      <button class="btn small" id="fromplan" title="Write the section plan into the text as headings, with each plan as a note to replace">Start the text from this plan</button>
+      <div id="delwrap"><button class="btn small danger" id="delch">Delete chapter…</button></div>
+    </aside>
+    <section>
+      <div class="ins"><span class="lbl">Insert</span>${[["CASE", "Case"], ["STEPS", "Steps"], ["PEARL", "Pearl"], ["PITFALL", "Pitfall"], ["KEY", "Key points"], ["EVIDENCE", "Evidence"]].map(([k, l]) => `<button class="btn small" data-box="${k}">${l}</button>`).join("")}<button class="btn small" data-ins="fig">Figure</button><button class="btn small" data-ins="table">Table</button><select id="cite" style="width:auto;font-size:14px;padding:4px 8px" aria-label="Insert a citation"><option value="">Cite…</option>${Object.values(S.refs).sort((a, b) => a.key.localeCompare(b.key)).map(r => `<option value="${esc(r.key)}">${esc(r.key)}</option>`).join("")}</select><span class="wc" id="wc"></span></div>
+      <div class="tabs" role="group" aria-label="Editor or preview"><button data-tab="write">Write</button><button data-tab="preview">Preview</button></div>
+      <div class="split" data-tab="${esc(S.tab)}">
+        <div class="edw"><textarea id="md" spellcheck="true" placeholder="Write the chapter in Markdown. ## starts a section. See the writing guide on the Export page.">${esc(c.markdown)}</textarea></div>
+        <div class="pv"><div class="text" id="pv"></div></div>
+      </div>
+    </section>
+  </div>`;
+  const $ = id => document.getElementById(id);
+  $("jump").onchange = e => go("chapter", e.target.value);
+  if (prev) $("prev").onclick = () => go("chapter", prev.id);
+  if (next) $("next").onclick = () => go("chapter", next.id);
+  const field = (id, key, conv) => $(id).addEventListener("input", e => { c[key] = conv ? conv(e.target.value) : e.target.value; saveChapter(c); if (key !== "summary") document.querySelector(".chtop h1").textContent = c.n + ". " + c.title; preview(); });
+  field("ct", "title"); field("csum", "summary");
+  $("cn").addEventListener("change", e => { const v = Math.max(1, parseInt(e.target.value) || c.n); renumber(c, v); });
+  $("cst").onchange = e => { c.status = e.target.value; saveChapter(c, 0); toast(`Chapter ${c.n} is now ${ST[c.status]}`); };
+  $("cp").onchange = e => { c.part = e.target.value; saveChapter(c, 0); render(); };
+  const md = $("md");
+  md.addEventListener("input", () => { c.markdown = md.value; saveChapter(c, 1200); preview(); });
+  md.addEventListener("keydown", e => { if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); insertAt("  "); } });
+  document.querySelector(".ins").onclick = e => {
+    const b = e.target.closest("[data-box]"), f = e.target.closest("[data-ins]");
+    if (b) insertBlock(`> [!${b.dataset.box}] ${b.dataset.box === "CASE" ? "A patient aged … with …" : b.dataset.box === "STEPS" ? "Bending …" : "Title"}\n> ${b.dataset.box === "STEPS" ? "1. First step\n> 2. Second step" : "Text."}`);
+    else if (f && f.dataset.ins === "fig") insertBlock("![Caption of the figure](fig:what the drawing should show)");
+    else if (f && f.dataset.ins === "table") insertBlock("| Column | Column |\n|---|---|\n| | |\nTable: Caption");
+  };
+  $("cite").onchange = e => { if (e.target.value) { insertAt(`[@${e.target.value}]`); e.target.value = ""; } };
+  document.querySelector(".tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (!b) return; S.tab = b.dataset.tab; saveP(); document.querySelector(".split").dataset.tab = S.tab; tabsState(); };
+  tabsState();
+  $("addsec").onclick = () => { c.sections = (c.sections || []).concat([{ title: "New section", plan: "" }]); saveChapter(c, 300); secs(c); };
+  $("fromplan").onclick = () => {
+    const sk = (c.sections || []).map(s => `## ${s.title}\n\n<!-- Plan: ${s.plan} -->\n\n`).join("");
+    if (c.markdown.trim()) { md.value = c.markdown.replace(/\s*$/, "\n\n") + sk; } else md.value = sk;
+    c.markdown = md.value; saveChapter(c, 0); preview(); toast("Section headings added to the text");
+  };
+  $("delch").onclick = () => {
+    $("delwrap").innerHTML = `<div class="confirm"><b>Delete Chapter ${c.n}, “${esc(c.title)}”?</b><span>Its text and section plan will be removed for good. Export first if you may want it back.</span><div class="row"><button class="btn small danger" id="delyes">Delete</button><button class="btn small" id="delno">Keep it</button></div></div>`;
+    $("delno").onclick = () => render();
+    $("delyes").onclick = () => { delete S.chapters[c.id]; queueWrite("chapters/" + c.id, null, 0); chapters().filter(x => x.n > c.n).forEach(x => { x.n--; saveChapter(x, 200); }); S.cid = null; go("outline"); toast("Chapter deleted"); };
+  };
+  secs(c); preview();
+  function insertAt(s) { const a = md.selectionStart, b = md.selectionEnd; md.setRangeText(s, a, b, "end"); md.focus(); md.dispatchEvent(new Event("input")); }
+  function insertBlock(s) { const a = md.selectionStart, before = md.value.slice(0, a); insertAt((before && !/\n\n$/.test(before) ? (/\n$/.test(before) ? "\n" : "\n\n") : "") + s + "\n\n"); }
+}
+function tabsState() { document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === S.tab)); }
+function secs(c) {
+  const el = document.getElementById("secs"); if (!el) return;
+  el.innerHTML = (c.sections || []).map((s, i) => `<div class="sec" data-i="${i}"><div class="sh"><b>${c.n}.${i + 1}</b><input type="text" data-k="title" value="${esc(s.title)}" aria-label="Section title"><button class="ico" data-a="up" title="Move up" aria-label="Move up">↑</button><button class="ico" data-a="down" title="Move down" aria-label="Move down">↓</button><button class="ico" data-a="del" title="Remove" aria-label="Remove section">×</button></div><textarea data-k="plan" aria-label="What this section covers" placeholder="What this section covers">${esc(s.plan)}</textarea></div>`).join("") || `<p class="wc">No sections planned.</p>`;
+  el.oninput = e => { const box = e.target.closest(".sec"); if (!box) return; c.sections[+box.dataset.i][e.target.dataset.k] = e.target.value; saveChapter(c); preview(); };
+  el.onclick = e => {
+    const b = e.target.closest("[data-a]"); if (!b) return; const i = +b.closest(".sec").dataset.i, a = c.sections;
+    if (b.dataset.a === "del") a.splice(i, 1);
+    else { const j = b.dataset.a === "up" ? i - 1 : i + 1; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; }
+    saveChapter(c, 300); secs(c); preview();
+  };
+}
+function preview() {
+  const c = S.chapters[S.cid], el = document.getElementById("pv"); if (!c || !el) return;
+  const r = R.chapter(c, refsByKey());
+  el.innerHTML = r.html;
+  const missing = r.cites.filter(k => !S.refs[k]);
+  document.getElementById("wc").textContent = `${R.words(c.markdown).toLocaleString("en")} words · ${r.counts.cases} cases · ${r.counts.figures} figures · ${r.counts.tables} tables${missing.length ? " · " + missing.length + " missing reference" + (missing.length > 1 ? "s" : "") : ""}`;
+}
+function renumber(c, v) {
+  const cs = chapters().filter(x => x.id !== c.id);
+  cs.splice(Math.min(v - 1, cs.length), 0, c);
+  cs.forEach((x, i) => { if (x.n !== i + 1) { x.n = i + 1; saveChapter(x, 200); } });
+  render();
+}
+
+/* ---------- references ---------- */
+function refsView() {
+  const rs = Object.values(S.refs).sort((a, b) => a.key.localeCompare(b.key));
+  const used = {}; chapters().forEach(c => R.chapter(c, S.refs).cites.forEach(k => (used[k] = used[k] || []).push(c.n)));
+  const un = rs.filter(r => !r.verified).length;
+  const e = S.rEdit;
+  const t = S.rq.trim().toLowerCase();
+  const shown = rs.filter(r => (!S.rOnlyUn || !r.verified) && (!t || (r.key + " " + r.cite + " " + (r.note || "")).toLowerCase().includes(t)));
+  const missing = Object.keys(used).filter(k => !S.refs[k]);
+  app.innerHTML = `
+  <h1>References</h1>
+  <p class="lede">${rs.length} sources, ${un} not yet checked. Cite one in a chapter as <code>[@key]</code>. Mark a source checked only after comparing authors, year, journal, volume and pages with PubMed, the DOI or the publisher.</p>
+  ${missing.length ? `<p class="lede" style="color:var(--red)">Cited but missing here: ${missing.map(k => `<code>${esc(k)}</code> (ch. ${used[k].join(", ")})`).join(", ")}</p>` : ""}
+  ${e ? `<form class="rform" id="rform">
+    <label class="f">Key<input type="text" id="rk" value="${esc(e.key)}" placeholder="proffit2019" ${e.isNew ? "" : "readonly"} required pattern="[A-Za-z0-9_-]+"></label>
+    <label class="f">Note<input type="text" id="rn" value="${esc(e.note || "")}" placeholder="What it is used for"></label>
+    <label class="f wide">Citation (Vancouver style; *italic* for book titles)<textarea id="rc" style="min-height:70px">${esc(e.cite || "")}</textarea></label>
+    <label class="f">DOI<input type="text" id="rd" value="${esc(e.doi || "")}" placeholder="10.1016/…"></label>
+    <label class="f">URL<input type="text" id="ru" value="${esc(e.url || "")}" placeholder="https://…"></label>
+    <label class="chk wide"><input type="checkbox" id="rv" ${e.verified ? "checked" : ""}> Checked against the source</label>
+    <div class="row wide"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" id="rcancel">Cancel</button>${e.isNew ? "" : `<button class="btn danger" type="button" id="rdel" style="margin-left:auto">Delete…</button>`}</div>
+    <div class="wide" id="rconfirm"></div>
+  </form>` : ""}
+  <div class="toolbar"><input type="search" id="rq" placeholder="Find a reference" value="${esc(S.rq)}" aria-label="Find a reference"><label class="chk"><input type="checkbox" id="ronly" ${S.rOnlyUn ? "checked" : ""}> Unchecked only</label><button class="btn primary" id="radd">+ Reference</button></div>
+  <div class="rlist">${shown.map(r => `<div class="r"><span class="k">${esc(r.key)}</span><div><div class="c">${R.reference(r)}</div><div class="u">${r.note ? esc(r.note) + " · " : ""}${used[r.key] ? "Cited in ch. " + used[r.key].join(", ") : "Not cited yet"}</div></div><button class="btn small" data-edit="${esc(r.key)}">Edit</button></div>`).join("") || `<p class="lede" style="padding-top:12px">No references match.</p>`}</div>`;
+  const $ = id => document.getElementById(id);
+  $("rq").oninput = ev => { S.rq = ev.target.value; const pos = ev.target.selectionStart; refsView(); const n = $("rq"); n.focus(); n.setSelectionRange(pos, pos); };
+  $("ronly").onchange = ev => { S.rOnlyUn = ev.target.checked; refsView(); };
+  $("radd").onclick = () => { S.rEdit = { isNew: true, key: "", cite: "", doi: "", url: "", note: "", verified: false }; refsView(); $("rk").focus(); };
+  app.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => { S.rEdit = Object.assign({}, S.refs[b.dataset.edit]); refsView(); window.scrollTo(0, 0); });
+  if (e) {
+    $("rcancel").onclick = () => { S.rEdit = null; refsView(); };
+    $("rform").onsubmit = ev => {
+      ev.preventDefault();
+      const key = $("rk").value.trim();
+      if (!/^[A-Za-z0-9_-]+$/.test(key)) return toast("The key can use letters, digits, - and _ only");
+      if (e.isNew && S.refs[key]) return toast("That key is already used");
+      const r = { key, cite: $("rc").value.trim(), doi: $("rd").value.trim().replace(/^https?:\/\/doi\.org\//, ""), url: $("ru").value.trim(), note: $("rn").value.trim(), verified: $("rv").checked };
+      S.refs[key] = r; saveRef(r); S.rEdit = null; refsView(); toast("Reference saved");
+    };
+    if (!e.isNew) $("rdel").onclick = () => {
+      $("rconfirm").innerHTML = `<div class="confirm"><b>Delete ${esc(e.key)}?</b>${used[e.key] ? `<span>It is cited in chapter ${used[e.key].join(", ")}; those citations will show as missing.</span>` : ""}<div class="row"><button class="btn small danger" type="button" id="rdy">Delete</button><button class="btn small" type="button" id="rdn">Keep it</button></div></div>`;
+      $("rdn").onclick = () => { $("rconfirm").innerHTML = ""; };
+      $("rdy").onclick = () => { delete S.refs[e.key]; queueWrite("refs/" + e.key, null, 0); S.rEdit = null; refsView(); toast("Reference deleted"); };
+    };
+  }
+}
+
+/* ---------- export / import ---------- */
+const GUIDE = `How to write a chapter for Clinical Orthodontics (Markdown)
+
+Audience: dentists and orthodontic residents. Clinical, evidence-based, British spelling.
+
+## Section title          one per planned section; numbered automatically (e.g. 11.2)
+### Subheading            inside a section
+Paragraphs, **bold**, *italic*, lists (- or 1.), tables (| a | b |).
+Table: Caption            line right under a table gives it a number and caption
+![Caption](fig:what the drawing shows)   a numbered figure; fig: marks one still to be drawn
+[@key] or [@key1; @key2]  a citation; the key must exist on the References page
+Boxes (every line starts with >):
+> [!CASE] A 12-year-old girl with …     clinical case, numbered (Case 11.1)
+> [!STEPS] Bending a T-loop             numbered steps (use 1. 2. 3. inside)
+> [!PEARL] / [!PITFALL] / [!KEY] / [!EVIDENCE] / [!NOTE] / [!DEFINITION]
+<!-- comments are not shown -->
+
+Every clinical claim needs a source. Never invent a citation: add it to References and leave it unchecked until verified.`;
+
+function exportView() {
+  const cs = chapters(), c = counts();
+  app.innerHTML = `
+  <h1>Export and import</h1>
+  <p class="lede">The library here is the master copy of the book. To publish, export it and give the file to Claude, which rebuilds the website at phillipxnguyen.github.io/ortho from it.</p>
+  <div class="cards">
+    <div class="card"><h2>Export the library</h2><p>${cs.length} chapters (${c.draft} draft, ${c.reviewed} reviewed, ${c.ready} book-ready), ${Object.keys(S.refs).length} references, as one JSON file.</p>
+      <div class="row"><button class="btn primary" id="exp"${downloads ? "" : " disabled"}>Download ortho-library.json</button><button class="btn" id="expcopy">Copy JSON</button></div>${downloads ? "" : `<p class="wc">Downloads are not available in this view; use Copy JSON.</p>`}</div>
+    <div class="card"><h2>Book details</h2>
+      <label class="f">Title<input type="text" id="mt" value="${esc(S.meta?.title || "")}"></label>
+      <label class="f">Subtitle<input type="text" id="ms" value="${esc(S.meta?.subtitle || "")}"></label>
+      <div class="row" style="flex-wrap:nowrap"><label class="f" style="flex:1">Author<input type="text" id="ma" value="${esc(S.meta?.author || "")}"></label><label class="f" style="flex:1">Edition<input type="text" id="me" value="${esc(S.meta?.edition || "")}"></label></div>
+      <p class="wc">Parts: ${S.parts.map(p => `<span>${esc(p.n)}. <input type="text" data-part="${esc(p.id)}" value="${esc(p.title)}" style="width:auto;display:inline-block;padding:2px 6px;font-size:14px;margin:2px 0"></span>`).join(" ")}</p></div>
+    <div class="card"><h2>Writing guide</h2><p>The format every chapter uses. Give it to anyone, or any AI, drafting a chapter.</p><pre class="guide">${esc(GUIDE)}</pre><div><button class="btn small" id="gcopy">Copy the guide</button></div></div>
+    <div class="card"><h2>Import</h2><p>Replace the whole library with an export file. Chapters and references not in the file are removed.</p><input type="file" id="imp" accept=".json,application/json"><div id="impc"></div></div>
+  </div>`;
+  const $ = id => document.getElementById(id);
+  const json = () => JSON.stringify({ format: "ortho-library/1", exported: now(), meta: S.meta, parts: S.parts, chapters: chapters().map(strip), refs: Object.values(S.refs).sort((a, b) => a.key.localeCompare(b.key)) }, null, 1);
+  if (downloads) $("exp").onclick = async () => { try { await downloads.save({ filename: "ortho-library.json", data: json() }); toast("Exported"); } catch (e) { toast(e && e.code === "declined" ? "Download cancelled" : "Could not download: " + (e && e.code || "")); } };
+  $("expcopy").onclick = async () => { try { await navigator.clipboard.writeText(json()); toast("Library copied as JSON"); } catch (e) { toast("Copy failed; try Download"); } };
+  $("gcopy").onclick = async () => { try { await navigator.clipboard.writeText(GUIDE); toast("Guide copied"); } catch (e) { toast("Copy failed"); } };
+  [["mt", "title"], ["ms", "subtitle"], ["ma", "author"], ["me", "edition"]].forEach(([id, k]) => $(id).oninput = e => { S.meta = Object.assign({}, S.meta, { [k]: e.target.value }); saveMeta(); });
+  app.querySelectorAll("[data-part]").forEach(inp => inp.oninput = () => { const p = S.parts.find(x => x.id === inp.dataset.part); if (p) { p.title = inp.value; saveMeta(); } });
+  $("imp").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    let lib; try { lib = JSON.parse(await f.text()); } catch (er) { $("impc").innerHTML = `<p class="missing">That file is not valid JSON.</p>`; return; }
+    if (!lib || !/^ortho-library\//.test(lib.format || "") || !Array.isArray(lib.chapters)) { $("impc").innerHTML = `<p class="missing">That is not an Ortho Library export.</p>`; return; }
+    $("impc").innerHTML = `<div class="confirm"><b>Replace the library with ${lib.chapters.length} chapters and ${(lib.refs || []).length} references from ${esc(f.name)}?</b><span>What is here now will be overwritten.</span><div class="row"><button class="btn small danger" id="impy">Replace</button><button class="btn small" id="impn">Cancel</button></div></div>`;
+    $("impn").onclick = () => { $("impc").innerHTML = ""; e.target.value = ""; };
+    $("impy").onclick = async () => {
+      setSync("Importing…");
+      try {
+        const ids = new Set(lib.chapters.map(c => c.id)), keys = new Set((lib.refs || []).map(r => r.key));
+        await db.doc("book/meta").set({ meta: lib.meta || {}, parts: lib.parts || [] });
+        for (const c of lib.chapters) { S.chapters[c.id] = c; await db.doc("chapters/" + c.id).set(strip(c)); }
+        for (const id of Object.keys(S.chapters)) if (!ids.has(id)) { delete S.chapters[id]; await db.doc("chapters/" + id).delete(); }
+        for (const r of lib.refs || []) { S.refs[r.key] = r; await db.doc("refs/" + r.key).set(r); }
+        for (const k of Object.keys(S.refs)) if (!keys.has(k)) { delete S.refs[k]; await db.doc("refs/" + k).delete(); }
+        setSync("All changes saved"); toast("Library imported"); go("outline");
+      } catch (er) { setSync("Import stopped: " + (er && er.code || "error"), true); }
+    };
+  };
+}
+}
+</script>
