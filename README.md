@@ -1,6 +1,6 @@
 # Clinical Orthodontics
 
-*From diagnosis to the last wire bend*: a clinical orthodontics textbook in English for dentists and orthodontic residents. It follows the clinician's way of working: diagnosis, the malocclusions one by one, appliances, treatment philosophies, wires and wire bending, mechanics by stage, interdisciplinary care and complications.
+*From diagnosis to the last wire bend*: a clinical orthodontics textbook in English for dentists and orthodontic residents. It teaches the way a good clinical teacher does: each section starts from what is seen in the clinic, shows what the research found, then takes the reader's next question ("why?") and answers it from mechanism, with the numbers worked out. It follows the clinician's way of working: diagnosis, the malocclusions one by one, appliances, treatment philosophies, wires and wire bending, mechanics by stage, interdisciplinary care and complications.
 
 **Read it:** https://phillipxnguyen.github.io/ortho/
 
@@ -8,13 +8,13 @@ There is no build step for readers: the site is `index.html` with the book in `d
 
 ## Status
 
-The outline is complete: 10 parts, 55 chapters, 283 planned sections. Chapters are being written; each one shows its status (Planned, Draft, Reviewed, Book-ready), and a planned chapter shows the sections it will cover.
+The outline is complete: 10 parts and 56 chapters. Chapter 21, *Canted Occlusal Plane*, is the first written chapter (draft). Chapters are being written; each one shows its status (Planned, Draft, Reviewed, Book-ready), and a planned chapter shows the sections it will cover.
 
 ## Contents
 
 - **I · Foundations**: biology of tooth movement; craniofacial growth; development of the dentition; biomechanics.
 - **II · Diagnosis and Treatment Planning**: examination; model and space analysis; radiographs and cephalometrics; from problem list to treatment plan.
-- **III · The Malocclusions**: crowding; spacing; Class II/1; Class II/2; Class III; open bite; deep bite; posterior crossbite; anterior crossbite; impacted teeth; missing teeth; asymmetry; cleft lip and palate; the adult patient; sleep-disordered breathing.
+- **III · The Malocclusions**: crowding; spacing; Class II/1; Class II/2; Class III; open bite; deep bite; posterior crossbite; anterior crossbite; impacted teeth; missing teeth; asymmetry; canted occlusal plane (including mandibular lateral displacement); cleft lip and palate; the adult patient; sleep-disordered breathing.
 - **IV · Appliances**: removable; functional; expansion, headgear and facemask; fixed appliances; self-ligating, lingual and aesthetic; clear aligners; TADs.
 - **V · Treatment Philosophies**: Tweed; Begg and Tip-Edge; Ricketts bioprogressive; straight-wire (Andrews, Roth, MBT); Damon; Burstone segmented arch; others.
 - **VI · Wires and Wire Bending**: materials and sequencing; instruments and basics; first-, second- and third-order bends; loops and springs; auxiliary arches; finishing bends.
@@ -26,7 +26,7 @@ The outline is complete: 10 parts, 55 chapters, 283 planned sections. Chapters a
 ## The site
 
 - **Contents:** the home page lists every part and chapter with a one-line summary; chapters that are written show their status (Draft, Reviewed, Book-ready). A search also looks inside section plans and chapter text.
-- **Chapter pages:** a plain textbook layout in Source Serif and Source Sans: the chapter number, title, part and summary, then numbered sections (11.1, 11.2…) with a section list beside the text that follows your place. Clinical cases, step-by-step procedures (such as wire bends), clinical pearls, pitfalls, key points and evidence each have their own box; figures and tables are numbered; citations are numbered and listed at the end of the chapter.
+- **Chapter pages:** a plain textbook layout in Source Serif and Source Sans: the chapter number, title, part and summary, then numbered sections (11.1, 11.2…) with a section list beside the text that follows your place. Two kinds of box carry the teaching: “What the source says” (a study, what it did and what it found) and “The reader asks” (the next question, answered in the text that follows). Clinical cases, step-by-step procedures (such as wire bends), clinical pearls, pitfalls, key points and evidence each have their own box; figures and tables are numbered; citations are numbered and listed at the end of the chapter.
 - **Map:** the clinical pathway through the book as a flowchart (examination → records → problem list → malocclusion → appliance and philosophy → wires → levelling → space closure → elastics → finishing → retention, with surgery, periodontics and risks where they come in), and a branch diagram of each part. Click a box to open its chapter.
 - **Chapter maps:** every chapter opens with the chapters it builds on and the ones that lead on from it, drawn as a small flowchart, and a branch diagram of its sections. Chapters can hold their own decision trees and sequences, numbered as diagrams.
 - **References:** every source in one list; sources not yet checked against PubMed, the DOI or the publisher are marked *unverified*.

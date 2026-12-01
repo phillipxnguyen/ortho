@@ -119,6 +119,11 @@ label.f{display:flex;flex-direction:column;gap:4px;font:600 13px var(--head);col
 .box .bh{margin-bottom:6px}
 .box .bk{display:block;font:600 12px var(--head);text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
 .box .bt{display:block;font:700 16px/1.35 var(--head)}
+.box-ask{background:none;border-left:3px solid var(--soft);padding:4px 0 2px 16px;margin:26px 0 14px}
+.box-ask .bk{color:var(--soft)}
+.box-ask .bt{font-style:italic}
+.box-ask .bb p{margin-bottom:6px}
+.box-source{background:none;border:1px solid var(--rule);border-left:3px solid var(--blue)}
 .box-pitfall{border-left-color:var(--ink)}.box-pitfall .bk{color:var(--ink)}
 .box-steps ol{padding-left:24px}
 figure{margin:20px 0}
@@ -257,7 +262,7 @@ function loadMermaid() {
 async function draw(el) {
   if (!el || !el.querySelector("pre.mermaid")) return;
   try { await loadMermaid(); } catch (e) { return; }
-  R.drawDiagrams(el, t => { const c = t.id ? S.chapters[t.id] : chapters().find(x => x.n === t.n); if (c) go("chapter", c.id); });
+  R.drawDiagrams(el, t => { const c = S.chapters[t.id]; if (c) go("chapter", c.id); }, chapters());
 }
 
 /* ---------- connect ---------- */
@@ -389,7 +394,7 @@ function chapterView() {
       <div id="delwrap"><button class="btn small danger" id="delch">Delete chapter…</button></div>
     </aside>
     <section>
-      <div class="ins"><span class="lbl">Insert</span>${[["CASE", "Case"], ["STEPS", "Steps"], ["PEARL", "Pearl"], ["PITFALL", "Pitfall"], ["KEY", "Key points"], ["EVIDENCE", "Evidence"]].map(([k, l]) => `<button class="btn small" data-box="${k}">${l}</button>`).join("")}<button class="btn small" data-ins="fig">Figure</button><button class="btn small" data-ins="table">Table</button><button class="btn small" data-ins="flow">Decision tree</button><button class="btn small" data-ins="seq">Sequence</button><select id="cite" style="width:auto;font-size:14px;padding:4px 8px" aria-label="Insert a citation"><option value="">Cite…</option>${Object.values(S.refs).sort((a, b) => a.key.localeCompare(b.key)).map(r => `<option value="${esc(r.key)}">${esc(r.key)}</option>`).join("")}</select><span class="wc" id="wc"></span></div>
+      <div class="ins"><span class="lbl">Insert</span>${[["ASK", "Question"], ["SOURCE", "Source"], ["CASE", "Case"], ["STEPS", "Steps"], ["PEARL", "Pearl"], ["PITFALL", "Pitfall"], ["KEY", "Key points"], ["EVIDENCE", "Evidence"]].map(([k, l]) => `<button class="btn small" data-box="${k}">${l}</button>`).join("")}<button class="btn small" data-ins="fig">Figure</button><button class="btn small" data-ins="table">Table</button><button class="btn small" data-ins="flow">Decision tree</button><button class="btn small" data-ins="seq">Sequence</button><select id="cite" style="width:auto;font-size:14px;padding:4px 8px" aria-label="Insert a citation"><option value="">Cite…</option>${Object.values(S.refs).sort((a, b) => a.key.localeCompare(b.key)).map(r => `<option value="${esc(r.key)}">${esc(r.key)}</option>`).join("")}</select><span class="wc" id="wc"></span></div>
       <div class="tabs" role="group" aria-label="Editor or preview"><button data-tab="write">Write</button><button data-tab="preview">Preview</button></div>
       <div class="split" data-tab="${esc(S.tab)}">
         <div class="edw"><textarea id="md" spellcheck="true" placeholder="Write the chapter in Markdown. ## starts a section. See the writing guide on the Export page.">${esc(c.markdown)}</textarea></div>
@@ -416,7 +421,7 @@ function chapterView() {
   md.addEventListener("keydown", e => { if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); insertAt("  "); } });
   document.querySelector(".ins").onclick = e => {
     const b = e.target.closest("[data-box]"), f = e.target.closest("[data-ins]");
-    if (b) insertBlock(`> [!${b.dataset.box}] ${b.dataset.box === "CASE" ? "A patient aged … with …" : b.dataset.box === "STEPS" ? "Bending …" : "Title"}\n> ${b.dataset.box === "STEPS" ? "1. First step\n> 2. Second step" : "Text."}`);
+    if (b) insertBlock(`> [!${b.dataset.box}] ${b.dataset.box === "CASE" ? "A patient aged … with …" : b.dataset.box === "STEPS" ? "Bending …" : b.dataset.box === "ASK" ? "But why does …?" : b.dataset.box === "SOURCE" ? "Author (year), what was studied" : "Title"}\n> ${b.dataset.box === "STEPS" ? "1. First step\n> 2. Second step" : "Text."}`);
     else if (f && f.dataset.ins === "fig") insertBlock("![Caption of the figure](fig:what the drawing should show)");
     else if (f && f.dataset.ins === "flow") insertBlock("```mermaid\nflowchart TD\n  A[Finding] --> B{Question?}\n  B -- Yes --> C[Option 1]\n  B -- No --> D[Option 2]\n```\nDiagram: Caption");
     else if (f && f.dataset.ins === "seq") insertBlock("```mermaid\nflowchart LR\n  A[Step 1] --> B[Step 2] --> C[Step 3]\n```\nDiagram: Caption");
@@ -546,6 +551,10 @@ function refsView() {
 const GUIDE = `How to write a chapter for Clinical Orthodontics (Markdown)
 
 Audience: dentists and orthodontic residents. Clinical, evidence-based, British spelling.
+
+Teach, don't list. Each section: a clinical observation → what a source found (> [!SOURCE]) → the reader's next question (> [!ASK]) → the answer from mechanism, numbers worked out → the clinical consequence → the next question. Lists only for steps, options and key points.
+> [!SOURCE] Author (year): what was studied     what it did and found, with numbers and [@key]
+> [!ASK] But why does …?                         the question; the answer follows in the text
 
 ## Section title          one per planned section; numbered automatically (e.g. 11.2)
 ### Subheading            inside a section

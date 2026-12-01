@@ -1,11 +1,11 @@
 {
  "format": "ortho-library/1",
- "exported": "2026-12-01T08:57:42+00:00",
+ "exported": "2026-12-01T09:27:03+00:00",
  "meta": {
-  "title": "Clinical Orthodontics",
-  "subtitle": "From diagnosis to the last wire bend",
   "author": "",
-  "edition": "First edition"
+  "edition": "First edition",
+  "subtitle": "From diagnosis to the last wire bend",
+  "title": "Clinical Orthodontics"
  },
  "parts": [
   {
@@ -61,2052 +61,2177 @@
  ],
  "chapters": [
   {
+   "builds_on": [],
    "id": "c01",
-   "part": "p1",
+   "markdown": "",
    "n": 1,
-   "title": "The Biology of Tooth Movement",
+   "part": "p1",
+   "sections": [
+    {
+     "plan": "PDL fibres, fluid, cells and alveolar bone; pressure and tension sides.",
+     "title": "The periodontium under load"
+    },
+    {
+     "plan": "mechanotransduction, the RANKL/RANK/OPG pathway, inflammatory mediators, the initial, lag and post-lag phases.",
+     "title": "From force to remodelling"
+    },
+    {
+     "plan": "hyalinisation, why heavy forces stall movement and hurt.",
+     "title": "Frontal and undermining resorption"
+    },
+    {
+     "plan": "the evidence on force magnitude, continuous vs intermittent vs interrupted forces, typical values per movement.",
+     "title": "Optimal force"
+    },
+    {
+     "plan": "drugs that slow or speed it (NSAIDs, bisphosphonates), corticotomy, micro-osteoperforation, vibration and photobiomodulation: what the evidence supports.",
+     "title": "Modulating the rate of movement"
+    },
+    {
+     "plan": "pain, mobility, root resorption and the biological limits of movement (the cortical envelope).",
+     "title": "Clinical consequences"
+    }
+   ],
+   "status": "planned",
    "summary": "What happens in the periodontal ligament and bone when a force is applied, and why light continuous forces move teeth best.",
-   "status": "planned",
-   "sections": [
-    {
-     "title": "The periodontium under load",
-     "plan": "PDL fibres, fluid, cells and alveolar bone; pressure and tension sides."
-    },
-    {
-     "title": "From force to remodelling",
-     "plan": "mechanotransduction, the RANKL/RANK/OPG pathway, inflammatory mediators, the initial, lag and post-lag phases."
-    },
-    {
-     "title": "Frontal and undermining resorption",
-     "plan": "hyalinisation, why heavy forces stall movement and hurt."
-    },
-    {
-     "title": "Optimal force",
-     "plan": "the evidence on force magnitude, continuous vs intermittent vs interrupted forces, typical values per movement."
-    },
-    {
-     "title": "Modulating the rate of movement",
-     "plan": "drugs that slow or speed it (NSAIDs, bisphosphonates), corticotomy, micro-osteoperforation, vibration and photobiomodulation: what the evidence supports."
-    },
-    {
-     "title": "Clinical consequences",
-     "plan": "pain, mobility, root resorption and the biological limits of movement (the cortical envelope)."
-    }
-   ],
-   "markdown": "",
-   "updated": "",
-   "builds_on": []
+   "title": "The Biology of Tooth Movement",
+   "updated": ""
   },
   {
+   "builds_on": [],
    "id": "c02",
-   "part": "p1",
+   "markdown": "",
    "n": 2,
-   "title": "Craniofacial Growth and Development",
-   "summary": "How the face grows, when it grows, and how much of it orthodontics can change.",
-   "status": "planned",
+   "part": "p1",
    "sections": [
     {
-     "title": "Mechanisms of growth",
-     "plan": "sutures, synchondroses, the condylar cartilage, surface remodelling, displacement."
+     "plan": "sutures, synchondroses, the condylar cartilage, surface remodelling, displacement.",
+     "title": "Mechanisms of growth"
     },
     {
-     "title": "Growth of the maxilla and mandible",
-     "plan": "direction, rotations (Björk), vertical and transverse growth."
+     "plan": "direction, rotations (Björk), vertical and transverse growth.",
+     "title": "Growth of the maxilla and mandible"
     },
     {
-     "title": "Timing",
-     "plan": "the pubertal growth spurt, skeletal maturity indicators (hand–wrist, cervical vertebral maturation), their reliability."
+     "plan": "the pubertal growth spurt, skeletal maturity indicators (hand–wrist, cervical vertebral maturation), their reliability.",
+     "title": "Timing"
     },
     {
-     "title": "Growth patterns",
-     "plan": "horizontal and vertical growers, prediction and its limits."
+     "plan": "horizontal and vertical growers, prediction and its limits.",
+     "title": "Growth patterns"
     },
     {
-     "title": "Growth after adolescence",
-     "plan": "late mandibular growth, adult facial ageing and its effect on the result."
+     "plan": "late mandibular growth, adult facial ageing and its effect on the result.",
+     "title": "Growth after adolescence"
     },
     {
-     "title": "Can we change growth?",
-     "plan": "what functional and orthopaedic appliances really do, in the light of randomised trials."
+     "plan": "what functional and orthopaedic appliances really do, in the light of randomised trials.",
+     "title": "Can we change growth?"
     }
    ],
-   "markdown": "",
-   "updated": "",
-   "builds_on": []
+   "status": "planned",
+   "summary": "How the face grows, when it grows, and how much of it orthodontics can change.",
+   "title": "Craniofacial Growth and Development",
+   "updated": ""
   },
   {
-   "id": "c03",
-   "part": "p1",
-   "n": 3,
-   "title": "Development of the Dentition and Occlusion",
-   "summary": "The normal sequence from the primary to the permanent dentition, so that deviations are recognised early.",
-   "status": "planned",
-   "sections": [
-    {
-     "title": "The primary dentition",
-     "plan": "spacing, primate spaces, terminal planes."
-    },
-    {
-     "title": "The mixed dentition",
-     "plan": "incisor liability, the ugly duckling stage, leeway space, the molar relationship in transition."
-    },
-    {
-     "title": "Eruption timing and sequence",
-     "plan": "norms and significant deviations."
-    },
-    {
-     "title": "The permanent dentition",
-     "plan": "Andrews' six keys to normal occlusion."
-    },
-    {
-     "title": "Functional occlusion",
-     "plan": "centric relation, mutually protected occlusion, guidance."
-    },
-    {
-     "title": "When to watch and when to act",
-     "plan": "a checklist for the general dentist."
-    }
-   ],
-   "markdown": "",
-   "updated": "",
    "builds_on": [
     "c02"
-   ]
-  },
-  {
-   "id": "c04",
+   ],
+   "id": "c03",
+   "markdown": "",
+   "n": 3,
    "part": "p1",
-   "n": 4,
-   "title": "Biomechanics: Forces, Moments and Tooth Movement",
-   "summary": "The physics every orthodontist uses daily: how a force system on a bracket becomes a movement of the tooth.",
-   "status": "planned",
    "sections": [
     {
-     "title": "Force, moment and couple",
-     "plan": "definitions, units, vectors."
+     "plan": "spacing, primate spaces, terminal planes.",
+     "title": "The primary dentition"
     },
     {
-     "title": "Centre of resistance and centre of rotation",
-     "plan": "where they lie for single teeth, segments and arches."
+     "plan": "incisor liability, the ugly duckling stage, leeway space, the molar relationship in transition.",
+     "title": "The mixed dentition"
     },
     {
-     "title": "The moment-to-force ratio",
-     "plan": "tipping, controlled tipping, translation, root movement; worked numbers."
+     "plan": "norms and significant deviations.",
+     "title": "Eruption timing and sequence"
     },
     {
-     "title": "Statically determinate systems",
-     "plan": "cantilevers and one-couple systems, predictable force systems."
+     "plan": "Andrews' six keys to normal occlusion.",
+     "title": "The permanent dentition"
     },
     {
-     "title": "Statically indeterminate systems",
-     "plan": "two-couple systems, the V-bend principle (Burstone and Koenig), why straight wires surprise us."
+     "plan": "centric relation, mutually protected occlusion, guidance.",
+     "title": "Functional occlusion"
     },
     {
-     "title": "Friction and binding",
-     "plan": "classical friction, binding and notching in sliding mechanics."
-    },
-    {
-     "title": "Equilibrium and side effects",
-     "plan": "reading the reactive forces before they happen."
+     "plan": "a checklist for the general dentist.",
+     "title": "When to watch and when to act"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "The normal sequence from the primary to the permanent dentition, so that deviations are recognised early.",
+   "title": "Development of the Dentition and Occlusion",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c01"
-   ]
-  },
-  {
-   "id": "c05",
-   "part": "p2",
-   "n": 5,
-   "title": "The Orthodontic Examination",
-   "summary": "A structured, repeatable clinical examination from the face to the teeth.",
-   "status": "planned",
+   ],
+   "id": "c04",
+   "markdown": "",
+   "n": 4,
+   "part": "p1",
    "sections": [
     {
-     "title": "History",
-     "plan": "chief concern, medical and dental history, habits, growth status, motivation."
+     "plan": "definitions, units, vectors.",
+     "title": "Force, moment and couple"
     },
     {
-     "title": "Facial analysis",
-     "plan": "frontal (symmetry, vertical thirds, smile arc, incisor display), profile (convexity, lips, nasolabial angle, chin), the E-line and its limits."
+     "plan": "where they lie for single teeth, segments and arches.",
+     "title": "Centre of resistance and centre of rotation"
     },
     {
-     "title": "Smile analysis",
-     "plan": "smile arc, buccal corridors, gingival display, dental and facial midlines."
+     "plan": "tipping, controlled tipping, translation, root movement; worked numbers.",
+     "title": "The moment-to-force ratio"
     },
     {
-     "title": "Intraoral examination",
-     "plan": "soft tissues, periodontium, caries, molar and canine relationships, overjet, overbite, crossbites, midlines."
+     "plan": "cantilevers and one-couple systems, predictable force systems.",
+     "title": "Statically determinate systems"
     },
     {
-     "title": "Function",
-     "plan": "TMJ screening, mandibular shifts, breathing, swallowing, speech."
+     "plan": "two-couple systems, the V-bend principle (Burstone and Koenig), why straight wires surprise us.",
+     "title": "Statically indeterminate systems"
     },
     {
-     "title": "Indices of need",
-     "plan": "IOTN, PAR and their role."
+     "plan": "classical friction, binding and notching in sliding mechanics.",
+     "title": "Friction and binding"
+    },
+    {
+     "plan": "reading the reactive forces before they happen.",
+     "title": "Equilibrium and side effects"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "The physics every orthodontist uses daily: how a force system on a bracket becomes a movement of the tooth.",
+   "title": "Biomechanics: Forces, Moments and Tooth Movement",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c03"
-   ]
-  },
-  {
-   "id": "c06",
+   ],
+   "id": "c05",
+   "markdown": "",
+   "n": 5,
    "part": "p2",
-   "n": 6,
-   "title": "Model and Space Analysis",
-   "summary": "How to measure what the arches need: space, symmetry and tooth-size harmony.",
-   "status": "planned",
    "sections": [
     {
-     "title": "Digital and plaster models",
-     "plan": "scanning, bases, setups."
+     "plan": "chief concern, medical and dental history, habits, growth status, motivation.",
+     "title": "History"
     },
     {
-     "title": "Space analysis in the permanent dentition",
-     "plan": "crowding, curve of Spee, incisor position, the total space analysis."
+     "plan": "frontal (symmetry, vertical thirds, smile arc, incisor display), profile (convexity, lips, nasolabial angle, chin), the E-line and its limits.",
+     "title": "Facial analysis"
     },
     {
-     "title": "Mixed dentition analysis",
-     "plan": "Moyers, Tanaka–Johnston, radiographic methods."
+     "plan": "smile arc, buccal corridors, gingival display, dental and facial midlines.",
+     "title": "Smile analysis"
     },
     {
-     "title": "Bolton analysis",
-     "plan": "anterior and overall ratios, managing discrepancies."
+     "plan": "soft tissues, periodontium, caries, molar and canine relationships, overjet, overbite, crossbites, midlines.",
+     "title": "Intraoral examination"
     },
     {
-     "title": "Arch form and width",
-     "plan": "transverse analysis, arch-form templates."
+     "plan": "TMJ screening, mandibular shifts, breathing, swallowing, speech.",
+     "title": "Function"
     },
     {
-     "title": "Diagnostic setups",
-     "plan": "virtual setups and what they predict."
+     "plan": "IOTN, PAR and their role.",
+     "title": "Indices of need"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "A structured, repeatable clinical examination from the face to the teeth.",
+   "title": "The Orthodontic Examination",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c03",
     "c05"
-   ]
-  },
-  {
-   "id": "c07",
+   ],
+   "id": "c06",
+   "markdown": "",
+   "n": 6,
    "part": "p2",
-   "n": 7,
-   "title": "Radiographs and Cephalometrics",
-   "summary": "Which images to take, and how to read a lateral cephalogram for diagnosis rather than numbers.",
-   "status": "planned",
    "sections": [
     {
-     "title": "Selecting images",
-     "plan": "panoramic, periapical, lateral ceph, PA ceph, CBCT; radiation protection and guidelines."
+     "plan": "scanning, bases, setups.",
+     "title": "Digital and plaster models"
     },
     {
-     "title": "Cephalometric landmarks and tracing",
-     "plan": "reliability and common errors."
+     "plan": "crowding, curve of Spee, incisor position, the total space analysis.",
+     "title": "Space analysis in the permanent dentition"
     },
     {
-     "title": "Steiner and Downs",
-     "plan": "SNA, SNB, ANB and their pitfalls; the Wits appraisal."
+     "plan": "Moyers, Tanaka–Johnston, radiographic methods.",
+     "title": "Mixed dentition analysis"
     },
     {
-     "title": "Tweed, Ricketts and McNamara",
-     "plan": "FMIA, the facial axis, the McNamara line analysis."
+     "plan": "anterior and overall ratios, managing discrepancies.",
+     "title": "Bolton analysis"
     },
     {
-     "title": "Vertical assessment",
-     "plan": "FMA, SN–MP, facial height ratios."
+     "plan": "transverse analysis, arch-form templates.",
+     "title": "Arch form and width"
     },
     {
-     "title": "Soft-tissue cephalometrics",
-     "plan": "Holdaway, Burstone, Legan."
-    },
-    {
-     "title": "Superimposition",
-     "plan": "assessing growth and treatment changes."
-    },
-    {
-     "title": "CBCT in orthodontics",
-     "plan": "impacted teeth, airway, TADs, alveolar boundaries; when it is justified."
+     "plan": "virtual setups and what they predict.",
+     "title": "Diagnostic setups"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "How to measure what the arches need: space, symmetry and tooth-size harmony.",
+   "title": "Model and Space Analysis",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c02",
     "c05"
-   ]
-  },
-  {
-   "id": "c08",
+   ],
+   "id": "c07",
+   "markdown": "",
+   "n": 7,
    "part": "p2",
-   "n": 8,
-   "title": "From Problem List to Treatment Plan",
-   "summary": "The diagnostic reasoning that turns findings into a plan the patient can consent to.",
-   "status": "planned",
    "sections": [
     {
-     "title": "The problem-oriented approach",
-     "plan": "Ackerman–Proffit's characteristics and the problem list."
+     "plan": "panoramic, periapical, lateral ceph, PA ceph, CBCT; radiation protection and guidelines.",
+     "title": "Selecting images"
     },
     {
-     "title": "Prioritising problems",
-     "plan": "what matters to the patient, what matters to health."
+     "plan": "reliability and common errors.",
+     "title": "Cephalometric landmarks and tracing"
     },
     {
-     "title": "Treatment options",
-     "plan": "growth modification, camouflage, surgery; the envelope of discrepancy."
+     "plan": "SNA, SNB, ANB and their pitfalls; the Wits appraisal.",
+     "title": "Steiner and Downs"
     },
     {
-     "title": "Extraction or non-extraction",
-     "plan": "decision factors, which teeth and why."
+     "plan": "FMIA, the facial axis, the McNamara line analysis.",
+     "title": "Tweed, Ricketts and McNamara"
     },
     {
-     "title": "Anchorage planning",
-     "plan": "classifying anchorage needs, choosing anchorage sources."
+     "plan": "FMA, SN–MP, facial height ratios.",
+     "title": "Vertical assessment"
     },
     {
-     "title": "Visualised treatment objectives",
-     "plan": "VTO, digital planning."
+     "plan": "Holdaway, Burstone, Legan.",
+     "title": "Soft-tissue cephalometrics"
     },
     {
-     "title": "Informed consent and risks",
-     "plan": "what must be discussed and documented."
+     "plan": "assessing growth and treatment changes.",
+     "title": "Superimposition"
+    },
+    {
+     "plan": "impacted teeth, airway, TADs, alveolar boundaries; when it is justified.",
+     "title": "CBCT in orthodontics"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Which images to take, and how to read a lateral cephalogram for diagnosis rather than numbers.",
+   "title": "Radiographs and Cephalometrics",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c05",
     "c06",
     "c07"
-   ]
+   ],
+   "id": "c08",
+   "markdown": "",
+   "n": 8,
+   "part": "p2",
+   "sections": [
+    {
+     "plan": "Ackerman–Proffit's characteristics and the problem list.",
+     "title": "The problem-oriented approach"
+    },
+    {
+     "plan": "what matters to the patient, what matters to health.",
+     "title": "Prioritising problems"
+    },
+    {
+     "plan": "growth modification, camouflage, surgery; the envelope of discrepancy.",
+     "title": "Treatment options"
+    },
+    {
+     "plan": "decision factors, which teeth and why.",
+     "title": "Extraction or non-extraction"
+    },
+    {
+     "plan": "classifying anchorage needs, choosing anchorage sources.",
+     "title": "Anchorage planning"
+    },
+    {
+     "plan": "VTO, digital planning.",
+     "title": "Visualised treatment objectives"
+    },
+    {
+     "plan": "what must be discussed and documented.",
+     "title": "Informed consent and risks"
+    }
+   ],
+   "status": "planned",
+   "summary": "The diagnostic reasoning that turns findings into a plan the patient can consent to.",
+   "title": "From Problem List to Treatment Plan",
+   "updated": ""
   },
   {
+   "builds_on": [
+    "c06",
+    "c08"
+   ],
    "id": "c09",
-   "part": "p3",
+   "markdown": "",
    "n": 9,
-   "title": "Crowding",
+   "part": "p3",
+   "sections": [
+    {
+     "plan": "tooth–arch size discrepancy, mild, moderate, severe.",
+     "title": "Aetiology and classification"
+    },
+    {
+     "plan": "expansion, proclination, distalisation, interproximal reduction, extraction; how much each gives.",
+     "title": "Gaining space"
+    },
+    {
+     "plan": "leeway space, lip bumper, serial extraction.",
+     "title": "Crowding in the mixed dentition"
+    },
+    {
+     "plan": "4/4, 4/5, single incisor, asymmetric extractions.",
+     "title": "Extraction patterns"
+    },
+    {
+     "plan": "causes and management.",
+     "title": "Late lower incisor crowding"
+    },
+    {
+     "plan": "one non-extraction and one extraction case.",
+     "title": "Case reports"
+    }
+   ],
+   "status": "planned",
    "summary": "Diagnosing and resolving crowding by expansion, proclination, stripping or extraction.",
-   "status": "planned",
-   "sections": [
-    {
-     "title": "Aetiology and classification",
-     "plan": "tooth–arch size discrepancy, mild, moderate, severe."
-    },
-    {
-     "title": "Gaining space",
-     "plan": "expansion, proclination, distalisation, interproximal reduction, extraction; how much each gives."
-    },
-    {
-     "title": "Crowding in the mixed dentition",
-     "plan": "leeway space, lip bumper, serial extraction."
-    },
-    {
-     "title": "Extraction patterns",
-     "plan": "4/4, 4/5, single incisor, asymmetric extractions."
-    },
-    {
-     "title": "Late lower incisor crowding",
-     "plan": "causes and management."
-    },
-    {
-     "title": "Case reports",
-     "plan": "one non-extraction and one extraction case."
-    }
-   ],
-   "markdown": "",
-   "updated": "",
+   "title": "Crowding",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c06",
     "c08"
-   ]
-  },
-  {
+   ],
    "id": "c10",
-   "part": "p3",
+   "markdown": "",
    "n": 10,
-   "title": "Spacing and Diastemas",
-   "summary": "Closing spaces that stay closed: aetiology first, then mechanics and retention.",
-   "status": "planned",
+   "part": "p3",
    "sections": [
     {
-     "title": "Causes",
-     "plan": "tooth-size deficiency, missing teeth, frenum, habits, periodontal flaring."
+     "plan": "tooth-size deficiency, missing teeth, frenum, habits, periodontal flaring.",
+     "title": "Causes"
     },
     {
-     "title": "The midline diastema",
-     "plan": "diagnosis of the frenum, timing of closure and frenectomy."
+     "plan": "diagnosis of the frenum, timing of closure and frenectomy.",
+     "title": "The midline diastema"
     },
     {
-     "title": "Generalised spacing",
-     "plan": "closing vs redistributing for restorations."
+     "plan": "closing vs redistributing for restorations.",
+     "title": "Generalised spacing"
     },
     {
-     "title": "Periodontally driven spacing",
-     "plan": "pathological migration in adults."
+     "plan": "pathological migration in adults.",
+     "title": "Periodontally driven spacing"
     },
     {
-     "title": "Retention of closed spaces",
-     "plan": "bonded retainers and their failures."
+     "plan": "bonded retainers and their failures.",
+     "title": "Retention of closed spaces"
     }
    ],
-   "markdown": "",
-   "updated": "",
-   "builds_on": [
-    "c06",
-    "c08"
-   ]
+   "status": "planned",
+   "summary": "Closing spaces that stay closed: aetiology first, then mechanics and retention.",
+   "title": "Spacing and Diastemas",
+   "updated": ""
   },
   {
-   "id": "c11",
-   "part": "p3",
-   "n": 11,
-   "title": "Class II Division 1",
-   "summary": "The most common skeletal problem in clinics: diagnosis by component, and treatment by age.",
-   "status": "planned",
-   "sections": [
-    {
-     "title": "Components of Class II",
-     "plan": "maxillary protrusion, mandibular retrusion, dental vs skeletal, vertical pattern."
-    },
-    {
-     "title": "Early treatment",
-     "plan": "when it helps (incisor trauma risk, self-esteem), what the trials show."
-    },
-    {
-     "title": "Growth modification in adolescence",
-     "plan": "headgear, Twin Block, Herbst, fixed functional appliances; timing at the growth peak."
-    },
-    {
-     "title": "Camouflage",
-     "plan": "extraction of upper premolars, Class II elastics, distalisation with TADs."
-    },
-    {
-     "title": "Adult Class II",
-     "plan": "camouflage limits, mandibular advancement surgery."
-    },
-    {
-     "title": "Case reports",
-     "plan": "functional appliance in a growing patient; camouflage in an adult."
-    }
-   ],
-   "markdown": "",
-   "updated": "",
    "builds_on": [
     "c02",
     "c07",
     "c08"
-   ]
-  },
-  {
-   "id": "c12",
+   ],
+   "id": "c11",
+   "markdown": "",
+   "n": 11,
    "part": "p3",
-   "n": 12,
-   "title": "Class II Division 2",
-   "summary": "A distinct entity: deep bite, retroclined incisors and a strong lower face.",
-   "status": "planned",
    "sections": [
     {
-     "title": "Diagnosis",
-     "plan": "skeletal and dental features, lip line, deep bite with trauma."
+     "plan": "maxillary protrusion, mandibular retrusion, dental vs skeletal, vertical pattern.",
+     "title": "Components of Class II"
     },
     {
-     "title": "Treatment goals",
-     "plan": "torque and intrusion of incisors, bite opening."
+     "plan": "when it helps (incisor trauma risk, self-esteem), what the trials show.",
+     "title": "Early treatment"
     },
     {
-     "title": "Mechanics",
-     "plan": "utility arches, proclining and torquing upper incisors, unlocking the mandible."
+     "plan": "headgear, Twin Block, Herbst, fixed functional appliances; timing at the growth peak.",
+     "title": "Growth modification in adolescence"
     },
     {
-     "title": "Growth modification and camouflage",
-     "plan": "."
+     "plan": "extraction of upper premolars, Class II elastics, distalisation with TADs.",
+     "title": "Camouflage"
     },
     {
-     "title": "Stability",
-     "plan": "interincisal angle, retention of the overbite correction."
+     "plan": "camouflage limits, mandibular advancement surgery.",
+     "title": "Adult Class II"
+    },
+    {
+     "plan": "functional appliance in a growing patient; camouflage in an adult.",
+     "title": "Case reports"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "The most common skeletal problem in clinics: diagnosis by component, and treatment by age.",
+   "title": "Class II Division 1",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c11",
     "c15"
-   ]
-  },
-  {
-   "id": "c13",
+   ],
+   "id": "c12",
+   "markdown": "",
+   "n": 12,
    "part": "p3",
-   "n": 13,
-   "title": "Class III Malocclusion",
-   "summary": "Separating dental from skeletal Class III, and choosing between interception, camouflage and surgery.",
-   "status": "planned",
    "sections": [
     {
-     "title": "Diagnosis",
-     "plan": "pseudo-Class III (functional shift) vs true skeletal Class III, maxillary vs mandibular component, family history."
+     "plan": "skeletal and dental features, lip line, deep bite with trauma.",
+     "title": "Diagnosis"
     },
     {
-     "title": "Early treatment",
-     "plan": "anterior crossbite correction, facemask with or without expansion, bone-anchored maxillary protraction."
+     "plan": "torque and intrusion of incisors, bite opening.",
+     "title": "Treatment goals"
     },
     {
-     "title": "Camouflage",
-     "plan": "lower extractions, Class III elastics, distalising the lower arch with TADs, dental compensation limits."
+     "plan": "utility arches, proclining and torquing upper incisors, unlocking the mandible.",
+     "title": "Mechanics"
     },
     {
-     "title": "Orthognathic surgery",
-     "plan": "indications, decompensation, surgery-first."
+     "plan": ".",
+     "title": "Growth modification and camouflage"
     },
     {
-     "title": "Prognosis and timing",
-     "plan": "predicting late mandibular growth."
-    },
-    {
-     "title": "Case reports",
-     "plan": "."
+     "plan": "interincisal angle, retention of the overbite correction.",
+     "title": "Stability"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "A distinct entity: deep bite, retroclined incisors and a strong lower face.",
+   "title": "Class II Division 2",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c02",
     "c07",
     "c08"
-   ]
-  },
-  {
-   "id": "c14",
+   ],
+   "id": "c13",
+   "markdown": "",
+   "n": 13,
    "part": "p3",
-   "n": 14,
-   "title": "Anterior Open Bite",
-   "summary": "Finding the cause, choosing the mechanics, and respecting a notoriously unstable result.",
-   "status": "planned",
    "sections": [
     {
-     "title": "Aetiology",
-     "plan": "habits, tongue posture, airway, skeletal vertical excess."
+     "plan": "pseudo-Class III (functional shift) vs true skeletal Class III, maxillary vs mandibular component, family history.",
+     "title": "Diagnosis"
     },
     {
-     "title": "Dental vs skeletal open bite",
-     "plan": "clinical and cephalometric differentiation."
+     "plan": "anterior crossbite correction, facemask with or without expansion, bone-anchored maxillary protraction.",
+     "title": "Early treatment"
     },
     {
-     "title": "Habit control in children",
-     "plan": "thumb-sucking, tongue cribs and spurs, myofunctional therapy."
+     "plan": "lower extractions, Class III elastics, distalising the lower arch with TADs, dental compensation limits.",
+     "title": "Camouflage"
     },
     {
-     "title": "Molar intrusion with TADs",
-     "plan": "biomechanics, results, stability."
+     "plan": "indications, decompensation, surgery-first.",
+     "title": "Orthognathic surgery"
     },
     {
-     "title": "Extrusion mechanics and elastics",
-     "plan": "when acceptable."
+     "plan": "predicting late mandibular growth.",
+     "title": "Prognosis and timing"
     },
     {
-     "title": "Surgery",
-     "plan": "Le Fort I impaction, bimaxillary surgery."
-    },
-    {
-     "title": "Stability and retention",
-     "plan": "."
+     "plan": ".",
+     "title": "Case reports"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Separating dental from skeletal Class III, and choosing between interception, camouflage and surgery.",
+   "title": "Class III Malocclusion",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c07",
     "c08",
     "c30"
-   ]
-  },
-  {
-   "id": "c15",
+   ],
+   "id": "c14",
+   "markdown": "",
+   "n": 14,
    "part": "p3",
-   "n": 15,
-   "title": "Deep Bite",
-   "summary": "Intrusion or extrusion: matching bite-opening mechanics to the face.",
-   "status": "planned",
    "sections": [
     {
-     "title": "Diagnosis",
-     "plan": "dental vs skeletal deep bite, curve of Spee, incisor display."
+     "plan": "habits, tongue posture, airway, skeletal vertical excess.",
+     "title": "Aetiology"
     },
     {
-     "title": "Bite-opening options",
-     "plan": "incisor intrusion, molar extrusion, proclination, levelling the curve of Spee."
+     "plan": "clinical and cephalometric differentiation.",
+     "title": "Dental vs skeletal open bite"
     },
     {
-     "title": "Intrusion arches",
-     "plan": "Burstone, Ricketts utility arch, three-piece intrusion arch."
+     "plan": "thumb-sucking, tongue cribs and spurs, myofunctional therapy.",
+     "title": "Habit control in children"
     },
     {
-     "title": "Bite turbos and anterior bite planes",
-     "plan": "."
+     "plan": "biomechanics, results, stability.",
+     "title": "Molar intrusion with TADs"
     },
     {
-     "title": "TAD-assisted intrusion",
-     "plan": "."
+     "plan": "when acceptable.",
+     "title": "Extrusion mechanics and elastics"
     },
     {
-     "title": "Stability",
-     "plan": "."
+     "plan": "Le Fort I impaction, bimaxillary surgery.",
+     "title": "Surgery"
+    },
+    {
+     "plan": ".",
+     "title": "Stability and retention"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Finding the cause, choosing the mechanics, and respecting a notoriously unstable result.",
+   "title": "Anterior Open Bite",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c04",
     "c08"
-   ]
-  },
-  {
-   "id": "c16",
+   ],
+   "id": "c15",
+   "markdown": "",
+   "n": 15,
    "part": "p3",
-   "n": 16,
-   "title": "Posterior Crossbite and Transverse Problems",
-   "summary": "Dental, skeletal and functional crossbites, and expansion at every age.",
-   "status": "planned",
    "sections": [
     {
-     "title": "Diagnosis",
-     "plan": "unilateral vs bilateral, functional shift, skeletal transverse deficiency."
+     "plan": "dental vs skeletal deep bite, curve of Spee, incisor display.",
+     "title": "Diagnosis"
     },
     {
-     "title": "Expansion in children",
-     "plan": "quad-helix, W-arch, RPE, timing."
+     "plan": "incisor intrusion, molar extrusion, proclination, levelling the curve of Spee.",
+     "title": "Bite-opening options"
     },
     {
-     "title": "Expansion in adolescents and adults",
-     "plan": "MARPE, SARPE, limits of dental expansion."
+     "plan": "Burstone, Ricketts utility arch, three-piece intrusion arch.",
+     "title": "Intrusion arches"
     },
     {
-     "title": "Scissor bite (Brodie bite)",
-     "plan": "mechanics and TADs."
+     "plan": ".",
+     "title": "Bite turbos and anterior bite planes"
     },
     {
-     "title": "Stability of expansion",
-     "plan": "."
+     "plan": ".",
+     "title": "TAD-assisted intrusion"
+    },
+    {
+     "plan": ".",
+     "title": "Stability"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Intrusion or extrusion: matching bite-opening mechanics to the face.",
+   "title": "Deep Bite",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c02",
     "c08",
     "c26"
-   ]
-  },
-  {
-   "id": "c17",
+   ],
+   "id": "c16",
+   "markdown": "",
+   "n": 16,
    "part": "p3",
-   "n": 17,
-   "title": "Anterior Crossbite",
-   "summary": "One tooth or several: dental, functional or skeletal, and the simplest effective treatment.",
-   "status": "planned",
    "sections": [
     {
-     "title": "Diagnosis",
-     "plan": "single-tooth crossbite, pseudo-Class III, skeletal."
+     "plan": "unilateral vs bilateral, functional shift, skeletal transverse deficiency.",
+     "title": "Diagnosis"
     },
     {
-     "title": "Removable and fixed appliances for simple crossbites",
-     "plan": "Z-springs, 2×4 mechanics."
+     "plan": "quad-helix, W-arch, RPE, timing.",
+     "title": "Expansion in children"
     },
     {
-     "title": "Gingival recession risk",
-     "plan": "the lower incisor in crossbite."
+     "plan": "MARPE, SARPE, limits of dental expansion.",
+     "title": "Expansion in adolescents and adults"
     },
     {
-     "title": "When it signals Class III",
-     "plan": "."
+     "plan": "mechanics and TADs.",
+     "title": "Scissor bite (Brodie bite)"
+    },
+    {
+     "plan": ".",
+     "title": "Stability of expansion"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Dental, skeletal and functional crossbites, and expansion at every age.",
+   "title": "Posterior Crossbite and Transverse Problems",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c08",
     "c13"
-   ]
-  },
-  {
-   "id": "c18",
+   ],
+   "id": "c17",
+   "markdown": "",
+   "n": 17,
    "part": "p3",
-   "n": 18,
-   "title": "Impacted and Ectopic Teeth",
-   "summary": "The palatally impacted canine and other teeth that do not erupt where they should.",
-   "status": "planned",
    "sections": [
     {
-     "title": "The maxillary canine",
-     "plan": "prevalence, aetiology, early signs, interceptive extraction of the primary canine."
+     "plan": "single-tooth crossbite, pseudo-Class III, skeletal.",
+     "title": "Diagnosis"
     },
     {
-     "title": "Localisation",
-     "plan": "parallax, CBCT; buccal vs palatal; root resorption of incisors."
+     "plan": "Z-springs, 2×4 mechanics.",
+     "title": "Removable and fixed appliances for simple crossbites"
     },
     {
-     "title": "Surgical exposure",
-     "plan": "open vs closed technique."
+     "plan": "the lower incisor in crossbite.",
+     "title": "Gingival recession risk"
     },
     {
-     "title": "Traction mechanics",
-     "plan": "anchorage, direction of force, cantilevers, avoiding root damage."
-    },
-    {
-     "title": "Other teeth",
-     "plan": "impacted incisors, second molars, transpositions, ankylosis."
-    },
-    {
-     "title": "Prognosis and when to extract",
-     "plan": "."
+     "plan": ".",
+     "title": "When it signals Class III"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "One tooth or several: dental, functional or skeletal, and the simplest effective treatment.",
+   "title": "Anterior Crossbite",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c04",
     "c07",
     "c08"
-   ]
-  },
-  {
-   "id": "c19",
+   ],
+   "id": "c18",
+   "markdown": "",
+   "n": 18,
    "part": "p3",
-   "n": 19,
-   "title": "Congenitally Missing Teeth",
-   "summary": "Space opening or space closure for missing laterals and premolars.",
-   "status": "planned",
    "sections": [
     {
-     "title": "Prevalence and genetics",
-     "plan": "."
+     "plan": "prevalence, aetiology, early signs, interceptive extraction of the primary canine.",
+     "title": "The maxillary canine"
     },
     {
-     "title": "Missing upper lateral incisors",
-     "plan": "canine substitution vs space opening for implants; decision factors."
+     "plan": "parallax, CBCT; buccal vs palatal; root resorption of incisors.",
+     "title": "Localisation"
     },
     {
-     "title": "Missing lower second premolars",
-     "plan": "keeping the primary molar, closing, or opening."
+     "plan": "open vs closed technique.",
+     "title": "Surgical exposure"
     },
     {
-     "title": "Implant timing in young patients",
-     "plan": "vertical growth and infraocclusion."
+     "plan": "anchorage, direction of force, cantilevers, avoiding root damage.",
+     "title": "Traction mechanics"
     },
     {
-     "title": "Oligodontia and syndromes",
-     "plan": "interdisciplinary planning."
+     "plan": "impacted incisors, second molars, transpositions, ankylosis.",
+     "title": "Other teeth"
+    },
+    {
+     "plan": ".",
+     "title": "Prognosis and when to extract"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "The palatally impacted canine and other teeth that do not erupt where they should.",
+   "title": "Impacted and Ectopic Teeth",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c06",
     "c08"
-   ]
-  },
-  {
-   "id": "c20",
+   ],
+   "id": "c19",
+   "markdown": "",
+   "n": 19,
    "part": "p3",
-   "n": 20,
-   "title": "Facial and Dental Asymmetry",
-   "summary": "Locating the asymmetry: dental, functional or skeletal.",
-   "status": "planned",
    "sections": [
     {
-     "title": "Diagnosis",
-     "plan": "midlines, occlusal plane cant, chin deviation, frontal ceph and CBCT."
+     "plan": ".",
+     "title": "Prevalence and genetics"
     },
     {
-     "title": "Dental asymmetries",
-     "plan": "asymmetric extractions and mechanics."
+     "plan": "canine substitution vs space opening for implants; decision factors.",
+     "title": "Missing upper lateral incisors"
     },
     {
-     "title": "Functional shifts",
-     "plan": "."
+     "plan": "keeping the primary molar, closing, or opening.",
+     "title": "Missing lower second premolars"
     },
     {
-     "title": "Skeletal asymmetries",
-     "plan": "hemimandibular elongation/hyperplasia, condylar hyperplasia, surgery."
+     "plan": "vertical growth and infraocclusion.",
+     "title": "Implant timing in young patients"
     },
     {
-     "title": "Correcting a canted occlusal plane with TADs",
-     "plan": "."
+     "plan": "interdisciplinary planning.",
+     "title": "Oligodontia and syndromes"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Space opening or space closure for missing laterals and premolars.",
+   "title": "Congenitally Missing Teeth",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c07",
     "c08"
-   ]
-  },
-  {
-   "id": "c21",
+   ],
+   "id": "c20",
+   "markdown": "",
+   "n": 20,
    "part": "p3",
-   "n": 21,
-   "title": "Cleft Lip and Palate",
-   "summary": "The orthodontist's role from birth to adulthood in a cleft team.",
-   "status": "planned",
    "sections": [
     {
-     "title": "Classification and team care",
-     "plan": "."
+     "plan": "midlines, occlusal plane cant, chin deviation, frontal ceph and CBCT.",
+     "title": "Diagnosis"
     },
     {
-     "title": "Presurgical infant orthopaedics and nasoalveolar moulding",
-     "plan": "."
+     "plan": "asymmetric extractions and mechanics.",
+     "title": "Dental asymmetries"
     },
     {
-     "title": "Mixed dentition",
-     "plan": "expansion and preparation for alveolar bone grafting."
+     "plan": "mandibular shifts that move the lower midline; the shift that produces a cant is in the next chapter.",
+     "title": "Functional shifts"
     },
     {
-     "title": "Permanent dentition",
-     "plan": "managing missing and malformed teeth."
-    },
-    {
-     "title": "Maxillary hypoplasia",
-     "plan": "protraction, distraction, orthognathic surgery."
+     "plan": "hemimandibular elongation/hyperplasia, condylar hyperplasia, surgery.",
+     "title": "Skeletal asymmetries"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Locating the asymmetry: dental, functional or skeletal.",
+   "title": "Facial and Dental Asymmetry",
+   "updated": ""
+  },
+  {
+   "builds_on": [
+    "c04",
+    "c07",
+    "c16",
+    "c20",
+    "c30"
+   ],
+   "id": "c20b",
+   "markdown": "## What a cant is, and why the eye catches it\n\nStand in front of a patient and ask them to smile. Draw an imaginary line through the tips of the upper canines, or through the cusps of the first molars on both sides. In most people that line is level with the floor. In some it tilts: the teeth on one side sit higher than on the other. That tilt, seen from the front, is a **canted occlusal plane**. It is the occlusal plane rolled about an anteroposterior axis, the movement an aircraft makes when it banks.\n\n> [!SOURCE] Severt and Proffit (1997): 1,460 patients at a dentofacial deformities clinic\n> A third of the patients (34%) had a facial asymmetry that could be seen clinically. In those with an asymmetry, the chin was involved in 74% and the occlusal plane was canted in 41% [@severt1997].\n\nSo among patients who come to a specialist clinic with a jaw problem, a cant is common. Yet many cants go unnoticed by the patient for years.\n\n> [!ASK] If it is so common, why do some patients never notice it?\n> And how big does a cant have to be before it matters?\n\nBecause the eye judges a cant by comparing it with the horizontal lines of the face, and small differences fall below what people can detect.\n\n> [!SOURCE] Padwa, Kaiser and Kaban (1997): at what angle does a cant become visible?\n> Trained and untrained observers looked at standardised frontal photographs of orthognathic patients, without knowing the diagnosis, and judged whether the occlusal plane was canted. Their judgement was compared with the cant measured on a posteroanterior cephalogram. Patients with a diagnosed cant had a mean cant of 5.0° (±1.6°); those without had 1.4° (±0.9°). Cants greater than 4° were recognised by more than 90% of observers, trained or not [@padwa1997].\n\nFour degrees sounds small. It helps to turn it into millimetres, because millimetres are what we measure at the chair and what we will have to move with appliances.\n\n> [!ASK] What does 4° mean in millimetres at the teeth?\n\nThe cant is an angle across the width of the arch. The vertical difference between the two sides is the width of the arch multiplied by the tangent of the angle. The tangent of 4° is about 0.07, so:\n\n| Measured across | Typical width | Height difference for a 2° cant | For a 4° cant | For a 6° cant |\n|---|---:|---:|---:|---:|\n| Canine tips | 35 mm | 1.2 mm | 2.4 mm | 3.7 mm |\n| First molar cusps | 50 mm | 1.7 mm | 3.5 mm | 5.3 mm |\nTable: Converting a cant from degrees to a vertical difference between the right and left sides (difference = width × tan angle). Widths are typical adult values, rounded.\n\nTwo things follow from this table, and the rest of the chapter depends on them.\n\nFirst, **a visible cant is a difference of only 2 to 4 mm** between the two sides. Small enough to sit within the range a tooth can be moved vertically, which is why some cants can be corrected orthodontically. But it is also large enough that the correction is a real intrusion of a whole posterior segment, not something a wire bend will do.\n\nSecond, **the same cant measured further back means more millimetres.** A 4° cant needs about 2.4 mm of vertical change at the canines but 3.5 mm at the first molars. When we plan to correct a cant by intruding molars on one side, the molar is where the most movement is needed.\n\n> [!PEARL] Measure the cant in millimetres as well as degrees\n> Record the vertical difference between the right and left canines and between the right and left first molars. Degrees describe the face; millimetres describe the work the appliance must do.\n\n## Where a cant comes from\n\nA cant is a sign, not a diagnosis. The tilt of the teeth is always the end result of something else, and the treatment depends entirely on what that something is. There are four places to look: the teeth, the alveolar process, the jaws themselves, and the way the mandible is positioned.\n\n> [!ASK] Why would the teeth on one side end up higher than on the other in the first place?\n\nBecause teeth do not erupt to a fixed height. A tooth keeps erupting until it meets something that stops it, usually the opposing tooth, and it keeps moving slowly with its alveolar bone for as long as the face grows. The level of the teeth is therefore set by the space between the jaws on each side.\n\nFollow that rule through an asymmetric mandible. Suppose the right ramus and condyle grow longer than the left. The right side of the mandible is carried further down, so the vertical space between the jaws on the right is larger than on the left. The teeth on both jaws on the right side keep erupting to fill that space. The left side has less space and its teeth stop sooner. The result is that the maxillary occlusal plane, which started level, is pulled down on the right to follow the mandible.\n\n```mermaid\nflowchart LR\n  A[One condyle and ramus grow longer] --> B[That side of the mandible is carried further down]\n  B --> C[More vertical space between the jaws on that side]\n  C --> D[Upper and lower teeth on that side keep erupting to fill it]\n  D --> E[Maxillary occlusal plane tilts down on the long side]\n  E --> F[Cant: the teeth compensate for the jaw]\n```\nDiagram: How an asymmetric mandible produces a compensating cant in the maxillary dentition\n\nThis is the key to the whole subject. **A cant in the maxillary dentition is very often the teeth's answer to an asymmetric mandible**, not a problem of the maxilla itself. Burstone made the same point from the other direction: asymmetric axial inclinations of the teeth can either create a dental asymmetry or, when they are compensatory, hide a skeletal one [@burstone1998].\n\n> [!ASK] Then which skeletal problems cause it?\n\nThe commonest source is unequal growth of the two halves of the mandible. Obwegeser and Makek separated two patterns that are easy to confuse [@obwegeser1986]:\n\n- **Hemimandibular elongation**: one half of the mandible grows longer, mostly forwards and across. The chin swings to the opposite side. The cant is usually mild because the vertical growth on the long side is limited.\n- **Hemimandibular hyperplasia**: one half grows larger in all three dimensions, including downwards. The lower border on that side drops, the teeth on that side follow it down, and the cant is pronounced, often with a lateral open bite on the affected side if the teeth cannot keep up.\n\nBoth are driven by abnormal activity in the growth zone of one condyle, which is why the timing of treatment depends on whether that growth has stopped. Other skeletal causes include conditions in which one side is deficient instead of excessive (hemifacial microsomia, a condyle damaged by trauma or arthritis in childhood). The mechanism is the same rule in reverse: the short side has less space, so its teeth stay higher.\n\n> [!ASK] Can a cant exist without any skeletal asymmetry?\n\nYes. When the jaws are symmetric, a cant can come from the teeth alone: teeth on one side over-erupted into a space left by missing opposing teeth, an anterior segment that was levelled with an asymmetric wire, or attrition and restorations that lowered one side. These are the cants that orthodontics corrects most easily, because there is no skeletal pattern pulling the teeth back.\n\nFinally, there is a cause that sits between the teeth and the skeleton: a mandible that is not asymmetric at all but is **held to one side**. That is the subject of the next section.\n\n## Mandibular lateral displacement: the asymmetry that starts as a habit of closure\n\n> [!ASK] How can a symmetric mandible end up in an asymmetric position?\n\nBy following the teeth. When the mouth closes, the mandible is guided by the first teeth that touch. It will slide to whatever position gives the most tooth contact, because the neuromuscular system avoids closing onto an unstable cusp-to-cusp contact.\n\nNow imagine a child whose maxillary arch is a little narrow. Closing straight up in the centred position, the upper and lower premolars and molars meet cusp to cusp on both sides. That position is unstable. The child finds that by sliding the mandible a few millimetres to one side, the teeth on that side go into crossbite and the teeth on the other side interdigitate fully. Every closure, thousands of times a day, ends with that slide. This is a **functional posterior crossbite with mandibular lateral displacement**: a symmetric problem (a narrow maxilla) shown as an asymmetric one (a unilateral crossbite and a lower midline shifted to the crossbite side).\n\n> [!ASK] If the mandible itself is normal, why does it matter? The child can still chew.\n\nBecause the mandible is growing, and it grows in the position in which it is held.\n\n> [!SOURCE] Pinto and colleagues (2001): children with a functional unilateral posterior crossbite\n> Fifteen children aged about 9, each with a crossbite of three or more posterior teeth on one side and a shift between centric relation and intercuspal position, were studied before treatment and after rapid maxillary expansion and retention. Before treatment the mandible was significantly longer on the non-crossbite side, mainly in the ramus, and the joint spaces were larger on that side. After expansion and retention the morphological asymmetry was no longer significant: the mandible on the crossbite side had grown more and the mandible had rotated back towards the midline [@pinto2001].\n\nRead that carefully, because it points to the mechanism. The study shows what changed, not exactly why, but the most likely explanation is this. With the mandible shifted towards the crossbite side, the condyle on the non-crossbite side is pulled slightly forwards and downwards out of its fossa, and the condyle on the crossbite side is pushed back and up. The condylar cartilage is a growth site that adapts to its position and loading, so the displaced side has room to grow and the compressed side has less; the larger joint spaces on the non-crossbite side in the study fit this picture. Over the years, a positional asymmetry starts to become a structural one. Once the mandible is genuinely longer on one side, the vertical rule from the previous section applies, and the teeth begin to compensate with a cant.\n\n> [!ASK] So the functional shift is the early stage, and the skeletal asymmetry with a cant is the late stage?\n\nThat is a fair way to think about it, with one caution: not every skeletal asymmetry began as a shift, and not every shift becomes a skeletal asymmetry. But it explains why the functional shift is treated early. In the Pinto study the asymmetry largely disappeared once the cause was removed in a growing child. Removing the cause later, after growth, leaves the structural part behind.\n\n> [!SOURCE] Ugolini and colleagues (2021): Cochrane review of treatment for posterior crossbites\n> Thirty-one randomised trials (about 1,410 participants) were included. In children aged 7 to 11, a quad-helix and expansion plates both corrected posterior crossbites far more often than no treatment (high-certainty evidence), and the quad-helix was more effective and faster than an expansion plate. In adolescents aged 12 to 16, Hyrax and Haas expanders gave similar results. For other comparisons the evidence was insufficient [@ugolini2021].\n\n> [!ASK] Why does widening the maxilla stop the mandible sliding sideways?\n\nBecause the slide was never the mandible's idea. It was the only way to get the teeth together. Once the upper arch is wide enough for the posterior teeth to interdigitate with the mandible centred, the cusp-to-cusp contact that started the slide disappears, and the mandible closes straight up. The muscles no longer need to guide it sideways, and the condyles return to symmetric positions in their fossae.\n\n> [!PITFALL] Do not diagnose an asymmetry in the intercuspal position alone\n> A lower midline that is shifted with the teeth together may be centred with the mouth open or in centric relation. Treating it as a skeletal asymmetry (asymmetric elastics, asymmetric extractions) when it is a shift treats the wrong problem. Always compare the midline in three positions: open, first contact, and full closure.\n\n## Diagnosing the cant step by step\n\nThe questions to answer, in order, are: is there a cant, how large is it, which jaw carries it, is the mandible shifted or truly asymmetric, and is the cant in the teeth or in the bone.\n\n> [!ASK] How do you see a cant reliably at the chair? The patient's face is not a ruler.\n\nThe usual chairside test is to ask the patient to bite on a tongue blade (wooden spatula) placed across the premolars or first molars, and to compare the blade with a horizontal reference. The difficulty is the reference. The interpupillary line is convenient but the eyes themselves can be asymmetric, especially in patients whose asymmetry involves the upper face or the orbit. If the eyes are not level, the blade can look canted when the occlusion is level, or level when it is canted. The reference that does not depend on the patient's anatomy is the true horizontal: the patient seated upright in natural head position, looking at a distant point, with the horizon of the room as the reference.\n\n![The tongue blade test: the blade across the premolars, compared with the true horizontal and with the interpupillary line](fig:frontal view of a patient biting on a tongue blade, with the true horizontal and the interpupillary line drawn; the blade tilted 4° to the true horizontal)\n\n> [!STEPS] Measuring a cant clinically\n> 1. Seat the patient upright in natural head position, looking straight ahead at a distant point.\n> 2. Ask them to bite gently on a tongue blade placed across the first premolars (or the first molars).\n> 3. Compare the blade with the true horizontal of the room and note the side that is lower.\n> 4. With a ruler held vertically, measure from the blade to the inner canthus (or to the pupil) on each side; the difference between the sides, over the distance between the measurement points, gives the angle.\n> 5. Repeat with the patient smiling without the blade: note the incisal plane and how much gingiva shows on each side. More gingiva on one side at the canine and premolars is often the first visible sign of a cant.\n> 6. Record the vertical difference between the right and left canines and first molars on the models or the intraoral scan, using a flat reference plane.\n\n> [!ASK] Once you know there is a cant, how do you tell which jaw is responsible?\n\nBy looking at each jaw against the face separately, because the occlusion only tells you the two arches agree with each other. A posteroanterior cephalogram (or a CBCT scan, when the asymmetry is marked or surgery is being considered) shows the maxillary occlusal plane, the mandibular lower border, the height of each ramus, and the position of the chin against the midsagittal plane. Forsberg, Burstone and Hanley showed how the submental-vertex projection adds the transverse and rotational view that the frontal film lacks [@forsberg1984].\n\nThe pattern to look for is the one described earlier. If the mandibular lower border is lower on the same side as the occlusal cant and the ramus on that side is longer, the cant is the teeth following the mandible. If the mandible is symmetric and the maxillary dentition alone is tilted, the problem is in the maxilla or in the teeth.\n\n> [!ASK] And how do you separate a cant in the teeth from a cant in the bone?\n\nLook at the teeth in relation to their own bone. In a dental cant the teeth on the low side are over-erupted out of their alveolus: longer clinical crowns, more gingival display on that side only, and a step in the occlusal plane where the over-erupted teeth begin. In a skeletal cant the alveolar process and the basal bone on that side are lower too, and the teeth sit normally in them. The distinction matters because a dental cant can be corrected by intruding the teeth into normal bone, whereas a skeletal cant corrected by tooth movement alone requires the teeth to be moved against their bone, which has limits.\n\n```mermaid\nflowchart TD\n  A[Cant seen at the smile or with a tongue blade] --> B{Midline and crossbite change between open, first contact and closure?}\n  B -- Yes --> C[Functional shift: mandibular lateral displacement]\n  C --> C1[Growing: expand the maxilla early]\n  B -- No --> D{Mandible asymmetric on PA ceph or CBCT?}\n  D -- No --> E[Dental or maxillary cant]\n  E --> E1[Over-erupted teeth: intrude with TADs]\n  D -- Yes --> F{Condylar growth still active?}\n  F -- Yes --> F1[Assess with a bone scan and follow-up before definitive treatment]\n  F -- No --> G{Cant and chin deviation within what tooth movement can correct?}\n  G -- Yes --> G1[Camouflage: unilateral intrusion with TADs]\n  G -- No --> G2[Orthognathic surgery: Le Fort I with differential impaction, often with mandibular surgery]\n```\nDiagram: Diagnostic pathway for a canted occlusal plane\n\n## Correcting a cant without surgery\n\n> [!ASK] Why can't an ordinary fixed appliance level a cant? It levels everything else.\n\nBecause a continuous archwire works by pushing teeth towards each other's level, and every force it applies has an equal and opposite reaction inside the same arch. If the wire intrudes the low side, the reaction extrudes the high side. The arch rotates about its own centre, but the reaction ends up as extrusion of teeth on the side that should stay where it is, and the net change in the cant is small. Asymmetric vertical elastics add force from the opposing arch, but their action is again shared: they extrude the teeth in the other arch on the side where they pull, and extrusion of posterior teeth also rotates the mandible open. Elastics move the cant from one arch to the other; they cannot take it out of the face.\n\nTo correct a cant, one side must be intruded **without** the other side being extruded. That needs an anchor outside the dentition.\n\n> [!SOURCE] Takano-Yamamoto and Kuroda (2007): miniscrew anchorage to intrude molars on one side\n> Two patients with facial asymmetry and a canted occlusal plane were treated with titanium screws: one placed in the zygomatic process, one in the alveolar bone. Molars on the low side were intruded with an elastic chain (about 200 g in the first patient) for 5 to 6 months. In each case the molars were intruded 3.0 mm and the maxillary cant improved; both patients also had mandibular surgery (intraoral vertical ramus osteotomy) [@takano2007].\n\n> [!SOURCE] Jeon and colleagues (2006): when the cant is caused by over-erupted teeth\n> In a 22-year-old with facial asymmetry and mandibular prognathism, the maxillary cant was caused by extruded teeth on one side. It was corrected by intruding those teeth against miniscrews, so that the maxilla did not need an asymmetric Le Fort I impaction [@jeon2006].\n\n> [!ASK] Three millimetres in both studies. Is that a coincidence?\n\nGo back to the table at the start of the chapter. A 4° cant across the first molars is about 3.5 mm. Three millimetres of unilateral molar intrusion therefore removes most of a cant at the threshold of visibility. That is the realistic scale of orthodontic cant correction: cants up to about 4° that are mainly dentoalveolar. Larger cants, or cants that are mainly skeletal, need the vertical difference to be made in the bone.\n\n> [!ASK] Where exactly should the force go? If you pull a molar up with a screw on the buccal side, won't it tip?\n\nYes, and this is where the biomechanics of Chapter 4 decides the result. A tooth moves according to where the force passes relative to its centre of resistance. The centre of resistance of an upper first molar lies within the root trunk, between the roots, and therefore well palatal to the buccal surface of the crown [@burstone2015]. An intrusive force from a buccal miniscrew, applied on the buccal side of the crown, passes buccal to that centre. It produces intrusion plus a moment that tips the crown buccally and the palatal root out of the bone. Pulled harder, it does more of both.\n\nThere are three ways to keep the force through the centre of resistance:\n\n- Pull from both sides: a buccal miniscrew and a palatal miniscrew, so the two forces add up to a single intrusive force through the middle of the tooth.\n- Pull from the buccal side but connect the molars of both sides with a transpalatal arch (bent with some clearance from the palate so it can follow the intrusion), so the arch resists the buccal tipping.\n- Intrude a segment, not a single tooth: the premolars and molars tied together have a centre of resistance between them, and the force can be placed close to it.\n\n> [!PEARL] Light force, whole segment\n> Intrude the posterior segment as a unit with a light continuous force, checking the transverse relationship at every visit. Buccal flaring of the molars on the intruded side is the earliest sign that the force is passing outside the centre of resistance.\n\n> [!ASK] What happens to the mandible when the upper molars on one side are intruded?\n\nThe mandible closes by rotating about the condyles. On the side where the upper teeth were intruded, the lower teeth have more room, and either they extrude into it (if nothing stops them) or the mandible rotates up on that side. If the lower arch also has a cant, it is usually treated at the same time by intruding the lower posterior teeth on the opposite side, again against miniscrews. If only the upper arch is corrected, the lower teeth on the intruded side must be held, or they will erupt and recreate the cant in the lower arch.\n\n## When the cant needs surgery\n\n> [!ASK] Where is the line between camouflage and surgery?\n\nThe line is not a single number. It is the combination of four things: how large the cant is, how much of it is skeletal, whether the chin is also deviated, and what the patient sees. Orthodontic intrusion can change the dentoalveolar level by a few millimetres; it cannot move the lower border of the mandible or the chin. A patient with a 6° cant (more than 5 mm at the first molars) and a chin deviated to one side will still have an asymmetric face after the teeth are levelled, because the teeth were never the main problem.\n\nIn those patients the cant is corrected in the bone [@proffit2019]: a Le Fort I osteotomy with more impaction on the low side (or less impaction on the high side, or downgrafting) levels the maxilla, and a mandibular osteotomy (bilateral sagittal split or ramus osteotomy) corrects the mandible and the chin, sometimes with a genioplasty. Orthodontics before surgery has a different aim from camouflage: it removes the dental compensations, uprighting and levelling the teeth in each jaw over their own bone, so that the surgeon can place the jaws correctly and the teeth will then fit.\n\n> [!PITFALL] Do not camouflage a cant that will be corrected surgically\n> Intruding the teeth on one side to hide a skeletal cant uses up the room the surgeon needs and puts the teeth in a position they will have to be moved back from. Decide on surgery or camouflage before the first wire.\n\n> [!ASK] And when the condyle is still growing?\n\nThen any correction is aimed at a moving target. In hemimandibular hyperplasia, a cant corrected while the affected condyle is still active will return as the condyle keeps growing. Activity is assessed with serial records (and, where available, a bone scan), and definitive correction waits until growth has stopped or the growth centre has been dealt with surgically [@obwegeser1986; @proffit2019].\n\n## Stability, and what to tell the patient\n\n> [!ASK] Once a cant is corrected, will it stay corrected?\n\nThat depends on whether the cause is still present. A cant that came from over-erupted teeth, corrected by intrusion, is held by the occlusion and the retainers, and the main risk is re-eruption of the intruded teeth; it is retained with bonded retainers and, where the opposing arch could erupt into the space, with a retainer that covers the occlusal surfaces. A cant that came from a skeletal asymmetry and was camouflaged keeps the skeletal cause, and the teeth are under constant pressure from the same growth and function that produced the compensation. Its retention is long-term. A cant from a functional shift corrected early in growth is the most stable, because the cause is gone.\n\n> [!ASK] And how much should we tell the patient about a small cant they never noticed?\n\nAs much as they need to make a decision, and no more. Laypeople accept a wide range of variation in the smile [@ker2008]. A 2° cant found on a radiograph in a patient who came for crowding does not become a treatment goal just because it was measured. It does need to be recorded and explained, so that it is not blamed on the treatment later, and so that the patient can choose whether it is worth the extra anchorage, time and cost to correct it.\n\n> [!CASE] A 24-year-old with a cant noticed in photographs (teaching case)\n> **Complaint:** \"My smile looks crooked in photos.\" She had never had orthodontic treatment.\n> **Findings:** On the tongue blade test the occlusal plane was 4° low on the right against the true horizontal. The right upper canine was 2.5 mm lower than the left and the right first molar 3.5 mm lower. She showed 2 mm more gingiva at the right canine and premolars when smiling. The lower midline was 2 mm to the right and did not change between open, first contact and closure. On the PA cephalogram the mandible was symmetric and the chin centred; the maxillary dentition on the right was over-erupted, with the alveolar bone level.\n> **Reasoning:** No shift, so not a functional displacement. A symmetric mandible and a level alveolar process, so the cant is in the teeth, not the bone. About 3.5 mm at the molars, within the scale of unilateral intrusion.\n> **Plan:** Fixed appliances; a buccal and a palatal miniscrew between the right first molar and second premolar; intrusion of the right posterior segment as a unit with light elastic chain from both screws; the lower right posterior teeth held with a sectional wire to stop them erupting. Retention with bonded retainers and a vacuum-formed retainer covering the occlusal surfaces.\n> **What to explain to her:** the cant comes from the teeth, so it can be corrected with tooth movement; the miniscrews are what allows one side to be lifted without the other dropping; and the intruded teeth will tend to drift back, so retention is long-term.\n\n> [!KEY] Key points\n> - A cant is a sign, not a diagnosis: find out whether it comes from the teeth, the alveolar process, the jaws or a shifted mandible.\n> - About 4° is where most observers notice a cant; across the first molars that is roughly 3.5 mm between the two sides.\n> - Teeth erupt to fill the vertical space between the jaws, so a cant in the maxillary dentition is often the teeth compensating for an asymmetric mandible.\n> - A functional posterior crossbite with lateral displacement holds a symmetric mandible to one side; in growing children it can produce a structural asymmetry, and early expansion removes the cause.\n> - Continuous archwires and elastics move a cant around the dentition; correcting it needs anchorage outside the dentition, such as miniscrews.\n> - Orthodontic intrusion corrects cants of a few millimetres that are mainly dentoalveolar; larger or skeletal cants, especially with a deviated chin, need surgery.\n",
+   "n": 21,
+   "part": "p3",
+   "sections": [
+    {
+     "plan": "Definition, prevalence, the 4° threshold, converting degrees to millimetres.",
+     "title": "What a cant is, and why the eye catches it"
+    },
+    {
+     "plan": "Eruption fills the vertical space; compensation for an asymmetric mandible; hemimandibular elongation and hyperplasia; dental cants.",
+     "title": "Where a cant comes from"
+    },
+    {
+     "plan": "Functional posterior crossbite with a shift; how a positional asymmetry becomes structural; early expansion.",
+     "title": "Mandibular lateral displacement"
+    },
+    {
+     "plan": "Tongue blade and true horizontal; which jaw; dental vs skeletal; diagnostic pathway.",
+     "title": "Diagnosing the cant step by step"
+    },
+    {
+     "plan": "Why archwires and elastics cannot; unilateral intrusion with miniscrews; force through the centre of resistance.",
+     "title": "Correcting a cant without surgery"
+    },
+    {
+     "plan": "Limits of camouflage; Le Fort I with differential impaction; active condylar growth.",
+     "title": "When the cant needs surgery"
+    },
+    {
+     "plan": "Retention by cause; teaching case; key points.",
+     "title": "Stability, and what to tell the patient"
+    }
+   ],
+   "status": "draft",
+   "summary": "Why the occlusal plane tilts in the frontal plane, how to find its cause (teeth, bone or a shifted mandible), and when it can be corrected with tooth movement.",
+   "title": "Canted Occlusal Plane",
+   "updated": "2026-12-01T09:25:59+00:00",
+   "updated_by": ""
+  },
+  {
    "builds_on": [
     "c02",
     "c26"
-   ]
-  },
-  {
-   "id": "c22",
-   "part": "p3",
+   ],
+   "id": "c21",
+   "markdown": "",
    "n": 22,
-   "title": "The Adult Patient",
-   "summary": "Orthodontics in mouths with restorations, missing teeth and periodontal disease.",
-   "status": "planned",
+   "part": "p3",
    "sections": [
     {
-     "title": "What is different in adults",
-     "plan": "no growth, slower response, periodontal and restorative history."
+     "plan": ".",
+     "title": "Classification and team care"
     },
     {
-     "title": "Periodontally compromised patients",
-     "plan": "prerequisites, light forces, splinting, intrusion of flared incisors."
+     "plan": ".",
+     "title": "Presurgical infant orthopaedics and nasoalveolar moulding"
     },
     {
-     "title": "Pre-restorative orthodontics",
-     "plan": "uprighting molars, forced eruption, space for implants."
+     "plan": "expansion and preparation for alveolar bone grafting.",
+     "title": "Mixed dentition"
     },
     {
-     "title": "Limited and aesthetic-focused treatment",
-     "plan": "."
+     "plan": "managing missing and malformed teeth.",
+     "title": "Permanent dentition"
     },
     {
-     "title": "Black triangles and gingival recession",
-     "plan": "."
+     "plan": "protraction, distraction, orthognathic surgery.",
+     "title": "Maxillary hypoplasia"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "The orthodontist's role from birth to adulthood in a cleft team.",
+   "title": "Cleft Lip and Palate",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c08",
     "c50"
-   ]
-  },
-  {
-   "id": "c23",
-   "part": "p3",
+   ],
+   "id": "c22",
+   "markdown": "",
    "n": 23,
-   "title": "Orthodontics and Sleep-Disordered Breathing",
-   "summary": "What orthodontists can and cannot claim about airways and sleep apnoea.",
-   "status": "planned",
+   "part": "p3",
    "sections": [
     {
-     "title": "Screening for sleep-disordered breathing",
-     "plan": "questionnaires, signs, referral."
+     "plan": "no growth, slower response, periodontal and restorative history.",
+     "title": "What is different in adults"
     },
     {
-     "title": "Children",
-     "plan": "adenotonsillar hypertrophy, maxillary expansion, the evidence."
+     "plan": "prerequisites, light forces, splinting, intrusion of flared incisors.",
+     "title": "Periodontally compromised patients"
     },
     {
-     "title": "Adults",
-     "plan": "mandibular advancement devices, maxillomandibular advancement."
+     "plan": "uprighting molars, forced eruption, space for implants.",
+     "title": "Pre-restorative orthodontics"
     },
     {
-     "title": "Avoiding overclaiming",
-     "plan": "what the evidence does not support."
+     "plan": ".",
+     "title": "Limited and aesthetic-focused treatment"
+    },
+    {
+     "plan": ".",
+     "title": "Black triangles and gingival recession"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Orthodontics in mouths with restorations, missing teeth and periodontal disease.",
+   "title": "The Adult Patient",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c02",
     "c26"
-   ]
-  },
-  {
-   "id": "c24",
-   "part": "p4",
+   ],
+   "id": "c23",
+   "markdown": "",
    "n": 24,
-   "title": "Removable Appliances",
-   "summary": "Simple, cheap and still useful: designing removable appliances that work.",
-   "status": "planned",
+   "part": "p3",
    "sections": [
     {
-     "title": "Components",
-     "plan": "retention (Adams clasps, ball clasps), active elements (springs, screws), baseplate."
+     "plan": "questionnaires, signs, referral.",
+     "title": "Screening for sleep-disordered breathing"
     },
     {
-     "title": "Design principles and indications",
-     "plan": "."
+     "plan": "adenotonsillar hypertrophy, maxillary expansion, the evidence.",
+     "title": "Children"
     },
     {
-     "title": "Common designs",
-     "plan": "Z-spring, expansion plate, bite planes."
+     "plan": "mandibular advancement devices, maxillomandibular advancement.",
+     "title": "Adults"
     },
     {
-     "title": "Clinical management",
-     "plan": "fitting, activation, compliance."
+     "plan": "what the evidence does not support.",
+     "title": "Avoiding overclaiming"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "What orthodontists can and cannot claim about airways and sleep apnoea.",
+   "title": "Orthodontics and Sleep-Disordered Breathing",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c04"
-   ]
-  },
-  {
-   "id": "c25",
-   "part": "p4",
+   ],
+   "id": "c24",
+   "markdown": "",
    "n": 25,
-   "title": "Functional Appliances",
-   "summary": "Removable and fixed functional appliances for Class II and Class III.",
-   "status": "planned",
+   "part": "p4",
    "sections": [
     {
-     "title": "How they work",
-     "plan": "postural change, skeletal and dentoalveolar effects."
+     "plan": "retention (Adams clasps, ball clasps), active elements (springs, screws), baseplate.",
+     "title": "Components"
     },
     {
-     "title": "Removable designs",
-     "plan": "activator, bionator, Twin Block, Fränkel FR-2 and FR-3."
+     "plan": ".",
+     "title": "Design principles and indications"
     },
     {
-     "title": "Fixed designs",
-     "plan": "Herbst, Forsus, MARA, AdvanSync."
+     "plan": "Z-spring, expansion plate, bite planes.",
+     "title": "Common designs"
     },
     {
-     "title": "Clinical protocol",
-     "plan": "construction bite, activation, monitoring."
-    },
-    {
-     "title": "What the evidence shows",
-     "plan": "skeletal vs dentoalveolar contribution."
+     "plan": "fitting, activation, compliance.",
+     "title": "Clinical management"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Simple, cheap and still useful: designing removable appliances that work.",
+   "title": "Removable Appliances",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c02",
     "c11"
-   ]
-  },
-  {
-   "id": "c26",
-   "part": "p4",
+   ],
+   "id": "c25",
+   "markdown": "",
    "n": 26,
-   "title": "Orthopaedic Appliances: Expansion, Headgear and Facemask",
-   "summary": "Moving and holding the maxilla.",
-   "status": "planned",
+   "part": "p4",
    "sections": [
     {
-     "title": "Rapid maxillary expansion",
-     "plan": "Hyrax, Haas, bonded; activation protocols."
+     "plan": "postural change, skeletal and dentoalveolar effects.",
+     "title": "How they work"
     },
     {
-     "title": "Mini-implant-assisted expansion (MARPE)",
-     "plan": "design, age limits, results."
+     "plan": "activator, bionator, Twin Block, Fränkel FR-2 and FR-3.",
+     "title": "Removable designs"
     },
     {
-     "title": "Headgear",
-     "plan": "cervical, high-pull, combination; force direction relative to the centre of resistance."
+     "plan": "Herbst, Forsus, MARA, AdvanSync.",
+     "title": "Fixed designs"
     },
     {
-     "title": "Facemask and bone-anchored protraction",
-     "plan": "protocols, Alt-RAMEC."
+     "plan": "construction bite, activation, monitoring.",
+     "title": "Clinical protocol"
     },
     {
-     "title": "Chin cup",
-     "plan": "indications and limits."
+     "plan": "skeletal vs dentoalveolar contribution.",
+     "title": "What the evidence shows"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Removable and fixed functional appliances for Class II and Class III.",
+   "title": "Functional Appliances",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c02",
     "c04"
-   ]
-  },
-  {
-   "id": "c27",
-   "part": "p4",
+   ],
+   "id": "c26",
+   "markdown": "",
    "n": 27,
-   "title": "Fixed Appliances: Brackets, Bands and Bonding",
-   "summary": "The hardware of fixed appliance treatment and how to place it well.",
-   "status": "planned",
+   "part": "p4",
    "sections": [
     {
-     "title": "Brackets",
-     "plan": "materials, slot size (0.018 vs 0.022), prescription, ligation."
+     "plan": "Hyrax, Haas, bonded; activation protocols.",
+     "title": "Rapid maxillary expansion"
     },
     {
-     "title": "Bands and tubes",
-     "plan": "molar tubes, convertible tubes."
+     "plan": "design, age limits, results.",
+     "title": "Mini-implant-assisted expansion (MARPE)"
     },
     {
-     "title": "Bonding",
-     "plan": "enamel preparation, adhesives, direct and indirect bonding."
+     "plan": "cervical, high-pull, combination; force direction relative to the centre of resistance.",
+     "title": "Headgear"
     },
     {
-     "title": "Bracket positioning",
-     "plan": "height charts, FA point, common errors and their effect."
+     "plan": "protocols, Alt-RAMEC.",
+     "title": "Facemask and bone-anchored protraction"
     },
     {
-     "title": "Debonding",
-     "plan": "enamel protection, adhesive removal."
+     "plan": "indications and limits.",
+     "title": "Chin cup"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Moving and holding the maxilla.",
+   "title": "Orthopaedic Appliances: Expansion, Headgear and Facemask",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c04"
-   ]
-  },
-  {
-   "id": "c28",
-   "part": "p4",
+   ],
+   "id": "c27",
+   "markdown": "",
    "n": 28,
-   "title": "Self-Ligating, Lingual and Aesthetic Appliances",
-   "summary": "Alternatives to conventional brackets, with the evidence behind their claims.",
-   "status": "planned",
+   "part": "p4",
    "sections": [
     {
-     "title": "Self-ligating brackets",
-     "plan": "passive and active, claims vs evidence (friction, speed, expansion)."
+     "plan": "materials, slot size (0.018 vs 0.022), prescription, ligation.",
+     "title": "Brackets"
     },
     {
-     "title": "Ceramic brackets",
-     "plan": "properties, fracture, enamel damage."
+     "plan": "molar tubes, convertible tubes.",
+     "title": "Bands and tubes"
     },
     {
-     "title": "Lingual appliances",
-     "plan": "customised systems, biomechanical differences."
+     "plan": "enamel preparation, adhesives, direct and indirect bonding.",
+     "title": "Bonding"
+    },
+    {
+     "plan": "height charts, FA point, common errors and their effect.",
+     "title": "Bracket positioning"
+    },
+    {
+     "plan": "enamel protection, adhesive removal.",
+     "title": "Debonding"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "The hardware of fixed appliance treatment and how to place it well.",
+   "title": "Fixed Appliances: Brackets, Bands and Bonding",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c27"
-   ]
-  },
-  {
-   "id": "c29",
-   "part": "p4",
+   ],
+   "id": "c28",
+   "markdown": "",
    "n": 29,
-   "title": "Clear Aligners",
-   "summary": "Planning and finishing aligner treatment with predictable mechanics.",
-   "status": "planned",
+   "part": "p4",
    "sections": [
     {
-     "title": "How aligners move teeth",
-     "plan": "attachments, optimised features, staging."
+     "plan": "passive and active, claims vs evidence (friction, speed, expansion).",
+     "title": "Self-ligating brackets"
     },
     {
-     "title": "Predictability",
-     "plan": "what moves well and what does not (rotations of round teeth, extrusion, bodily movement)."
+     "plan": "properties, fracture, enamel damage.",
+     "title": "Ceramic brackets"
     },
     {
-     "title": "Reviewing a digital plan (ClinCheck and others)",
-     "plan": "what to change and why."
-    },
-    {
-     "title": "Elastics, TADs and hybrid treatment with aligners",
-     "plan": "."
-    },
-    {
-     "title": "Extraction cases with aligners",
-     "plan": "."
-    },
-    {
-     "title": "Refinements and finishing",
-     "plan": "."
+     "plan": "customised systems, biomechanical differences.",
+     "title": "Lingual appliances"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Alternatives to conventional brackets, with the evidence behind their claims.",
+   "title": "Self-Ligating, Lingual and Aesthetic Appliances",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c04",
     "c27"
-   ]
-  },
-  {
-   "id": "c30",
-   "part": "p4",
+   ],
+   "id": "c29",
+   "markdown": "",
    "n": 30,
-   "title": "Temporary Anchorage Devices",
-   "summary": "Mini-implants and miniplates: placement, mechanics and failure.",
-   "status": "planned",
+   "part": "p4",
    "sections": [
     {
-     "title": "Types",
-     "plan": "mini-screws, palatal implants, miniplates."
+     "plan": "attachments, optimised features, staging.",
+     "title": "How aligners move teeth"
     },
     {
-     "title": "Sites",
-     "plan": "interradicular, infrazygomatic crest, mandibular buccal shelf, palate."
+     "plan": "what moves well and what does not (rotations of round teeth, extrusion, bodily movement).",
+     "title": "Predictability"
     },
     {
-     "title": "Placement technique",
-     "plan": "assessment, insertion, primary stability."
+     "plan": "what to change and why.",
+     "title": "Reviewing a digital plan (ClinCheck and others)"
     },
     {
-     "title": "Direct and indirect anchorage",
-     "plan": "."
+     "plan": ".",
+     "title": "Elastics, TADs and hybrid treatment with aligners"
     },
     {
-     "title": "Mechanics with TADs",
-     "plan": "en masse retraction, intrusion, distalisation, protraction."
+     "plan": ".",
+     "title": "Extraction cases with aligners"
     },
     {
-     "title": "Failure and complications",
-     "plan": "."
+     "plan": ".",
+     "title": "Refinements and finishing"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Planning and finishing aligner treatment with predictable mechanics.",
+   "title": "Clear Aligners",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c04"
-   ]
-  },
-  {
-   "id": "c31",
-   "part": "p5",
+   ],
+   "id": "c30",
+   "markdown": "",
    "n": 31,
-   "title": "Edgewise and the Tweed Philosophy",
-   "summary": "Angle's edgewise appliance and Tweed's stress on lower incisor position and anchorage preparation.",
-   "status": "planned",
+   "part": "p4",
    "sections": [
     {
-     "title": "Angle and the edgewise appliance",
-     "plan": "."
+     "plan": "mini-screws, palatal implants, miniplates.",
+     "title": "Types"
     },
     {
-     "title": "Tweed's triangle",
-     "plan": "FMIA, FMA, IMPA."
+     "plan": "interradicular, infrazygomatic crest, mandibular buccal shelf, palate.",
+     "title": "Sites"
     },
     {
-     "title": "Anchorage preparation and the sequence of mechanics",
-     "plan": "."
+     "plan": "assessment, insertion, primary stability.",
+     "title": "Placement technique"
     },
     {
-     "title": "Tweed–Merrifield directional force",
-     "plan": "the denture-space analysis."
+     "plan": ".",
+     "title": "Direct and indirect anchorage"
     },
     {
-     "title": "What remains relevant today",
-     "plan": "."
+     "plan": "en masse retraction, intrusion, distalisation, protraction.",
+     "title": "Mechanics with TADs"
+    },
+    {
+     "plan": ".",
+     "title": "Failure and complications"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Mini-implants and miniplates: placement, mechanics and failure.",
+   "title": "Temporary Anchorage Devices",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c27",
     "c38"
-   ]
-  },
-  {
-   "id": "c32",
-   "part": "p5",
+   ],
+   "id": "c31",
+   "markdown": "",
    "n": 32,
-   "title": "Begg and Tip-Edge",
-   "summary": "Light wires, differential tooth movement and tipping-then-uprighting.",
-   "status": "planned",
+   "part": "p5",
    "sections": [
     {
-     "title": "Begg's attritional occlusion and the light-wire technique",
-     "plan": "."
+     "plan": ".",
+     "title": "Angle and the edgewise appliance"
     },
     {
-     "title": "The three stages of Begg treatment",
-     "plan": "."
+     "plan": "FMIA, FMA, IMPA.",
+     "title": "Tweed's triangle"
     },
     {
-     "title": "Tip-Edge and Tip-Edge Plus",
-     "plan": "the differential straight-arch technique."
+     "plan": ".",
+     "title": "Anchorage preparation and the sequence of mechanics"
     },
     {
-     "title": "Lessons for modern mechanics",
-     "plan": "."
+     "plan": "the denture-space analysis.",
+     "title": "Tweed–Merrifield directional force"
+    },
+    {
+     "plan": ".",
+     "title": "What remains relevant today"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Angle's edgewise appliance and Tweed's stress on lower incisor position and anchorage preparation.",
+   "title": "Edgewise and the Tweed Philosophy",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c31"
-   ]
-  },
-  {
-   "id": "c33",
-   "part": "p5",
+   ],
+   "id": "c32",
+   "markdown": "",
    "n": 33,
-   "title": "Ricketts' Bioprogressive Therapy",
-   "summary": "Treating to the face and growth pattern, with segmented arches and utility arches.",
-   "status": "planned",
+   "part": "p5",
    "sections": [
     {
-     "title": "Principles",
-     "plan": "torque control, cortical anchorage, quadrant segmentation."
+     "plan": ".",
+     "title": "Begg's attritional occlusion and the light-wire technique"
     },
     {
-     "title": "The Ricketts analysis and the VTO",
-     "plan": "."
+     "plan": ".",
+     "title": "The three stages of Begg treatment"
     },
     {
-     "title": "Utility arches and sectional mechanics",
-     "plan": "."
+     "plan": "the differential straight-arch technique.",
+     "title": "Tip-Edge and Tip-Edge Plus"
     },
     {
-     "title": "Bioprogressive sequence of treatment",
-     "plan": "."
+     "plan": ".",
+     "title": "Lessons for modern mechanics"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Light wires, differential tooth movement and tipping-then-uprighting.",
+   "title": "Begg and Tip-Edge",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c07",
     "c31"
-   ]
-  },
-  {
-   "id": "c34",
-   "part": "p5",
+   ],
+   "id": "c33",
+   "markdown": "",
    "n": 34,
-   "title": "Straight-Wire: Andrews, Roth and MBT",
-   "summary": "Pre-adjusted appliances: the prescription is in the bracket, the result is in the positioning.",
-   "status": "planned",
+   "part": "p5",
    "sections": [
     {
-     "title": "Andrews' straight-wire appliance and the six keys",
-     "plan": "."
+     "plan": "torque control, cortical anchorage, quadrant segmentation.",
+     "title": "Principles"
     },
     {
-     "title": "Roth's prescription and the gnathological view",
-     "plan": "overcorrection, centric relation."
+     "plan": ".",
+     "title": "The Ricketts analysis and the VTO"
     },
     {
-     "title": "MBT",
-     "plan": "light continuous forces, lacebacks and tiebacks, sliding mechanics, versatility."
+     "plan": ".",
+     "title": "Utility arches and sectional mechanics"
     },
     {
-     "title": "Comparing prescriptions",
-     "plan": "torque values and their real expression."
-    },
-    {
-     "title": "Limitations",
-     "plan": "slot play, variation in tooth morphology, why wires still need bends."
+     "plan": ".",
+     "title": "Bioprogressive sequence of treatment"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Treating to the face and growth pattern, with segmented arches and utility arches.",
+   "title": "Ricketts' Bioprogressive Therapy",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c03",
     "c27"
-   ]
-  },
-  {
-   "id": "c35",
-   "part": "p5",
+   ],
+   "id": "c34",
+   "markdown": "",
    "n": 35,
-   "title": "Damon and Passive Self-Ligation",
-   "summary": "Low friction, light forces and the claims about expansion and extraction rates.",
-   "status": "planned",
+   "part": "p5",
    "sections": [
     {
-     "title": "The Damon philosophy",
-     "plan": "."
+     "plan": ".",
+     "title": "Andrews' straight-wire appliance and the six keys"
     },
     {
-     "title": "Wire sequence and mechanics",
-     "plan": "."
+     "plan": "overcorrection, centric relation.",
+     "title": "Roth's prescription and the gnathological view"
     },
     {
-     "title": "Evidence review",
-     "plan": "."
+     "plan": "light continuous forces, lacebacks and tiebacks, sliding mechanics, versatility.",
+     "title": "MBT"
+    },
+    {
+     "plan": "torque values and their real expression.",
+     "title": "Comparing prescriptions"
+    },
+    {
+     "plan": "slot play, variation in tooth morphology, why wires still need bends.",
+     "title": "Limitations"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Pre-adjusted appliances: the prescription is in the bracket, the result is in the positioning.",
+   "title": "Straight-Wire: Andrews, Roth and MBT",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c34"
-   ]
-  },
-  {
-   "id": "c36",
-   "part": "p5",
+   ],
+   "id": "c35",
+   "markdown": "",
    "n": 36,
-   "title": "Segmented Arch Mechanics (Burstone)",
-   "summary": "Determinate force systems designed on paper, then built in wire.",
-   "status": "planned",
+   "part": "p5",
    "sections": [
     {
-     "title": "Units: active, reactive and anchorage segments",
-     "plan": "."
+     "plan": ".",
+     "title": "The Damon philosophy"
     },
     {
-     "title": "The segmented approach to retraction",
-     "plan": "T-loops and the M/F ratio, alpha and beta moments."
+     "plan": ".",
+     "title": "Wire sequence and mechanics"
     },
     {
-     "title": "Intrusion arches and cantilevers",
-     "plan": "."
-    },
-    {
-     "title": "Transpalatal arches as anchorage",
-     "plan": "."
-    },
-    {
-     "title": "Combining segmented and continuous mechanics",
-     "plan": "."
+     "plan": ".",
+     "title": "Evidence review"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Low friction, light forces and the claims about expansion and extraction rates.",
+   "title": "Damon and Passive Self-Ligation",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c04",
     "c41"
-   ]
-  },
-  {
-   "id": "c37",
-   "part": "p5",
+   ],
+   "id": "c36",
+   "markdown": "",
    "n": 37,
-   "title": "Alexander, Bidimensional and Other Approaches",
-   "summary": "Shorter accounts of other influential systems.",
-   "status": "planned",
+   "part": "p5",
    "sections": [
     {
-     "title": "The Alexander discipline",
-     "plan": "."
+     "plan": ".",
+     "title": "Units: active, reactive and anchorage segments"
     },
     {
-     "title": "Bidimensional technique",
-     "plan": "."
+     "plan": "T-loops and the M/F ratio, alpha and beta moments.",
+     "title": "The segmented approach to retraction"
     },
     {
-     "title": "Orthodontic systems for specific needs",
-     "plan": "Hilgers' pendulum, Jones jig, distal jets."
+     "plan": ".",
+     "title": "Intrusion arches and cantilevers"
     },
     {
-     "title": "Choosing a philosophy",
-     "plan": "principles over brands."
+     "plan": ".",
+     "title": "Transpalatal arches as anchorage"
+    },
+    {
+     "plan": ".",
+     "title": "Combining segmented and continuous mechanics"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Determinate force systems designed on paper, then built in wire.",
+   "title": "Segmented Arch Mechanics (Burstone)",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c34"
-   ]
-  },
-  {
-   "id": "c38",
-   "part": "p6",
+   ],
+   "id": "c37",
+   "markdown": "",
    "n": 38,
-   "title": "Orthodontic Wires: Materials and Sequencing",
-   "summary": "Choosing the right wire for each stage, based on material properties.",
-   "status": "planned",
+   "part": "p5",
    "sections": [
     {
-     "title": "Properties",
-     "plan": "stiffness, strength, range, springback, formability, resilience; the effect of size and length."
+     "plan": ".",
+     "title": "The Alexander discipline"
     },
     {
-     "title": "Stainless steel",
-     "plan": "."
+     "plan": ".",
+     "title": "Bidimensional technique"
     },
     {
-     "title": "Cobalt–chromium (Elgiloy)",
-     "plan": "."
+     "plan": "Hilgers' pendulum, Jones jig, distal jets.",
+     "title": "Orthodontic systems for specific needs"
     },
     {
-     "title": "Nickel–titanium",
-     "plan": "superelasticity, shape memory, heat-activated and copper NiTi."
-    },
-    {
-     "title": "Beta-titanium (TMA)",
-     "plan": "."
-    },
-    {
-     "title": "Multistrand and aesthetic wires",
-     "plan": "."
-    },
-    {
-     "title": "A typical wire sequence",
-     "plan": "for 0.018 and 0.022 slots, with conventional and self-ligating brackets."
+     "plan": "principles over brands.",
+     "title": "Choosing a philosophy"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Shorter accounts of other influential systems.",
+   "title": "Alexander, Bidimensional and Other Approaches",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c04"
-   ]
-  },
-  {
-   "id": "c39",
-   "part": "p6",
+   ],
+   "id": "c38",
+   "markdown": "",
    "n": 39,
-   "title": "Instruments and the Basics of Wire Bending",
-   "summary": "The pliers, the hand positions and the rules for clean bends.",
-   "status": "planned",
+   "part": "p6",
    "sections": [
     {
-     "title": "Pliers",
-     "plan": "bird-beak, three-prong, Tweed, Weingart, light-wire, loop-forming, cutters."
+     "plan": "stiffness, strength, range, springback, formability, resilience; the effect of size and length.",
+     "title": "Properties"
     },
     {
-     "title": "Handling the wire",
-     "plan": "holding, bending around a beak, avoiding nicks and work-hardening."
+     "plan": ".",
+     "title": "Stainless steel"
     },
     {
-     "title": "Coordinating arches and arch form",
-     "plan": "templates, symmetry, coordination of upper and lower."
+     "plan": ".",
+     "title": "Cobalt–chromium (Elgiloy)"
     },
     {
-     "title": "Marking the wire",
-     "plan": "reference points, midlines, bracket positions."
+     "plan": "superelasticity, shape memory, heat-activated and copper NiTi.",
+     "title": "Nickel–titanium"
     },
     {
-     "title": "Heat treatment",
-     "plan": "stress relief of stainless steel."
+     "plan": ".",
+     "title": "Beta-titanium (TMA)"
+    },
+    {
+     "plan": ".",
+     "title": "Multistrand and aesthetic wires"
+    },
+    {
+     "plan": "for 0.018 and 0.022 slots, with conventional and self-ligating brackets.",
+     "title": "A typical wire sequence"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Choosing the right wire for each stage, based on material properties.",
+   "title": "Orthodontic Wires: Materials and Sequencing",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c38"
-   ]
-  },
-  {
-   "id": "c40",
-   "part": "p6",
+   ],
+   "id": "c39",
+   "markdown": "",
    "n": 40,
-   "title": "First-, Second- and Third-Order Bends",
-   "summary": "In-out, tip and torque: placing bends where the bracket could not.",
-   "status": "planned",
+   "part": "p6",
    "sections": [
     {
-     "title": "First-order bends",
-     "plan": "insets, offsets, molar offsets and toe-in."
+     "plan": "bird-beak, three-prong, Tweed, Weingart, light-wire, loop-forming, cutters.",
+     "title": "Pliers"
     },
     {
-     "title": "Second-order bends",
-     "plan": "tip-back, artistic bends, anchor bends, step-ups and step-downs."
+     "plan": "holding, bending around a beak, avoiding nicks and work-hardening.",
+     "title": "Handling the wire"
     },
     {
-     "title": "Third-order bends",
-     "plan": "torque with a torquing key or pliers, progressive torque, measuring torque."
+     "plan": "templates, symmetry, coordination of upper and lower.",
+     "title": "Coordinating arches and arch form"
     },
     {
-     "title": "Archwire symmetry checks",
-     "plan": "."
+     "plan": "reference points, midlines, bracket positions.",
+     "title": "Marking the wire"
     },
     {
-     "title": "Step-by-step exercises",
-     "plan": "."
+     "plan": "stress relief of stainless steel.",
+     "title": "Heat treatment"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "The pliers, the hand positions and the rules for clean bends.",
+   "title": "Instruments and the Basics of Wire Bending",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c34",
     "c39"
-   ]
-  },
-  {
-   "id": "c41",
-   "part": "p6",
+   ],
+   "id": "c40",
+   "markdown": "",
    "n": 41,
-   "title": "Loops and Springs",
-   "summary": "The classic loops: what each one does and how to bend it.",
-   "status": "planned",
+   "part": "p6",
    "sections": [
     {
-     "title": "Vertical loops",
-     "plan": "open and closed, for alignment and space closure."
+     "plan": "insets, offsets, molar offsets and toe-in.",
+     "title": "First-order bends"
     },
     {
-     "title": "Closing loops",
-     "plan": "teardrop, keyhole, Bull loop, mushroom loop, gable bends and activation."
+     "plan": "tip-back, artistic bends, anchor bends, step-ups and step-downs.",
+     "title": "Second-order bends"
     },
     {
-     "title": "T-loops",
-     "plan": "geometry, pre-activation and the moment-to-force ratio."
+     "plan": "torque with a torquing key or pliers, progressive torque, measuring torque.",
+     "title": "Third-order bends"
     },
     {
-     "title": "Horizontal loops and box loops",
-     "plan": "intrusion, extrusion and levelling."
+     "plan": ".",
+     "title": "Archwire symmetry checks"
     },
     {
-     "title": "Helical and omega loops",
-     "plan": "tie-backs and stops."
-    },
-    {
-     "title": "Finger springs and coil springs",
-     "plan": "."
+     "plan": ".",
+     "title": "Step-by-step exercises"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "In-out, tip and torque: placing bends where the bracket could not.",
+   "title": "First-, Second- and Third-Order Bends",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c04",
     "c40"
-   ]
-  },
-  {
-   "id": "c42",
-   "part": "p6",
+   ],
+   "id": "c41",
+   "markdown": "",
    "n": 42,
-   "title": "Auxiliary Arches and Appliances in Wire",
-   "summary": "Utility arches, transpalatal arches, lingual arches and expanders bent chairside.",
-   "status": "planned",
+   "part": "p6",
    "sections": [
     {
-     "title": "The utility arch",
-     "plan": "design, intrusion and protrusion modes."
+     "plan": "open and closed, for alignment and space closure.",
+     "title": "Vertical loops"
     },
     {
-     "title": "Transpalatal arch",
-     "plan": "construction and activations (rotation, expansion, torque)."
+     "plan": "teardrop, keyhole, Bull loop, mushroom loop, gable bends and activation.",
+     "title": "Closing loops"
     },
     {
-     "title": "Lingual holding arch and Nance arch",
-     "plan": "."
+     "plan": "geometry, pre-activation and the moment-to-force ratio.",
+     "title": "T-loops"
     },
     {
-     "title": "Quad-helix and W-arch",
-     "plan": "construction and activation."
+     "plan": "intrusion, extrusion and levelling.",
+     "title": "Horizontal loops and box loops"
     },
     {
-     "title": "Cantilevers",
-     "plan": "for impacted canines, molar uprighting."
+     "plan": "tie-backs and stops.",
+     "title": "Helical and omega loops"
+    },
+    {
+     "plan": ".",
+     "title": "Finger springs and coil springs"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "The classic loops: what each one does and how to bend it.",
+   "title": "Loops and Springs",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c26",
     "c41"
-   ]
-  },
-  {
-   "id": "c43",
-   "part": "p6",
+   ],
+   "id": "c42",
+   "markdown": "",
    "n": 43,
-   "title": "Finishing Bends and Detailing",
-   "summary": "The last millimetres: correcting what brackets and wires left behind.",
-   "status": "planned",
+   "part": "p6",
    "sections": [
     {
-     "title": "Assessing the finish",
-     "plan": "ABO grading, checking from every angle."
+     "plan": "design, intrusion and protrusion modes.",
+     "title": "The utility arch"
     },
     {
-     "title": "Rebonding vs bending",
-     "plan": "."
+     "plan": "construction and activations (rotation, expansion, torque).",
+     "title": "Transpalatal arch"
     },
     {
-     "title": "Fine first-, second- and third-order adjustments",
-     "plan": "."
+     "plan": ".",
+     "title": "Lingual holding arch and Nance arch"
     },
     {
-     "title": "Settling the occlusion",
-     "plan": "settling elastics, sectioned wires."
+     "plan": "construction and activation.",
+     "title": "Quad-helix and W-arch"
     },
     {
-     "title": "Marginal ridges, contacts and root parallelism",
-     "plan": "."
+     "plan": "for impacted canines, molar uprighting.",
+     "title": "Cantilevers"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Utility arches, transpalatal arches, lingual arches and expanders bent chairside.",
+   "title": "Auxiliary Arches and Appliances in Wire",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c40"
-   ]
-  },
-  {
-   "id": "c44",
-   "part": "p7",
+   ],
+   "id": "c43",
+   "markdown": "",
    "n": 44,
-   "title": "Levelling and Alignment",
-   "summary": "The first stage: getting brackets in line without losing anchorage.",
-   "status": "planned",
+   "part": "p6",
    "sections": [
     {
-     "title": "Goals and sequence",
-     "plan": "."
+     "plan": "ABO grading, checking from every angle.",
+     "title": "Assessing the finish"
     },
     {
-     "title": "Controlling incisor proclination",
-     "plan": "lacebacks, bend-backs, the evidence."
+     "plan": ".",
+     "title": "Rebonding vs bending"
     },
     {
-     "title": "Levelling the curve of Spee",
-     "plan": "reverse curve wires, intrusion."
+     "plan": ".",
+     "title": "Fine first-, second- and third-order adjustments"
     },
     {
-     "title": "Correcting rotations",
-     "plan": "."
+     "plan": "settling elastics, sectioned wires.",
+     "title": "Settling the occlusion"
     },
     {
-     "title": "Managing blocked-out teeth",
-     "plan": "piggyback wires, open coil."
+     "plan": ".",
+     "title": "Marginal ridges, contacts and root parallelism"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "The last millimetres: correcting what brackets and wires left behind.",
+   "title": "Finishing Bends and Detailing",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c27",
     "c38"
-   ]
-  },
-  {
-   "id": "c45",
-   "part": "p7",
+   ],
+   "id": "c44",
+   "markdown": "",
    "n": 45,
-   "title": "Space Closure",
-   "summary": "Sliding vs loop mechanics, and controlling anchorage, torque and the bite while spaces close.",
-   "status": "planned",
+   "part": "p7",
    "sections": [
     {
-     "title": "Planning space closure",
-     "plan": "anchorage classes, the order of retraction."
+     "plan": ".",
+     "title": "Goals and sequence"
     },
     {
-     "title": "Canine retraction and en masse retraction",
-     "plan": "."
+     "plan": "lacebacks, bend-backs, the evidence.",
+     "title": "Controlling incisor proclination"
     },
     {
-     "title": "Sliding mechanics",
-     "plan": "power chains, NiTi coils, active tiebacks, force levels, friction."
+     "plan": "reverse curve wires, intrusion.",
+     "title": "Levelling the curve of Spee"
     },
     {
-     "title": "Loop mechanics",
-     "plan": "closing loops in continuous and segmented arches."
+     "plan": ".",
+     "title": "Correcting rotations"
     },
     {
-     "title": "Controlling torque and the bite",
-     "plan": "bowing effect, anti-bowing bends."
-    },
-    {
-     "title": "Anchorage loss and how to recover",
-     "plan": "."
+     "plan": "piggyback wires, open coil.",
+     "title": "Managing blocked-out teeth"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "The first stage: getting brackets in line without losing anchorage.",
+   "title": "Levelling and Alignment",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c04",
     "c30",
     "c41",
     "c44"
-   ]
-  },
-  {
-   "id": "c46",
-   "part": "p7",
+   ],
+   "id": "c45",
+   "markdown": "",
    "n": 46,
-   "title": "Correcting Sagittal Relationships with Elastics",
-   "summary": "Interarch elastics: what they do to the teeth, the bite plane and the face.",
-   "status": "planned",
+   "part": "p7",
    "sections": [
     {
-     "title": "Types of elastic",
-     "plan": "Class II, Class III, vertical, box, crossbite."
+     "plan": "anchorage classes, the order of retraction.",
+     "title": "Planning space closure"
     },
     {
-     "title": "Forces and sizes",
-     "plan": "how to prescribe."
+     "plan": ".",
+     "title": "Canine retraction and en masse retraction"
     },
     {
-     "title": "Side effects",
-     "plan": "extrusion, rotation of the occlusal plane."
+     "plan": "power chains, NiTi coils, active tiebacks, force levels, friction.",
+     "title": "Sliding mechanics"
     },
     {
-     "title": "Compliance",
-     "plan": "."
+     "plan": "closing loops in continuous and segmented arches.",
+     "title": "Loop mechanics"
+    },
+    {
+     "plan": "bowing effect, anti-bowing bends.",
+     "title": "Controlling torque and the bite"
+    },
+    {
+     "plan": ".",
+     "title": "Anchorage loss and how to recover"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Sliding vs loop mechanics, and controlling anchorage, torque and the bite while spaces close.",
+   "title": "Space Closure",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c04",
     "c45"
-   ]
-  },
-  {
-   "id": "c47",
-   "part": "p7",
+   ],
+   "id": "c46",
+   "markdown": "",
    "n": 47,
-   "title": "Finishing",
-   "summary": "The last stage of active treatment, guided by a written checklist.",
-   "status": "planned",
+   "part": "p7",
    "sections": [
     {
-     "title": "Finishing goals",
-     "plan": "Andrews' keys, ABO standards, aesthetic finishing."
+     "plan": "Class II, Class III, vertical, box, crossbite.",
+     "title": "Types of elastic"
     },
     {
-     "title": "Torque expression in the last wire",
-     "plan": "."
+     "plan": "how to prescribe.",
+     "title": "Forces and sizes"
     },
     {
-     "title": "Midlines and overjet",
-     "plan": "."
+     "plan": "extrusion, rotation of the occlusal plane.",
+     "title": "Side effects"
     },
     {
-     "title": "Detailing with the patient's smile in view",
-     "plan": "."
+     "plan": ".",
+     "title": "Compliance"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Interarch elastics: what they do to the teeth, the bite plane and the face.",
+   "title": "Correcting Sagittal Relationships with Elastics",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c43",
     "c45",
     "c46"
-   ]
-  },
-  {
-   "id": "c48",
-   "part": "p7",
+   ],
+   "id": "c47",
+   "markdown": "",
    "n": 48,
-   "title": "Retention and Relapse",
-   "summary": "Why teeth move back, and how long and how to hold them.",
-   "status": "planned",
+   "part": "p7",
    "sections": [
     {
-     "title": "Causes of relapse",
-     "plan": "periodontal fibres, soft tissues, growth."
+     "plan": "Andrews' keys, ABO standards, aesthetic finishing.",
+     "title": "Finishing goals"
     },
     {
-     "title": "Retainer types",
-     "plan": "Hawley, vacuum-formed, bonded; their evidence."
+     "plan": ".",
+     "title": "Torque expression in the last wire"
     },
     {
-     "title": "Adjuncts",
-     "plan": "circumferential fibrotomy, interproximal reduction."
+     "plan": ".",
+     "title": "Midlines and overjet"
     },
     {
-     "title": "How long to retain",
-     "plan": "lifelong retention and consent."
-    },
-    {
-     "title": "Managing retainer failure and relapse",
-     "plan": "."
+     "plan": ".",
+     "title": "Detailing with the patient's smile in view"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "The last stage of active treatment, guided by a written checklist.",
+   "title": "Finishing",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c01",
     "c47"
-   ]
-  },
-  {
-   "id": "c49",
-   "part": "p8",
+   ],
+   "id": "c48",
+   "markdown": "",
    "n": 49,
-   "title": "Orthodontics and Orthognathic Surgery",
-   "summary": "Preparing, coordinating and finishing surgical cases.",
-   "status": "planned",
+   "part": "p7",
    "sections": [
     {
-     "title": "Indications and the envelope of discrepancy",
-     "plan": "."
+     "plan": "periodontal fibres, soft tissues, growth.",
+     "title": "Causes of relapse"
     },
     {
-     "title": "Presurgical orthodontics",
-     "plan": "decompensation, arch coordination."
+     "plan": "Hawley, vacuum-formed, bonded; their evidence.",
+     "title": "Retainer types"
     },
     {
-     "title": "Surgical planning",
-     "plan": "VSP, splints."
+     "plan": "circumferential fibrotomy, interproximal reduction.",
+     "title": "Adjuncts"
     },
     {
-     "title": "Surgery-first",
-     "plan": "."
+     "plan": "lifelong retention and consent.",
+     "title": "How long to retain"
     },
     {
-     "title": "Postsurgical orthodontics and stability",
-     "plan": "."
+     "plan": ".",
+     "title": "Managing retainer failure and relapse"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Why teeth move back, and how long and how to hold them.",
+   "title": "Retention and Relapse",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c08",
-    "c13"
-   ]
-  },
-  {
-   "id": "c50",
-   "part": "p8",
+    "c13",
+    "c20b"
+   ],
+   "id": "c49",
+   "markdown": "",
    "n": 50,
-   "title": "Orthodontics and Periodontics",
-   "summary": "Tooth movement in a periodontium that is thin, reduced or inflamed.",
-   "status": "planned",
+   "part": "p8",
    "sections": [
     {
-     "title": "Periodontal health before and during treatment",
-     "plan": "."
+     "plan": ".",
+     "title": "Indications and the envelope of discrepancy"
     },
     {
-     "title": "Gingival phenotype and recession",
-     "plan": "risk, grafting before or after."
+     "plan": "decompensation, arch coordination.",
+     "title": "Presurgical orthodontics"
     },
     {
-     "title": "Moving teeth into bony defects",
-     "plan": "."
+     "plan": "VSP, splints.",
+     "title": "Surgical planning"
     },
     {
-     "title": "Periodontally accelerated osteogenic orthodontics",
-     "plan": "."
+     "plan": ".",
+     "title": "Surgery-first"
+    },
+    {
+     "plan": ".",
+     "title": "Postsurgical orthodontics and stability"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Preparing, coordinating and finishing surgical cases.",
+   "title": "Orthodontics and Orthognathic Surgery",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c01",
     "c22"
-   ]
-  },
-  {
-   "id": "c51",
-   "part": "p8",
+   ],
+   "id": "c50",
+   "markdown": "",
    "n": 51,
-   "title": "Orthodontics and Restorative Dentistry",
-   "summary": "Placing teeth where the restorative plan needs them.",
-   "status": "planned",
+   "part": "p8",
    "sections": [
     {
-     "title": "Space management for implants and bridges",
-     "plan": "."
+     "plan": ".",
+     "title": "Periodontal health before and during treatment"
     },
     {
-     "title": "Forced eruption and crown lengthening",
-     "plan": "."
+     "plan": "risk, grafting before or after.",
+     "title": "Gingival phenotype and recession"
     },
     {
-     "title": "Molar uprighting",
-     "plan": "."
+     "plan": ".",
+     "title": "Moving teeth into bony defects"
     },
     {
-     "title": "Aesthetic finishing with composites and veneers",
-     "plan": "."
+     "plan": ".",
+     "title": "Periodontally accelerated osteogenic orthodontics"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Tooth movement in a periodontium that is thin, reduced or inflamed.",
+   "title": "Orthodontics and Periodontics",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c19",
     "c22"
-   ]
-  },
-  {
-   "id": "c52",
-   "part": "p9",
+   ],
+   "id": "c51",
+   "markdown": "",
    "n": 52,
-   "title": "Root Resorption",
-   "summary": "The most important iatrogenic risk: who is at risk, how to monitor, what to do.",
-   "status": "planned",
+   "part": "p8",
    "sections": [
     {
-     "title": "Aetiology and risk factors",
-     "plan": "."
+     "plan": ".",
+     "title": "Space management for implants and bridges"
     },
     {
-     "title": "Monitoring with radiographs",
-     "plan": "."
+     "plan": ".",
+     "title": "Forced eruption and crown lengthening"
     },
     {
-     "title": "Management",
-     "plan": "pausing treatment, changing goals."
+     "plan": ".",
+     "title": "Molar uprighting"
+    },
+    {
+     "plan": ".",
+     "title": "Aesthetic finishing with composites and veneers"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Placing teeth where the restorative plan needs them.",
+   "title": "Orthodontics and Restorative Dentistry",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c01"
-   ]
-  },
-  {
-   "id": "c53",
-   "part": "p9",
+   ],
+   "id": "c52",
+   "markdown": "",
    "n": 53,
-   "title": "Enamel Demineralisation and Other Complications",
-   "summary": "White spots, periodontal harm, TMD and the rest.",
-   "status": "planned",
+   "part": "p9",
    "sections": [
     {
-     "title": "White spot lesions",
-     "plan": "prevention and treatment."
+     "plan": ".",
+     "title": "Aetiology and risk factors"
     },
     {
-     "title": "Gingival enlargement and recession",
-     "plan": "."
+     "plan": ".",
+     "title": "Monitoring with radiographs"
     },
     {
-     "title": "TMD and orthodontics",
-     "plan": "the evidence."
-    },
-    {
-     "title": "Allergy, soft-tissue injury and other rare complications",
-     "plan": "."
-    },
-    {
-     "title": "Failed treatment and medicolegal issues",
-     "plan": "records, consent and communication."
+     "plan": "pausing treatment, changing goals.",
+     "title": "Management"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "The most important iatrogenic risk: who is at risk, how to monitor, what to do.",
+   "title": "Root Resorption",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c27"
-   ]
-  },
-  {
-   "id": "c54",
-   "part": "p10",
+   ],
+   "id": "c53",
+   "markdown": "",
    "n": 54,
-   "title": "Glossary of Orthodontic Terms A–Z",
-   "summary": "Every term used in the book, defined in one or two lines, with the chapter where it is explained.",
-   "status": "planned",
+   "part": "p9",
    "sections": [
     {
-     "title": "A–F",
-     "plan": "."
+     "plan": "prevention and treatment.",
+     "title": "White spot lesions"
     },
     {
-     "title": "G–M",
-     "plan": "."
+     "plan": ".",
+     "title": "Gingival enlargement and recession"
     },
     {
-     "title": "N–S",
-     "plan": "."
+     "plan": "the evidence.",
+     "title": "TMD and orthodontics"
     },
     {
-     "title": "T–Z",
-     "plan": "."
+     "plan": ".",
+     "title": "Allergy, soft-tissue injury and other rare complications"
+    },
+    {
+     "plan": "records, consent and communication.",
+     "title": "Failed treatment and medicolegal issues"
     }
    ],
-   "markdown": "",
-   "updated": "",
-   "builds_on": []
+   "status": "planned",
+   "summary": "White spots, periodontal harm, TMD and the rest.",
+   "title": "Enamel Demineralisation and Other Complications",
+   "updated": ""
   },
   {
-   "id": "c55",
-   "part": "p10",
+   "builds_on": [],
+   "id": "c54",
+   "markdown": "",
    "n": 55,
-   "title": "Cephalometric Norms and Reference Tables",
-   "summary": "The numbers in one place, with their sources and ethnic variations.",
-   "status": "planned",
+   "part": "p10",
    "sections": [
     {
-     "title": "Cephalometric norms",
-     "plan": "Steiner, Downs, Tweed, Ricketts, McNamara."
+     "plan": ".",
+     "title": "A–F"
     },
     {
-     "title": "Ethnic norms",
-     "plan": "Asian, Caucasian and other populations."
+     "plan": ".",
+     "title": "G–M"
     },
     {
-     "title": "Tooth sizes and Bolton ratios",
-     "plan": "."
+     "plan": ".",
+     "title": "N–S"
     },
     {
-     "title": "Wire properties table",
-     "plan": "."
-    },
-    {
-     "title": "Bracket prescriptions table",
-     "plan": "."
+     "plan": ".",
+     "title": "T–Z"
     }
    ],
-   "markdown": "",
-   "updated": "",
+   "status": "planned",
+   "summary": "Every term used in the book, defined in one or two lines, with the chapter where it is explained.",
+   "title": "Glossary of Orthodontic Terms A–Z",
+   "updated": ""
+  },
+  {
    "builds_on": [
     "c06",
     "c07",
     "c38"
-   ]
+   ],
+   "id": "c55",
+   "markdown": "",
+   "n": 56,
+   "part": "p10",
+   "sections": [
+    {
+     "plan": "Steiner, Downs, Tweed, Ricketts, McNamara.",
+     "title": "Cephalometric norms"
+    },
+    {
+     "plan": "Asian, Caucasian and other populations.",
+     "title": "Ethnic norms"
+    },
+    {
+     "plan": ".",
+     "title": "Tooth sizes and Bolton ratios"
+    },
+    {
+     "plan": ".",
+     "title": "Wire properties table"
+    },
+    {
+     "plan": ".",
+     "title": "Bracket prescriptions table"
+    }
+   ],
+   "status": "planned",
+   "summary": "The numbers in one place, with their sources and ethnic variations.",
+   "title": "Cephalometric Norms and Reference Tables",
+   "updated": ""
   }
  ],
  "refs": [
   {
-   "key": "proffit2019",
-   "cite": "Proffit WR, Fields HW, Larson BE, Sarver DM. *Contemporary Orthodontics*. 6th ed. Philadelphia: Elsevier; 2019.",
-   "doi": "",
-   "url": "",
-   "verified": false,
-   "note": "Core textbook"
-  },
-  {
-   "key": "graber2017",
-   "cite": "Graber LW, Vanarsdall RL, Vig KWL, Huang GJ, eds. *Orthodontics: Current Principles and Techniques*. 6th ed. St Louis: Elsevier; 2017.",
-   "doi": "",
-   "url": "",
-   "verified": false,
-   "note": "Core textbook"
-  },
-  {
-   "key": "nanda2015",
-   "cite": "Nanda R, ed. *Esthetics and Biomechanics in Orthodontics*. 2nd ed. St Louis: Elsevier Saunders; 2015.",
-   "doi": "",
-   "url": "",
-   "verified": false,
-   "note": "Biomechanics"
-  },
-  {
-   "key": "burstone2015",
-   "cite": "Burstone CJ, Choy K. *The Biomechanical Foundation of Clinical Orthodontics*. Chicago: Quintessence; 2015.",
-   "doi": "",
-   "url": "",
-   "verified": false,
-   "note": "Biomechanics, segmented arch"
-  },
-  {
-   "key": "mclaughlin2001",
-   "cite": "McLaughlin RP, Bennett JC, Trevisi HJ. *Systemized Orthodontic Treatment Mechanics*. St Louis: Mosby; 2001.",
-   "doi": "",
-   "url": "",
-   "verified": false,
-   "note": "MBT"
-  },
-  {
-   "key": "andrews1972",
    "cite": "Andrews LF. The six keys to normal occlusion. *Am J Orthod*. 1972;62(3):296-309.",
    "doi": "10.1016/s0002-9416(72)90268-0",
+   "key": "andrews1972",
+   "note": "Six keys",
    "url": "",
-   "verified": false,
-   "note": "Six keys"
+   "verified": false
+  },
+  {
+   "cite": "Burstone CJ. Diagnosis and treatment planning of patients with asymmetries. *Semin Orthod*. 1998;4(3):153-64.",
+   "doi": "10.1016/s1073-8746(98)80017-0",
+   "key": "burstone1998",
+   "note": "PMID 9807152",
+   "url": "",
+   "verified": true
+  },
+  {
+   "cite": "Burstone CJ, Choy K. *The Biomechanical Foundation of Clinical Orthodontics*. Chicago: Quintessence; 2015.",
+   "doi": "",
+   "key": "burstone2015",
+   "note": "Biomechanics, segmented arch",
+   "url": "",
+   "verified": false
+  },
+  {
+   "cite": "Forsberg CT, Burstone CJ, Hanley KJ. Diagnosis and treatment planning of skeletal asymmetry with the submental-vertical radiograph. *Am J Orthod*. 1984;85(3):224-37.",
+   "doi": "10.1016/0002-9416(84)90062-9",
+   "key": "forsberg1984",
+   "note": "PMID 6584032",
+   "url": "",
+   "verified": true
+  },
+  {
+   "cite": "Graber LW, Vanarsdall RL, Vig KWL, Huang GJ, eds. *Orthodontics: Current Principles and Techniques*. 6th ed. St Louis: Elsevier; 2017.",
+   "doi": "",
+   "key": "graber2017",
+   "note": "Core textbook",
+   "url": "",
+   "verified": false
+  },
+  {
+   "cite": "Jeon YJ, Kim YH, Son WS, Hans MG. Correction of a canted occlusal plane with miniscrews in a patient with facial asymmetry. *Am J Orthod Dentofacial Orthop*. 2006;130(2):244-52.",
+   "doi": "10.1016/j.ajodo.2006.04.016",
+   "key": "jeon2006",
+   "note": "PMID 16905071",
+   "url": "",
+   "verified": true
+  },
+  {
+   "cite": "Ker AJ, Chan R, Fields HW, Beck M, Rosenstiel S. Esthetics and smile characteristics from the layperson's perspective: a computer-based survey study. *J Am Dent Assoc*. 2008;139(10):1318-27.",
+   "doi": "10.14219/jada.archive.2008.0043",
+   "key": "ker2008",
+   "note": "PMID 18832267",
+   "url": "",
+   "verified": true
+  },
+  {
+   "cite": "McLaughlin RP, Bennett JC, Trevisi HJ. *Systemized Orthodontic Treatment Mechanics*. St Louis: Mosby; 2001.",
+   "doi": "",
+   "key": "mclaughlin2001",
+   "note": "MBT",
+   "url": "",
+   "verified": false
+  },
+  {
+   "cite": "Nanda R, ed. *Esthetics and Biomechanics in Orthodontics*. 2nd ed. St Louis: Elsevier Saunders; 2015.",
+   "doi": "",
+   "key": "nanda2015",
+   "note": "Biomechanics",
+   "url": "",
+   "verified": false
+  },
+  {
+   "cite": "Obwegeser HL, Makek MS. Hemimandibular hyperplasia–hemimandibular elongation. *J Maxillofac Surg*. 1986;14(4):183-208.",
+   "doi": "10.1016/s0301-0503(86)80290-9",
+   "key": "obwegeser1986",
+   "note": "PMID 3461097",
+   "url": "",
+   "verified": true
+  },
+  {
+   "cite": "Padwa BL, Kaiser MO, Kaban LB. Occlusal cant in the frontal plane as a reflection of facial asymmetry. *J Oral Maxillofac Surg*. 1997;55(8):811-6.",
+   "doi": "10.1016/s0278-2391(97)90338-4",
+   "key": "padwa1997",
+   "note": "PMID 9251608. 4° threshold",
+   "url": "",
+   "verified": true
+  },
+  {
+   "cite": "Pinto AS, Buschang PH, Throckmorton GS, Chen P. Morphological and positional asymmetries of young children with functional unilateral posterior crossbite. *Am J Orthod Dentofacial Orthop*. 2001;120(5):513-20.",
+   "doi": "10.1067/mod.2001.118627a",
+   "key": "pinto2001",
+   "note": "PMID 11709670",
+   "url": "",
+   "verified": true
+  },
+  {
+   "cite": "Proffit WR, Fields HW, Larson BE, Sarver DM. *Contemporary Orthodontics*. 6th ed. Philadelphia: Elsevier; 2019.",
+   "doi": "",
+   "key": "proffit2019",
+   "note": "Core textbook",
+   "url": "",
+   "verified": false
+  },
+  {
+   "cite": "Severt TR, Proffit WR. The prevalence of facial asymmetry in the dentofacial deformities population at the University of North Carolina. *Int J Adult Orthodon Orthognath Surg*. 1997;12(3):171-6.",
+   "doi": "",
+   "key": "severt1997",
+   "note": "PMID 9511487. Prevalence of asymmetry and cant",
+   "url": "",
+   "verified": true
+  },
+  {
+   "cite": "Takano-Yamamoto T, Kuroda S. Titanium screw anchorage for correction of canted occlusal plane in patients with facial asymmetry. *Am J Orthod Dentofacial Orthop*. 2007;132(2):237-42.",
+   "doi": "10.1016/j.ajodo.2005.12.032",
+   "key": "takano2007",
+   "note": "PMID 17693376",
+   "url": "",
+   "verified": true
+  },
+  {
+   "cite": "Ugolini A, Agostino P, Silvestrini-Biavati A, Harrison JE, Batista KB. Orthodontic treatment for posterior crossbites. *Cochrane Database Syst Rev*. 2021;12(12):CD000979.",
+   "doi": "10.1002/14651858.CD000979.pub3",
+   "key": "ugolini2021",
+   "note": "PMID 34951927. Cochrane review",
+   "url": "",
+   "verified": true
   }
  ]
 }

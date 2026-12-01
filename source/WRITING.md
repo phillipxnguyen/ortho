@@ -2,6 +2,29 @@
 
 Audience: dentists and orthodontic residents. Clinical and evidence-based; British spelling; SI units; forces in grams (cN in brackets where useful).
 
+## How the book teaches
+
+The book explains; it does not list. Each section works like a teacher reading a paper with a student who keeps asking why:
+
+1. Start from something seen in the clinic (a sign, a finding, a problem).
+2. Show what a source found, in a `[!SOURCE]` box: who, what was studied, what was found, with the numbers.
+3. Ask the question a careful reader would ask next, in an `[!ASK]` box.
+4. Answer it from mechanism: growth, eruption, forces, moments, anatomy. Work numbers out (convert degrees to millimetres, forces to moments) so the reader sees where they come from.
+5. Draw the clinical consequence, then ask the next question.
+
+Bullet lists are for steps, options and key points, not for explanation. Every number and every claim about a study comes from a source that has been checked; where the mechanism is an inference rather than a finding, say so.
+
+```
+> [!SOURCE] Padwa, Kaiser and Kaban (1997): at what angle does a cant become visible?
+> Observers judged frontal photographs … Cants greater than 4° were recognised by more than 90% … [@padwa1997]
+
+> [!ASK] What does 4° mean in millimetres at the teeth?
+
+The cant is an angle across the width of the arch …
+```
+
+## Format
+
 | Write | To get |
 | --- | --- |
 | `## Section title` | A numbered section (11.2). One per planned section. |
@@ -45,6 +68,6 @@ Boxes: every line starts with `>`; the first line names the kind and the title.
 > 2. …
 ```
 
-Kinds: `CASE` (numbered clinical case), `STEPS` (numbered procedure, e.g. wire bending), `PEARL`, `PITFALL`, `KEY` (key points), `EVIDENCE`, `NOTE`, `DEFINITION`.
+Kinds: `ASK` (the reader's question; the title is the question), `SOURCE` (what a study found; the title names it), `CASE` (numbered clinical case; a constructed example says so in its title), `STEPS` (numbered procedure, e.g. wire bending), `PEARL`, `PITFALL`, `KEY` (key points), `EVIDENCE`, `NOTE`, `DEFINITION`.
 
 A good chapter usually follows: what the clinician must recognise → how to diagnose it → treatment options by age and severity, with their evidence → mechanics in detail → at least one clinical case → pitfalls → key points.

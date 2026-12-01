@@ -86,6 +86,11 @@ article.text{max-width:none}
 .box .bh{margin-bottom:6px}
 .box .bk{display:block;font:600 13px var(--head);text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
 .box .bt{display:block;font:700 17px/1.35 var(--head)}
+.box-ask{background:none;border-left:3px solid var(--soft);padding:4px 0 2px 16px;margin:26px 0 14px}
+.box-ask .bk{color:var(--soft)}
+.box-ask .bt{font-style:italic}
+.box-ask .bb p{margin-bottom:6px}
+.box-source{background:none;border:1px solid var(--rule);border-left:3px solid var(--blue)}
 .box-pitfall{border-left-color:var(--ink)}.box-pitfall .bk{color:var(--ink)}
 .box-steps ol{padding-left:26px}
 .box-steps ol>li{margin:8px 0}
@@ -252,7 +257,7 @@ function loadMermaid() {
 async function draw() {
   if (!app.querySelector("pre.mermaid")) return;
   try { await loadMermaid(); await (document.fonts ? document.fonts.ready : Promise.resolve()); } catch (e) { return; }
-  R.drawDiagrams(app, t => { const c = t.id ? chapters.find(x => x.id === t.id) : chapters.find(x => x.n === t.n); if (c) location.hash = "ch-" + c.n; });
+  R.drawDiagrams(app, t => { const c = chapters.find(x => x.id === t.id); if (c) location.hash = "ch-" + c.n; }, chapters);
 }
 
 let mapPart = "p3";

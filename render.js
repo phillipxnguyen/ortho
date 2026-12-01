@@ -7,7 +7,8 @@
 
   const BOXES = {
     CASE: "Clinical case", STEPS: "Step by step", PEARL: "Clinical pearl", PITFALL: "Pitfall",
-    KEY: "Key points", EVIDENCE: "Evidence", NOTE: "Note", DEFINITION: "Definition"
+    KEY: "Key points", EVIDENCE: "Evidence", NOTE: "Note", DEFINITION: "Definition",
+    ASK: "The reader asks", SOURCE: "What the source says"
   };
   const STATUS = { planned: "Planned", draft: "Draft", reviewed: "Reviewed", ready: "Book-ready" };
 
@@ -210,28 +211,30 @@
     const cs = all.filter(c => c.part === part.id).sort((a, b) => a.n - b.n);
     return tree(`<span>Part ${esc(part.n)}</span>${esc(part.title)}`, cs.map(c => ({ n: String(c.n), title: c.title, href: hrefFor ? hrefFor(c) : "#ch-" + c.n, status: c.status, note: c.status && c.status !== "planned" ? STATUS[c.status] : "" })));
   }
-  /* The clinical pathway through the book */
+  /* The clinical pathway through the book. Nodes are tied to chapter ids or parts, so numbers follow any renumbering. */
+  const PATHWAY = [
+    ["F", "Foundations", { part: "p1" }, "tooth movement, growth, occlusion, biomechanics"],
+    ["E", "Examination", { ids: ["c05"] }], ["M", "Models and space", { ids: ["c06"] }], ["X", "Radiographs and cephalometrics", { ids: ["c07"] }],
+    ["P", "Problem list and treatment plan", { ids: ["c08"] }], ["D", "Which malocclusion?", { part: "p3" }],
+    ["A", "Appliances", { part: "p4" }], ["T", "Treatment philosophy", { part: "p5" }], ["W", "Wires and wire bending", { part: "p6" }],
+    ["L", "Levelling and alignment", { ids: ["c44"] }], ["S", "Space closure", { ids: ["c45"] }], ["K", "Elastics", { ids: ["c46"] }],
+    ["Fi", "Finishing", { ids: ["c47"] }], ["R", "Retention", { ids: ["c48"] }], ["I", "Surgery, periodontics, restorative", { part: "p8" }],
+    ["C", "Root resorption and other risks", { part: "p9" }]];
+  function pathwayNodes(all) {
+    const out = {};
+    for (const [k, label, sel, sub] of PATHWAY) {
+      const cs = (sel.part ? all.filter(c => c.part === sel.part) : all.filter(c => sel.ids.includes(c.id))).sort((a, b) => a.n - b.n);
+      if (!cs.length) continue;
+      const range = cs.length > 1 ? `${cs[0].n}–${cs[cs.length - 1].n}` : `${cs[0].n}`;
+      out[k] = { label: `${label} · ${range}${sub ? `<br/>${sub}` : ""}`, first: cs[0].id };
+    }
+    return out;
+  }
   function pathway(all) {
-    const by = n => all.find(c => c.n === n);
-    const N = (key, n, label) => { const c = by(n); return `${key}["${label}"]`; };
-    return `flowchart TD
-  F["Foundations · 1–4<br/>tooth movement, growth, occlusion, biomechanics"]
-  E["Examination · 5"]
-  M["Models and space · 6"]
-  X["Radiographs and cephalometrics · 7"]
-  P["Problem list and treatment plan · 8"]
-  D{"Which malocclusion?<br/>9–23"}
-  A["Appliances · 24–30"]
-  T["Treatment philosophy · 31–37"]
-  W["Wires and wire bending · 38–43"]
-  L["Levelling and alignment · 44"]
-  S["Space closure · 45"]
-  K["Elastics · 46"]
-  Fi["Finishing · 47"]
-  R["Retention · 48"]
-  I["Surgery, periodontics, restorative · 49–51"]
-  C["Root resorption and other risks · 52–53"]
-  F --> E --> M & X
+    const N = pathwayNodes(all);
+    const node = k => N[k] ? `  ${k}["${N[k].label}"]\n` : "";
+    let src = "flowchart TD\n" + Object.keys(N).map(k => k === "D" ? `  D{"${N.D.label.replace(" · ", "<br/>")}"}\n` : node(k)).join("");
+    return src + `  F --> E --> M & X
   M & X --> P --> D
   D --> A & T
   A & T --> W
@@ -243,8 +246,6 @@
   class P,D hub
 `;
   }
-  /* First chapter each pathway node opens */
-  const PATHWAY_LINKS = { F: 1, E: 5, M: 6, X: 7, P: 8, D: 9, A: 24, T: 31, W: 38, L: 44, S: 45, K: 46, Fi: 47, R: 48, I: 49, C: 52 };
 
   /* Chapter map shown at the top of every chapter */
   function chapterMap(ch, all, toc, dir) {
@@ -258,7 +259,8 @@
   }
 
   /* Mermaid look: plain, matching the book. Call after the diagrams are in the page. */
-  async function drawDiagrams(rootEl, onNode) {
+  async function drawDiagrams(rootEl, onNode, all) {
+    if (all) rootEl.__chapters = all;
     const nodes = [...rootEl.querySelectorAll("pre.mermaid:not([data-processed])")];
     if (!nodes.length || !root.mermaid) return;
     const dark = document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
@@ -270,12 +272,14 @@
     try { await root.mermaid.run({ nodes, suppressErrors: true }); } catch (e) {}
     if (onNode) rootEl.querySelectorAll(".mm svg g.node").forEach(g => {
       const m = (g.id || "").match(/^flowchart-([A-Za-z0-9]+)-\d+$/); if (!m) return;
-      const key = m[1]; const target = /^c\d+$/.test(key) ? { id: key } : PATHWAY_LINKS[key] ? { n: PATHWAY_LINKS[key] } : null;
-      if (!target) return; g.style.cursor = "pointer"; g.addEventListener("click", () => onNode(target));
+      const key = m[1], pw = PATHWAY.find(p => p[0] === key);
+      const target = pw ? { pathway: key } : /^c[0-9a-z]+$/.test(key) ? { id: key } : null;
+      if (!target) return; g.style.cursor = "pointer";
+      g.addEventListener("click", () => { if (target.pathway) { const all = rootEl.__chapters || []; const n = pathwayNodes(all)[target.pathway]; if (n) onNode({ id: n.first }); } else onNode(target); });
     });
   }
 
-  const api = { esc, inline: (s, refs) => inline(s, newCtx(0, refs)), blocks, chapter, reference, words, BOXES, relations, chapterMap, partMap, pathway, drawDiagrams, PATHWAY_LINKS, STATUS };
+  const api = { esc, inline: (s, refs) => inline(s, newCtx(0, refs)), blocks, chapter, reference, words, BOXES, relations, chapterMap, partMap, pathway, drawDiagrams, STATUS };
   root.OrthoMD = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

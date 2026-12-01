@@ -11,6 +11,7 @@ The master copy of the book lives in the user's **Ortho Library** artifact on cl
 - `data.js`: the book. Built, never hand-edited.
 - `source/library.json`: the last Library export the site was built from.
 - `source/chapters/*.md`: each written chapter as Markdown, written by the build so the text can be read and diffed.
+- `source/export_from_dump.py`: turns an `ArtifactData` dump (`out_dir` of `chapters`, `refs`, `book`) into an export for `make_web.py`.
 - `source/outline.md`: the original outline, used once to seed the Library. The Library is now the master.
 - `source/library-app.html`: the Library app; `python3 source/make_library.py <out.html>` inlines `render.js` and the result is published to the Library artifact's URL.
 - `source/WRITING.md`: the chapter format.
@@ -23,6 +24,9 @@ The master copy of the book lives in the user's **Ortho Library** artifact on cl
 - **The Library is shared work.** The user (and anyone they share it with) edits it at the same time as you. Read before you write and pin every write with `if_version`; if a write is refused, re-read and merge rather than overwrite. Chapters record `updated_by` (an opaque user id) and `updated`; never store names.
 - **Changes to content go to the Library first** (with `ArtifactData`, pinned to the version read), then the site is rebuilt from it. Never let the repo and the Library drift apart.
 - **The Library app and the site share `source/render.js`.** After changing it, rebuild both: `make_web.py` for the site and `make_library.py` + publish for the Library.
+- **The book explains, it does not list.** Write each section as a teacher walking a reader through a source: the clinical observation, what the source found (`> [!SOURCE]`), the reader's next question (`> [!ASK]`), the answer from mechanism with the numbers worked out, the clinical consequence. See "How the book teaches" in `source/WRITING.md`. Say when a mechanism is inferred rather than shown.
+- **Chapter ids are stable, numbers are not.** Chapters are linked by id (`builds_on`, the pathway on the Map); renumbering only changes `n`. A new chapter gets a new id (e.g. `c20b`) and later chapters' `n` move up.
+- **Searching and checking sources:** this repo's cloud environment ("ortho") allows `eutils.ncbi.nlm.nih.gov` (PubMed) and `api.crossref.org`. Read the abstract before citing a finding.
 - **Chapters follow `source/WRITING.md`.** Sections are `##`, boxes are `> [!CASE]`, `> [!STEPS]`, `> [!PEARL]`, `> [!PITFALL]`, `> [!KEY]`, `> [!EVIDENCE]`; figures `![caption](fig:…)` until drawn; citations `[@key]`.
 - **Every clinical statement needs a source.** Add each source to the Library's references in the same change. Check every citation (authors, year, title, journal, volume, pages, DOI) against PubMed, the DOI or the publisher before marking it `verified: true`; never invent one. The six starter references were written from memory and are unverified.
 - **Clinical accuracy over coverage.** Use current guidelines and systematic reviews where they exist; say when evidence is weak or disputed; give numbers (forces, wire sizes, angles) with their source.
