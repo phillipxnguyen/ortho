@@ -41,12 +41,21 @@
   function blocks(md) {
     const L = String(md || "").replace(/\r/g, "").split("\n");
     const out = []; let i = 0;
-    const isStart = l => /^(#{1,4}\s|>|\s*\||\s*[-*]\s+|\s*\d+[.)]\s+|!\[|---+\s*$)/.test(l);
+    const isStart = l => /^(#{1,4}\s|>|```|\s*\||\s*[-*]\s+|\s*\d+[.)]\s+|!\[|---+\s*$)/.test(l);
     while (i < L.length) {
       const l = L[i];
       if (!l.trim()) { i++; continue; }
       let m;
       if (/^<!--/.test(l)) { while (i < L.length && !/-->/.test(L[i])) i++; i++; continue; }
+      if ((m = l.match(/^```\s*([\w-]*)\s*$/))) {
+        const lang = m[1].toLowerCase(), buf = []; i++;
+        while (i < L.length && !/^```\s*$/.test(L[i])) { buf.push(L[i]); i++; }
+        i++;
+        let cap = "";
+        while (i < L.length && !L[i].trim() && i + 1 < L.length && /^Diagram:\s*/.test(L[i + 1])) i++;
+        if (i < L.length && /^Diagram:\s*/.test(L[i])) { cap = L[i].replace(/^Diagram:\s*/, ""); i++; }
+        out.push({ t: "code", lang, src: buf.join("\n"), cap }); continue;
+      }
       if ((m = l.match(/^(#{1,4})\s+(.*)$/))) { out.push({ t: "h" + m[1].length, text: m[2].trim() }); i++; continue; }
       if (/^---+\s*$/.test(l)) { out.push({ t: "hr" }); i++; continue; }
       if ((m = l.match(/^!\[([^\]]*)\]\((fig:[^)]*|[^)\s]+)\)\s*$/))) { out.push({ t: "fig", cap: m[1], src: m[2] }); i++; continue; }
@@ -119,13 +128,18 @@
         const label = BOXES[b.kind] || b.kind.charAt(0) + b.kind.slice(1).toLowerCase();
         if (b.kind === "CASE") ctx.cases++;
         h += `<aside class="box box-${b.kind.toLowerCase()}"><div class="bh"><span class="bk">${esc(label)}${b.kind === "CASE" ? " " + ctx.chapter + "." + ctx.cases : ""}</span>${b.title ? `<span class="bt">${inline(b.title, ctx)}</span>` : ""}</div><div class="bb">${renderBlocks(blocks(b.body), ctx)}</div></aside>`;
+      } else if (b.t === "code") {
+        if (b.lang === "mermaid") {
+          ctx.dia++;
+          h += `<figure class="diagram"><div class="mm"><pre class="mermaid">${esc(b.src)}</pre></div><figcaption><b>Diagram ${ctx.chapter}.${ctx.dia}</b> ${inline(b.cap, ctx)}</figcaption></figure>`;
+        } else h += `<pre class="code"><code>${esc(b.src)}</code></pre>`;
       } else if (b.t === "quote") h += `<blockquote>${renderBlocks(blocks(b.body), ctx)}</blockquote>`;
     }
     return h;
   }
 
   function newCtx(chapterNo, refs, figBase) {
-    return { chapter: chapterNo, sec: 0, sub: 0, fig: 0, tab: 0, cases: 0, toc: [], citeOrder: [], refs: refs || {}, figBase };
+    return { chapter: chapterNo, sec: 0, sub: 0, fig: 0, tab: 0, dia: 0, cases: 0, toc: [], citeOrder: [], refs: refs || {}, figBase };
   }
 
   /* Chapter body. Written chapters render their markdown; planned ones render the section plan. */
@@ -148,7 +162,7 @@
         return `<li id="ref-${esc(k)}">${r ? reference(r) : `<span class="missing">Missing reference: ${esc(k)}</span>`}</li>`;
       }).join("")}</ol></section>`;
     }
-    return { html: body + refsHtml, toc: ctx.toc, cites: ctx.citeOrder.slice(), counts: { figures: ctx.fig, tables: ctx.tab, cases: ctx.cases } };
+    return { html: body + refsHtml, toc: ctx.toc, cites: ctx.citeOrder.slice(), counts: { figures: ctx.fig, tables: ctx.tab, diagrams: ctx.dia, cases: ctx.cases } };
   }
 
   function reference(r) {
@@ -160,7 +174,108 @@
   /* Word count of written text */
   function words(md) { return (String(md || "").replace(/<!--[\s\S]*?-->/g, "").match(/[A-Za-z0-9’'-]+/g) || []).length; }
 
-  const api = { esc, inline: (s, refs) => inline(s, newCtx(0, refs)), blocks, chapter, reference, words, BOXES, STATUS };
+
+  /* ---------- Diagrams (Mermaid source) ---------- */
+  // Text safe inside a Mermaid label: no brackets, quotes or markdown
+  const mmLabel = s => String(s ?? "").replace(/\*\*?|`/g, "").replace(/["“”]/g, "'").replace(/[()[\]{}<>#;|]/g, " ").replace(/\s+/g, " ").trim();
+  const short = (s, n) => { s = mmLabel(s); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
+  const nid = c => c.id.replace(/[^A-Za-z0-9]/g, "");
+
+  /* Chapters this one builds on, and chapters that build on it */
+  function relations(ch, all) {
+    const byId = Object.fromEntries(all.map(c => [c.id, c]));
+    const builds = (ch.builds_on || []).map(id => byId[id]).filter(Boolean).sort((a, b) => a.n - b.n);
+    const leads = all.filter(c => (c.builds_on || []).includes(ch.id)).sort((a, b) => a.n - b.n);
+    return { builds, leads };
+  }
+  function relationsDiagram(ch, all, dir) {
+    const { builds, leads } = relations(ch, all);
+    if (!builds.length && !leads.length) return "";
+    const node = c => `${nid(c)}["${c.n} · ${short(c.title, 34)}"]`;
+    let src = `flowchart ${dir || "LR"}\n  ${nid(ch)}["${ch.n} · ${short(ch.title, 40)}"]:::cur\n`;
+    builds.forEach(c => { src += `  ${node(c)} --> ${nid(ch)}\n`; });
+    leads.slice(0, 6).forEach(c => { src += `  ${nid(ch)} --> ${node(c)}\n`; });
+    return src + "  classDef cur stroke-width:2px,font-weight:bold\n";
+  }
+  /* Branch diagram (a one-sided mind map): a root on the left, its branches on the right. Plain HTML, so labels never overlap. */
+  function tree(rootLabel, items) {
+    if (!items.length) return "";
+    return `<div class="tree"><div class="troot">${rootLabel}</div><ul class="tbranches">${items.map(it => `<li><a href="${it.href}"${it.status ? ` class="st-${esc(it.status)}"` : ""}><b>${esc(it.n)}</b> ${esc(it.title)}${it.note ? `<small>${esc(it.note)}</small>` : ""}</a></li>`).join("")}</ul></div>`;
+  }
+  function sectionMap(ch, toc) {
+    const items = toc && toc.length ? toc.map(t => ({ n: t.n, title: t.title, href: "#" + t.id })) : (ch.sections || []).map((s, i) => ({ n: `${ch.n}.${i + 1}`, title: s.title, href: `#s${ch.n}-${i + 1}` }));
+    return tree(`<span>Chapter ${ch.n}</span>${esc(ch.title)}`, items);
+  }
+  function partMap(part, all, hrefFor) {
+    const cs = all.filter(c => c.part === part.id).sort((a, b) => a.n - b.n);
+    return tree(`<span>Part ${esc(part.n)}</span>${esc(part.title)}`, cs.map(c => ({ n: String(c.n), title: c.title, href: hrefFor ? hrefFor(c) : "#ch-" + c.n, status: c.status, note: c.status && c.status !== "planned" ? STATUS[c.status] : "" })));
+  }
+  /* The clinical pathway through the book */
+  function pathway(all) {
+    const by = n => all.find(c => c.n === n);
+    const N = (key, n, label) => { const c = by(n); return `${key}["${label}"]`; };
+    return `flowchart TD
+  F["Foundations · 1–4<br/>tooth movement, growth, occlusion, biomechanics"]
+  E["Examination · 5"]
+  M["Models and space · 6"]
+  X["Radiographs and cephalometrics · 7"]
+  P["Problem list and treatment plan · 8"]
+  D{"Which malocclusion?<br/>9–23"}
+  A["Appliances · 24–30"]
+  T["Treatment philosophy · 31–37"]
+  W["Wires and wire bending · 38–43"]
+  L["Levelling and alignment · 44"]
+  S["Space closure · 45"]
+  K["Elastics · 46"]
+  Fi["Finishing · 47"]
+  R["Retention · 48"]
+  I["Surgery, periodontics, restorative · 49–51"]
+  C["Root resorption and other risks · 52–53"]
+  F --> E --> M & X
+  M & X --> P --> D
+  D --> A & T
+  A & T --> W
+  W --> L --> S --> K --> Fi --> R
+  P -.-> I
+  L -.-> C
+  S -.-> C
+  classDef hub stroke-width:2px,font-weight:bold
+  class P,D hub
+`;
+  }
+  /* First chapter each pathway node opens */
+  const PATHWAY_LINKS = { F: 1, E: 5, M: 6, X: 7, P: 8, D: 9, A: 24, T: 31, W: 38, L: 44, S: 45, K: 46, Fi: 47, R: 48, I: 49, C: 52 };
+
+  /* Chapter map shown at the top of every chapter */
+  function chapterMap(ch, all, toc, dir) {
+    const rel = relationsDiagram(ch, all, dir), mm = sectionMap(ch, toc);
+    const { builds, leads } = relations(ch, all);
+    const link = c => `<a href="#ch-${c.n}">${c.n}. ${esc(c.title)}</a>`;
+    return `<section class="chmap">
+      ${builds.length || leads.length ? `<div class="rel">${builds.length ? `<p><span class="rl">Builds on</span>${builds.map(link).join(" · ")}</p>` : ""}${leads.length ? `<p><span class="rl">Leads to</span>${leads.map(link).join(" · ")}</p>` : ""}</div>` : ""}
+      <div class="maps">${rel ? `<figure class="diagram reldia"><div class="mm"><pre class="mermaid">${esc(rel)}</pre></div><figcaption><b>How this chapter connects</b></figcaption></figure>` : ""}${mm ? `<figure class="diagram"><div class="mt">${mm}</div><figcaption><b>Chapter at a glance</b></figcaption></figure>` : ""}</div>
+    </section>`;
+  }
+
+  /* Mermaid look: plain, matching the book. Call after the diagrams are in the page. */
+  async function drawDiagrams(rootEl, onNode) {
+    const nodes = [...rootEl.querySelectorAll("pre.mermaid:not([data-processed])")];
+    if (!nodes.length || !root.mermaid) return;
+    const dark = document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    const ink = dark ? "#e6e6e6" : "#1a1a1a", soft = dark ? "#a0a4aa" : "#5f6368", bg = dark ? "#1a1d21" : "#f6f7f8", line = dark ? "#8a8f96" : "#5f6368", blue = dark ? "#8fb3e8" : "#1f4e8c";
+    root.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", fontFamily: '"Source Sans 3", system-ui, sans-serif',
+      themeVariables: { fontSize: "15px", primaryColor: bg, primaryBorderColor: soft, primaryTextColor: ink, secondaryColor: bg, tertiaryColor: bg, lineColor: line, textColor: ink, mainBkg: bg, nodeBorder: soft, clusterBkg: "transparent", edgeLabelBackground: dark ? "#121417" : "#ffffff",
+        cScale0: blue, cScaleLabel0: dark ? "#121417" : "#ffffff", cScale1: bg, cScale2: bg, cScale3: bg, cScale4: bg, cScale5: bg, cScale6: bg, cScale7: bg, cScale8: bg, cScale9: bg, cScale10: bg, cScale11: bg },
+      flowchart: { htmlLabels: true, curve: "basis", useMaxWidth: true, wrappingWidth: 150, nodeSpacing: 24, rankSpacing: 36, padding: 10 }, mindmap: { useMaxWidth: true, padding: 8 } });
+    try { await root.mermaid.run({ nodes, suppressErrors: true }); } catch (e) {}
+    if (onNode) rootEl.querySelectorAll(".mm svg g.node").forEach(g => {
+      const m = (g.id || "").match(/^flowchart-([A-Za-z0-9]+)-\d+$/); if (!m) return;
+      const key = m[1]; const target = /^c\d+$/.test(key) ? { id: key } : PATHWAY_LINKS[key] ? { n: PATHWAY_LINKS[key] } : null;
+      if (!target) return; g.style.cursor = "pointer"; g.addEventListener("click", () => onNode(target));
+    });
+  }
+
+  const api = { esc, inline: (s, refs) => inline(s, newCtx(0, refs)), blocks, chapter, reference, words, BOXES, relations, chapterMap, partMap, pathway, drawDiagrams, PATHWAY_LINKS, STATUS };
   root.OrthoMD = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

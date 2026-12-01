@@ -59,13 +59,14 @@ main{max-width:1100px;margin:0 auto}
 .rail a:hover{color:var(--ink)}
 .rail a.on{color:var(--ink);border-left-color:var(--ink)}
 .rail a b{font-weight:600;font-variant-numeric:tabular-nums}
-.opener{border-bottom:1px solid var(--ink);padding-bottom:20px;margin-bottom:8px;max-width:72ch}
+.opener{border-bottom:1px solid var(--ink);padding-bottom:20px;margin-bottom:8px}
 .opener .kick{font:14px var(--head);color:var(--soft);margin:0 0 4px}
 .opener .num{font:600 15px var(--head);color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
 .opener h1{font:700 clamp(28px,3.4vw,36px)/1.2 var(--head);margin:4px 0 10px}
 .opener .sum{font-size:18px;color:var(--soft);margin:0}
 .opener .facts{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:12px;font:14px var(--head);color:var(--soft)}
-article.text{max-width:72ch}
+article.text{max-width:none}
+.text>*:not(figure.diagram){max-width:72ch}
 .text h2.sec{display:flex;gap:12px;align-items:baseline;font:700 23px/1.3 var(--head);margin:40px 0 12px;scroll-margin-top:80px}
 .text h2.sec .sn{color:var(--blue);font-variant-numeric:tabular-nums;flex:none}
 .text h2.sec.plain{font-size:20px}
@@ -111,6 +112,44 @@ tbody tr:last-child td{border-bottom:1.5px solid var(--ink)}
 .refs h1{font:700 34px/1.2 var(--head);margin:0 0 10px}
 .refs ol{padding-left:26px}
 .refs li{margin:10px 0}
+.chmap{margin:18px 0 8px}
+.chmap .rel{max-width:72ch}
+.rel{font:15px/1.5 var(--head);margin-bottom:6px}
+.rel p{margin:0 0 4px}
+.rel .rl{display:inline-block;min-width:6.5em;font-weight:600;color:var(--soft)}
+.rel a{text-decoration:none}
+.rel a:hover{text-decoration:underline}
+.tree{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);align-items:center;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.troot{font:700 17px/1.3 var(--head);padding:12px 14px;border:1.5px solid var(--ink);background:var(--bg);position:relative;margin-right:28px}
+.troot span{display:block;font:600 12px var(--head);text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin-bottom:2px}
+.troot::after{content:"";position:absolute;left:100%;top:50%;width:28px;border-top:1.5px solid var(--soft)}
+.tbranches{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.tbranches li{position:relative;padding:3px 0}
+.tbranches li::before{content:"";position:absolute;left:-22px;top:50%;width:18px;border-top:1.5px solid var(--soft)}
+.tbranches li::after{content:"";position:absolute;left:-22px;top:0;bottom:0;border-left:1.5px solid var(--soft)}
+.tbranches li:first-child::after{top:50%}
+.tbranches li:last-child::after{bottom:50%}
+.tbranches li:only-child::after{display:none}
+.tbranches a{display:block;font:15px/1.35 var(--head);color:var(--ink);text-decoration:none;padding:6px 10px;background:var(--tint);border:1px solid var(--rule)}
+.tbranches a:hover{border-color:var(--ink)}
+.tbranches a b{color:var(--blue);font-weight:600;margin-right:4px;font-variant-numeric:tabular-nums}
+.tbranches a small{float:right;color:var(--soft);font-size:13px;margin-left:8px}
+figure.diagram{container-type:inline-size}
+@container (max-width:600px){.tree{grid-template-columns:minmax(0,1fr)}.troot{margin:0 0 14px}.troot::after{left:22px;top:100%;width:0;height:14px;border-top:0;border-left:1.5px solid var(--soft)}}
+@media(max-width:640px){.reldia{display:none}}
+figure.diagram{margin:18px 0}
+.mm{overflow-x:auto;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.mm pre.mermaid{margin:0;font:13px ui-monospace,monospace;color:var(--soft);white-space:pre-wrap}
+.mm pre.mermaid[data-processed]{color:inherit;text-align:center}
+.mm svg{max-width:100%;height:auto}
+pre.code{overflow-x:auto;background:var(--tint);padding:12px;font:14px/1.5 ui-monospace,Menlo,monospace}
+.mappage{max-width:900px;padding-block:32px 80px}
+.mappage h1{font:700 34px/1.2 var(--head);margin:0 0 8px}
+.mappage h2{font:700 22px/1.3 var(--head);margin:36px 0 6px}
+.mappage .sub{color:var(--soft);margin:0 0 10px}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.ptabs button{font:500 14px var(--head);border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:5px 10px;border-radius:5px;cursor:pointer}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 footer{border-top:1px solid var(--rule);padding-block:20px 36px;font:14px var(--head);color:var(--soft)}
 footer .in{max-width:1100px;margin:0 auto}
 @media(max-width:980px){.chap{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
@@ -120,7 +159,7 @@ footer .in{max-width:1100px;margin:0 auto}
 <body>
 <header class="top gut"><div class="in">
   <a class="brand" href="#">Clinical Orthodontics</a>
-  <nav><a href="#" data-nav="home">Contents</a><a href="#references" data-nav="refs">References</a></nav>
+  <nav><a href="#" data-nav="home">Contents</a><a href="#map" data-nav="map">Map</a><a href="#references" data-nav="refs">References</a></nav>
 </div></header>
 <main id="app" class="gut"><p class="empty">Loading the book…</p></main>
 <footer class="gut"><div class="in">Clinical content is for professional education and follows published guidance; it is not treatment advice for a particular patient.</div></footer>
@@ -193,13 +232,44 @@ function chapter(n) {
         <h1>${esc(c.title)}</h1>
         <p class="kick">Part ${esc(p.n)} · ${esc(p.title)}</p>
         <p class="sum">${R.inline(c.summary, refsByKey)}</p>
-        <div class="facts"><span>${ST[c.status] || "Planned"}</span><span>${r.toc.length} section${r.toc.length === 1 ? "" : "s"}</span>${r.counts.cases ? `<span>${r.counts.cases} case${r.counts.cases === 1 ? "" : "s"}</span>` : ""}${r.counts.figures ? `<span>${r.counts.figures} figure${r.counts.figures === 1 ? "" : "s"}</span>` : ""}</div>
+        <div class="facts"><span>${ST[c.status] || "Planned"}</span><span>${r.toc.length} section${r.toc.length === 1 ? "" : "s"}</span>${r.counts.cases ? `<span>${r.counts.cases} case${r.counts.cases === 1 ? "" : "s"}</span>` : ""}${r.counts.diagrams ? `<span>${r.counts.diagrams} diagram${r.counts.diagrams === 1 ? "" : "s"}</span>` : ""}${r.counts.figures ? `<span>${r.counts.figures} figure${r.counts.figures === 1 ? "" : "s"}</span>` : ""}</div>
       </header>
+      ${R.chapterMap(c, chapters, r.toc, innerWidth < 700 ? "TD" : "LR")}
       <article class="text">${r.html}</article>
       <nav class="pager">${prev ? `<a href="#ch-${prev.n}"><small>← Chapter ${prev.n}</small>${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="nx" href="#ch-${next.n}"><small>Chapter ${next.n} →</small>${esc(next.title)}</a>` : ""}</nav>
     </div>
   </div>`;
   spy();
+  draw();
+}
+
+/* Diagrams: Mermaid is loaded only when a page has one */
+let mmLoad = null;
+function loadMermaid() {
+  if (window.mermaid) return Promise.resolve();
+  return mmLoad || (mmLoad = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "vendor/mermaid.min.js"; sc.onload = () => { try { window.mermaid.initialize({ startOnLoad: false }); } catch (e) {} ok(); }; sc.onerror = no; document.head.appendChild(sc); }));
+}
+async function draw() {
+  if (!app.querySelector("pre.mermaid")) return;
+  try { await loadMermaid(); await (document.fonts ? document.fonts.ready : Promise.resolve()); } catch (e) { return; }
+  R.drawDiagrams(app, t => { const c = t.id ? chapters.find(x => x.id === t.id) : chapters.find(x => x.n === t.n); if (c) location.hash = "ch-" + c.n; });
+}
+
+let mapPart = "p3";
+try { mapPart = sessionStorage.getItem("ortho.mapPart") || "p3"; } catch (e) {}
+function bookMap() {
+  document.title = "Map · " + B.meta.title;
+  const p = B.parts.find(x => x.id === mapPart) || B.parts[0];
+  app.innerHTML = `<section class="mappage">
+    <h1>Map of the book</h1>
+    <p class="sub">How the chapters fit the way a case is handled, from the first examination to retention. Click a box to open its chapter.</p>
+    <figure class="diagram"><div class="mm"><pre class="mermaid">${esc(R.pathway(chapters))}</pre></div><figcaption><b>The clinical pathway</b> Dashed lines: topics to bring in when the case needs them.</figcaption></figure>
+    <h2>Each part at a glance</h2><p class="sub">Choose a part to see its chapters.</p>
+    <div class="ptabs" role="group" aria-label="Part">${B.parts.map(x => `<button data-p="${esc(x.id)}" aria-pressed="${x.id === p.id}">${esc(x.n)}</button>`).join("")}</div>
+    <figure class="diagram">${R.partMap(p, chapters)}<figcaption><b>Part ${esc(p.n)}</b> ${esc(p.title)}</figcaption></figure>
+  </section>`;
+  app.querySelector(".ptabs").onclick = e => { const b = e.target.closest("[data-p]"); if (!b) return; mapPart = b.dataset.p; try { sessionStorage.setItem("ortho.mapPart", mapPart); } catch (er) {} bookMap(); };
+  draw();
 }
 
 function references() {
@@ -225,8 +295,9 @@ function route() {
   const prevView = document.body.dataset.view;
   if ((m = h.match(/^ch-(\d+)$/))) { chapter(+m[1]); document.body.dataset.view = "ch-" + m[1]; }
   else if (h === "references") { references(); document.body.dataset.view = "refs"; }
+  else if (h === "map") { bookMap(); document.body.dataset.view = "map"; }
   else { home(); document.body.dataset.view = "home"; }
-  document.querySelectorAll(".top nav a").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === (document.body.dataset.view === "refs" ? "refs" : document.body.dataset.view === "home" ? "home" : "")));
+  document.querySelectorAll(".top nav a").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === (["refs", "home", "map"].includes(document.body.dataset.view) ? document.body.dataset.view : "")));
   if (prevView !== document.body.dataset.view) window.scrollTo(0, 0);
 }
 addEventListener("hashchange", route);

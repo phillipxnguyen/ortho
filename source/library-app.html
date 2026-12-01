@@ -133,6 +133,36 @@ td{border-bottom:1px solid var(--rule);padding:7px 9px;vertical-align:top}
 .chrefs ol{font-size:14.5px}
 .unverified{font:600 11px var(--head);color:var(--amber);background:var(--amber-soft);padding:2px 6px;border-radius:5px;white-space:nowrap}
 .missing{color:var(--red);font-weight:600}
+.tree{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);align-items:center;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.troot{font:700 17px/1.3 var(--head);padding:12px 14px;border:1.5px solid var(--ink);background:var(--bg);position:relative;margin-right:28px}
+.troot span{display:block;font:600 12px var(--head);text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin-bottom:2px}
+.troot::after{content:"";position:absolute;left:100%;top:50%;width:28px;border-top:1.5px solid var(--soft)}
+.tbranches{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.tbranches li{position:relative;padding:3px 0}
+.tbranches li::before{content:"";position:absolute;left:-22px;top:50%;width:18px;border-top:1.5px solid var(--soft)}
+.tbranches li::after{content:"";position:absolute;left:-22px;top:0;bottom:0;border-left:1.5px solid var(--soft)}
+.tbranches li:first-child::after{top:50%}
+.tbranches li:last-child::after{bottom:50%}
+.tbranches li:only-child::after{display:none}
+.tbranches a{display:block;font:15px/1.35 var(--head);color:var(--ink);text-decoration:none;padding:6px 10px;background:var(--tint);border:1px solid var(--rule)}
+.tbranches a:hover{border-color:var(--ink)}
+.tbranches a b{color:var(--blue);font-weight:600;margin-right:4px;font-variant-numeric:tabular-nums}
+.tbranches a small{float:right;color:var(--soft);font-size:13px;margin-left:8px}
+figure.diagram{container-type:inline-size}
+@container (max-width:600px){.tree{grid-template-columns:minmax(0,1fr)}.troot{margin:0 0 14px}.troot::after{left:22px;top:100%;width:0;height:14px;border-top:0;border-left:1.5px solid var(--soft)}}
+@media(max-width:640px){.reldia{display:none}}
+.chmap{margin:6px 0 4px}
+.rel{font:14.5px/1.5 var(--head);margin-bottom:4px}
+.rel p{margin:0 0 3px}
+.rel .rl{display:inline-block;min-width:6.5em;font-weight:600;color:var(--soft)}
+.rel a{color:var(--blue);text-decoration:none}
+figure.diagram{margin:16px 0}
+.mm{overflow-x:auto;padding:8px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.mm pre.mermaid{margin:0;font:13px ui-monospace,monospace;color:var(--soft);white-space:pre-wrap}
+.mm pre.mermaid[data-processed]{color:inherit;text-align:center}
+.mm svg{max-width:100%;height:auto}
+pre.code{overflow-x:auto;background:var(--tint);padding:10px;font:13.5px/1.5 ui-monospace,Menlo,monospace}
+.who{font:13px var(--head);color:var(--soft)}
 /* references */
 .rlist{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
 .r{display:grid;grid-template-columns:10em minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:start}
@@ -161,6 +191,7 @@ pre.guide{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;backgr
   <nav class="views" aria-label="Views">
     <button data-view="outline">Outline</button>
     <button data-view="chapter">Chapter</button>
+    <button data-view="map">Map</button>
     <button data-view="refs">References</button>
     <button data-view="export">Export</button>
   </nav>
@@ -178,7 +209,7 @@ pre.guide{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;backgr
 const R = window.OrthoMD, esc = R.esc, app = document.getElementById("app"), syncEl = document.getElementById("sync");
 const ST = R.STATUS, STATES = ["planned", "draft", "reviewed", "ready"];
 const S = { meta: null, parts: [], chapters: {}, refs: {}, loaded: { meta: false, ch: false, refs: false }, view: "outline", cid: null, q: "", fst: "", tab: "write", rEdit: null, rq: "", rOnlyUn: false, armImport: null, failed: false };
-let db = null, downloads = null;
+let db = null, downloads = null, user = null, me = null; const names = {};
 try { const p = JSON.parse(localStorage.getItem("ortholib.prefs") || "{}"); if (p.cid) S.cid = p.cid; if (p.tab) S.tab = p.tab; } catch (e) {}
 const saveP = () => { try { localStorage.setItem("ortholib.prefs", JSON.stringify({ cid: S.cid, tab: S.tab })); } catch (e) {} };
 function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
@@ -204,16 +235,37 @@ async function flush(path) {
   catch (e) { setSync("Not saved: " + (e && e.code || "error"), true); toast("Could not save. " + (e && e.message || "")); }
   finally { inflight.delete(path); }
 }
-const saveChapter = (c, delay) => { c.updated = now(); queueWrite("chapters/" + c.id, strip(c), delay); };
+const saveChapter = (c, delay) => { c.updated = now(); if (me) c.updated_by = me; queueWrite("chapters/" + c.id, strip(c), delay); };
 const saveMeta = () => queueWrite("book/meta", { meta: S.meta, parts: S.parts }, 300);
 const saveRef = r => queueWrite("refs/" + r.key, r, 200);
-const strip = c => ({ id: c.id, part: c.part, n: c.n, title: c.title, summary: c.summary || "", status: c.status || "planned", sections: c.sections || [], markdown: c.markdown || "", updated: c.updated || "" });
+const strip = c => ({ id: c.id, part: c.part, n: c.n, title: c.title, summary: c.summary || "", status: c.status || "planned", sections: c.sections || [], builds_on: c.builds_on || [], markdown: c.markdown || "", updated: c.updated || "", updated_by: c.updated_by || "" });
+/* Names of the people who last edited, looked up when shown (never stored) */
+async function resolveNames() {
+  if (!user || !user.profiles) return;
+  const ids = [...new Set(chapters().map(c => c.updated_by).filter(id => id && !(id in names)))];
+  if (!ids.length) return;
+  try { const ps = await user.profiles(ids); ids.forEach(id => names[id] = (ps[id] && ps[id].name) || ""); } catch (e) { ids.forEach(id => names[id] = ""); }
+  document.querySelectorAll("[data-who]").forEach(el => { el.textContent = whoText(el.dataset.who); });
+}
+const whoText = id => !id ? "" : id === me ? "you" : names[id] || "a collaborator";
+/* Mermaid for diagrams, loaded on first use */
+let mmLoad = null;
+function loadMermaid() {
+  if (window.mermaid) return Promise.resolve();
+  return mmLoad || (mmLoad = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"; sc.onload = () => { try { window.mermaid.initialize({ startOnLoad: false }); } catch (e) {} ok(); }; sc.onerror = no; document.head.appendChild(sc); }));
+}
+async function draw(el) {
+  if (!el || !el.querySelector("pre.mermaid")) return;
+  try { await loadMermaid(); } catch (e) { return; }
+  R.drawDiagrams(el, t => { const c = t.id ? S.chapters[t.id] : chapters().find(x => x.n === t.n); if (c) go("chapter", c.id); });
+}
 
 /* ---------- connect ---------- */
 (async () => {
   const timer = setTimeout(() => { if (!ready()) { S.failed = true; render(); } }, 10000);
-  const [d, dl] = await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("downloads")]).catch(() => [null, null]);
-  db = d; downloads = dl;
+  const [d, dl, u] = await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("downloads"), window.claude?.use?.("user")]).catch(() => [null, null, null]);
+  db = d; downloads = dl; user = u;
+  if (user) { try { me = await user.id(); } catch (e) { me = null; } }
   if (!db) { clearTimeout(timer); S.failed = true; setSync("Offline", true); render(); return; }
   let booted = false;
   const done = () => { if (ready()) { booted = true; clearTimeout(timer); S.failed = false; setSync(pending.size ? "Saving…" : "All changes saved"); render(); } };
@@ -248,7 +300,7 @@ function go(view, cid) {
   if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) {} }
   render(); window.scrollTo(0, 0);
 }
-function fromHash() { const h = location.hash.slice(1); let m; if ((m = h.match(/^ch-(c[0-9a-z]+)$/))) { S.view = "chapter"; S.cid = m[1]; } else if (["outline", "refs", "export"].includes(h)) S.view = h; }
+function fromHash() { const h = location.hash.slice(1); let m; if ((m = h.match(/^ch-(c[0-9a-z]+)$/))) { S.view = "chapter"; S.cid = m[1]; } else if ((m = h.match(/^ch-(\d+)$/))) { const c = chapters().find(x => x.n === +m[1]); if (c) { S.view = "chapter"; S.cid = c.id; } } else if (["outline", "refs", "export", "map"].includes(h)) S.view = h; }
 addEventListener("hashchange", () => { fromHash(); render(); });
 fromHash();
 
@@ -257,7 +309,8 @@ function render() {
   if (S.failed && !ready()) { app.innerHTML = `<div class="empty"><h2>The library could not be opened</h2><p class="lede">This page keeps the book in shared storage, which needs you to be signed in to claude.ai and to allow storage for this page. Reload to try again; nothing has been lost.</p></div>`; return; }
   if (!ready()) return;
   if (!S.meta && !chapters().length) { app.innerHTML = `<div class="empty"><h2>The library is empty</h2><p class="lede">Ask Claude to seed it from the outline in the repository, or import an export file on the Export page.</p><button class="btn primary" data-go="export">Go to Export</button></div>`; app.querySelector("[data-go]").onclick = () => go("export"); return; }
-  ({ outline, chapter: chapterView, refs: refsView, export: exportView })[S.view]();
+  ({ outline, chapter: chapterView, map: mapView, refs: refsView, export: exportView })[S.view]();
+  resolveNames();
 }
 
 /* ---------- outline ---------- */
@@ -287,7 +340,7 @@ function partsList() {
     const rows = chapters().filter(c => c.part === p.id).filter(c => !S.fst || (c.status || "planned") === S.fst).filter(c => !t || (c.title + " " + c.summary + " " + (c.sections || []).map(s => s.title + " " + s.plan).join(" ") + " " + (c.markdown || "")).toLowerCase().includes(t));
     if ((t || S.fst) && !rows.length) return "";
     return `<section class="part"><h2><span class="pn">Part ${esc(p.n)}</span><span class="grow">${esc(p.title)}</span></h2>
-      ${rows.map(c => { const w = R.words(c.markdown); return `<div class="ch" data-id="${esc(c.id)}" tabindex="0" role="button"><span class="n">${c.n}</span><span class="t">${esc(c.title)}</span><span class="pill st-${esc(c.status || "planned")}">${ST[c.status] || "Planned"}</span><span class="m">${(c.sections || []).length} sections${w ? " · " + w.toLocaleString("en") + " words" : ""}${c.updated ? " · edited " + new Date(c.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : ""}</span></div>`; }).join("")}
+      ${rows.map(c => { const w = R.words(c.markdown); return `<div class="ch" data-id="${esc(c.id)}" tabindex="0" role="button"><span class="n">${c.n}</span><span class="t">${esc(c.title)}</span><span class="pill st-${esc(c.status || "planned")}">${ST[c.status] || "Planned"}</span><span class="m">${(c.sections || []).length} sections${w ? " · " + w.toLocaleString("en") + " words" : ""}${c.updated ? " · edited " + new Date(c.updated).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : ""}${c.updated_by ? ` by <span data-who="${esc(c.updated_by)}">${esc(whoText(c.updated_by))}</span>` : ""}</span></div>`; }).join("")}
       ${t || S.fst ? "" : `<button class="btn small addch" data-part="${esc(p.id)}">+ Chapter in Part ${esc(p.n)}</button>`}</section>`;
   }).join("");
   const el = document.getElementById("parts");
@@ -328,13 +381,15 @@ function chapterView() {
       <label class="f">Title<input type="text" id="ct" value="${esc(c.title)}"></label>
       <label class="f">Part<select id="cp">${S.parts.map(p => `<option value="${esc(p.id)}"${p.id === c.part ? " selected" : ""}>${esc(p.n)}. ${esc(p.title)}</option>`).join("")}</select></label>
       <label class="f">Summary<textarea id="csum">${esc(c.summary)}</textarea></label>
+      <label class="f">Builds on (chapter numbers)<input type="text" id="cbo" value="${esc((c.builds_on || []).map(id => S.chapters[id] && S.chapters[id].n).filter(Boolean).join(", "))}" placeholder="e.g. 4, 8"></label>
+      ${c.updated ? `<p class="who">Last edited ${new Date(c.updated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${c.updated_by ? ` by <span data-who="${esc(c.updated_by)}">${esc(whoText(c.updated_by))}</span>` : ""}</p>` : ""}
       <div class="row" style="justify-content:space-between"><b style="font:700 15px var(--head)">Section plan</b><button class="btn small" id="addsec">+ Section</button></div>
       <div class="secs" id="secs"></div>
       <button class="btn small" id="fromplan" title="Write the section plan into the text as headings, with each plan as a note to replace">Start the text from this plan</button>
       <div id="delwrap"><button class="btn small danger" id="delch">Delete chapter…</button></div>
     </aside>
     <section>
-      <div class="ins"><span class="lbl">Insert</span>${[["CASE", "Case"], ["STEPS", "Steps"], ["PEARL", "Pearl"], ["PITFALL", "Pitfall"], ["KEY", "Key points"], ["EVIDENCE", "Evidence"]].map(([k, l]) => `<button class="btn small" data-box="${k}">${l}</button>`).join("")}<button class="btn small" data-ins="fig">Figure</button><button class="btn small" data-ins="table">Table</button><select id="cite" style="width:auto;font-size:14px;padding:4px 8px" aria-label="Insert a citation"><option value="">Cite…</option>${Object.values(S.refs).sort((a, b) => a.key.localeCompare(b.key)).map(r => `<option value="${esc(r.key)}">${esc(r.key)}</option>`).join("")}</select><span class="wc" id="wc"></span></div>
+      <div class="ins"><span class="lbl">Insert</span>${[["CASE", "Case"], ["STEPS", "Steps"], ["PEARL", "Pearl"], ["PITFALL", "Pitfall"], ["KEY", "Key points"], ["EVIDENCE", "Evidence"]].map(([k, l]) => `<button class="btn small" data-box="${k}">${l}</button>`).join("")}<button class="btn small" data-ins="fig">Figure</button><button class="btn small" data-ins="table">Table</button><button class="btn small" data-ins="flow">Decision tree</button><button class="btn small" data-ins="seq">Sequence</button><select id="cite" style="width:auto;font-size:14px;padding:4px 8px" aria-label="Insert a citation"><option value="">Cite…</option>${Object.values(S.refs).sort((a, b) => a.key.localeCompare(b.key)).map(r => `<option value="${esc(r.key)}">${esc(r.key)}</option>`).join("")}</select><span class="wc" id="wc"></span></div>
       <div class="tabs" role="group" aria-label="Editor or preview"><button data-tab="write">Write</button><button data-tab="preview">Preview</button></div>
       <div class="split" data-tab="${esc(S.tab)}">
         <div class="edw"><textarea id="md" spellcheck="true" placeholder="Write the chapter in Markdown. ## starts a section. See the writing guide on the Export page.">${esc(c.markdown)}</textarea></div>
@@ -349,6 +404,11 @@ function chapterView() {
   const field = (id, key, conv) => $(id).addEventListener("input", e => { c[key] = conv ? conv(e.target.value) : e.target.value; saveChapter(c); if (key !== "summary") document.querySelector(".chtop h1").textContent = c.n + ". " + c.title; preview(); });
   field("ct", "title"); field("csum", "summary");
   $("cn").addEventListener("change", e => { const v = Math.max(1, parseInt(e.target.value) || c.n); renumber(c, v); });
+  $("cbo").addEventListener("change", e => {
+    const ns = e.target.value.split(/[^0-9]+/).filter(Boolean).map(Number);
+    const ids = [...new Set(ns.map(n => (chapters().find(x => x.n === n) || {}).id).filter(id => id && id !== c.id))];
+    c.builds_on = ids; e.target.value = ids.map(id => S.chapters[id].n).join(", "); saveChapter(c, 0); preview(true);
+  });
   $("cst").onchange = e => { c.status = e.target.value; saveChapter(c, 0); toast(`Chapter ${c.n} is now ${ST[c.status]}`); };
   $("cp").onchange = e => { c.part = e.target.value; saveChapter(c, 0); render(); };
   const md = $("md");
@@ -358,6 +418,8 @@ function chapterView() {
     const b = e.target.closest("[data-box]"), f = e.target.closest("[data-ins]");
     if (b) insertBlock(`> [!${b.dataset.box}] ${b.dataset.box === "CASE" ? "A patient aged … with …" : b.dataset.box === "STEPS" ? "Bending …" : "Title"}\n> ${b.dataset.box === "STEPS" ? "1. First step\n> 2. Second step" : "Text."}`);
     else if (f && f.dataset.ins === "fig") insertBlock("![Caption of the figure](fig:what the drawing should show)");
+    else if (f && f.dataset.ins === "flow") insertBlock("```mermaid\nflowchart TD\n  A[Finding] --> B{Question?}\n  B -- Yes --> C[Option 1]\n  B -- No --> D[Option 2]\n```\nDiagram: Caption");
+    else if (f && f.dataset.ins === "seq") insertBlock("```mermaid\nflowchart LR\n  A[Step 1] --> B[Step 2] --> C[Step 3]\n```\nDiagram: Caption");
     else if (f && f.dataset.ins === "table") insertBlock("| Column | Column |\n|---|---|\n| | |\nTable: Caption");
   };
   $("cite").onchange = e => { if (e.target.value) { insertAt(`[@${e.target.value}]`); e.target.value = ""; } };
@@ -374,7 +436,14 @@ function chapterView() {
     $("delno").onclick = () => render();
     $("delyes").onclick = () => { delete S.chapters[c.id]; queueWrite("chapters/" + c.id, null, 0); chapters().filter(x => x.n > c.n).forEach(x => { x.n--; saveChapter(x, 200); }); S.cid = null; go("outline"); toast("Chapter deleted"); };
   };
-  secs(c); preview();
+  secs(c); preview(true);
+  $("pv").addEventListener("click", e => {
+    const a = e.target.closest("a[href^='#']"); if (!a) return;
+    const h = a.getAttribute("href").slice(1); let m;
+    e.preventDefault();
+    if ((m = h.match(/^ch-(\d+)$/))) { const x = chapters().find(y => y.n === +m[1]); if (x) go("chapter", x.id); }
+    else { const t = document.getElementById(h); if (t) t.scrollIntoView({ block: "start" }); }
+  });
   function insertAt(s) { const a = md.selectionStart, b = md.selectionEnd; md.setRangeText(s, a, b, "end"); md.focus(); md.dispatchEvent(new Event("input")); }
   function insertBlock(s) { const a = md.selectionStart, before = md.value.slice(0, a); insertAt((before && !/\n\n$/.test(before) ? (/\n$/.test(before) ? "\n" : "\n\n") : "") + s + "\n\n"); }
 }
@@ -390,18 +459,39 @@ function secs(c) {
     saveChapter(c, 300); secs(c); preview();
   };
 }
-function preview() {
+let drawT = null;
+function preview(now) {
   const c = S.chapters[S.cid], el = document.getElementById("pv"); if (!c || !el) return;
   const r = R.chapter(c, refsByKey());
-  el.innerHTML = r.html;
+  const cs = chapters();
+  el.innerHTML = R.chapterMap(c, cs, r.toc, "TD") + r.html;
+  clearTimeout(drawT); drawT = setTimeout(() => draw(el), now ? 0 : 900);
   const missing = r.cites.filter(k => !S.refs[k]);
-  document.getElementById("wc").textContent = `${R.words(c.markdown).toLocaleString("en")} words · ${r.counts.cases} cases · ${r.counts.figures} figures · ${r.counts.tables} tables${missing.length ? " · " + missing.length + " missing reference" + (missing.length > 1 ? "s" : "") : ""}`;
+  document.getElementById("wc").textContent = `${R.words(c.markdown).toLocaleString("en")} words · ${r.counts.cases} cases · ${r.counts.diagrams} diagrams · ${r.counts.figures} figures · ${r.counts.tables} tables${missing.length ? " · " + missing.length + " missing reference" + (missing.length > 1 ? "s" : "") : ""}`;
 }
 function renumber(c, v) {
   const cs = chapters().filter(x => x.id !== c.id);
   cs.splice(Math.min(v - 1, cs.length), 0, c);
   cs.forEach((x, i) => { if (x.n !== i + 1) { x.n = i + 1; saveChapter(x, 200); } });
   render();
+}
+
+/* ---------- map ---------- */
+function mapView() {
+  const cs = chapters();
+  S.mapPart = S.mapPart || "p3";
+  const p = S.parts.find(x => x.id === S.mapPart) || S.parts[0];
+  const links = cs.reduce((n, c) => n + (c.builds_on || []).length, 0);
+  app.innerHTML = `<div style="max-width:900px">
+    <h1>Map</h1>
+    <p class="lede">The clinical pathway through the book, and each part as a branch diagram. ${links} links between chapters; change them in a chapter's “Builds on” field.</p>
+    <figure class="diagram" id="pathfig"><div class="mm"><pre class="mermaid">${esc(R.pathway(cs))}</pre></div><figcaption><b>The clinical pathway</b> Click a box to open its first chapter.</figcaption></figure>
+    <div class="row" role="group" aria-label="Part" id="mparts">${S.parts.map(x => `<button class="btn small" data-p="${esc(x.id)}" aria-pressed="${x.id === p.id}" style="${x.id === p.id ? "background:var(--ink);color:var(--bg);border-color:var(--ink)" : ""}">${esc(x.n)}</button>`).join("")}</div>
+    <figure class="diagram" id="partfig">${R.partMap(p, cs, c => "#ch-" + c.id)}</figure>
+  </div>`;
+  document.getElementById("mparts").onclick = e => { const b = e.target.closest("[data-p]"); if (b) { S.mapPart = b.dataset.p; mapView(); } };
+  document.getElementById("partfig").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); go("chapter", a.getAttribute("href").slice(4)); };
+  draw(document.getElementById("pathfig"));
 }
 
 /* ---------- references ---------- */
@@ -468,6 +558,17 @@ Boxes (every line starts with >):
 > [!STEPS] Bending a T-loop             numbered steps (use 1. 2. 3. inside)
 > [!PEARL] / [!PITFALL] / [!KEY] / [!EVIDENCE] / [!NOTE] / [!DEFINITION]
 <!-- comments are not shown -->
+
+Diagrams (decision trees, sequences) in Mermaid:
+\`\`\`mermaid
+flowchart TD
+  A[Class II division 1] --> B{Growing?}
+  B -- Yes --> C[Functional appliance]
+  B -- No --> D[Camouflage or surgery]
+\`\`\`
+Diagram: Caption           line right under the diagram gives it a number and caption
+
+Each chapter also lists the chapters it builds on (the “Builds on” field); the site draws the links.
 
 Every clinical claim needs a source. Never invent a citation: add it to References and leave it unchecked until verified.`;
 

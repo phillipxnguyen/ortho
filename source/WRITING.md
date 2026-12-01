@@ -14,6 +14,24 @@ Audience: dentists and orthodontic residents. Clinical and evidence-based; Briti
 | `[@key]`, `[@key1; @key2]` | Numbered citations, listed at the end of the chapter |
 | `<!-- note -->` | A note that is not shown |
 
+Diagrams (decision trees, sequences, comparisons) are written in [Mermaid](https://mermaid.js.org/) and numbered like figures. Put `Diagram: Caption` on the line after the block.
+
+````
+```mermaid
+flowchart TD
+  A[Class II division 1] --> B{Growing?}
+  B -- Yes --> C[Functional appliance at peak growth]
+  B -- No --> D{Severity}
+  D -- Mild/moderate --> E[Camouflage]
+  D -- Severe --> F[Surgery]
+```
+Diagram: Choosing treatment for Class II division 1
+````
+
+Use `flowchart TD` for decisions (diamonds `{…}` for questions, `-- Yes -->` for labelled branches) and `flowchart LR` for a sequence of steps. Keep labels short; no brackets or quotes inside a label.
+
+Every chapter also has a **Builds on** list (the chapters a reader should know first). The site draws each chapter's links and a branch diagram of its sections automatically.
+
 Boxes: every line starts with `>`; the first line names the kind and the title.
 
 ```

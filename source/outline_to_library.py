@@ -3,7 +3,7 @@
 
     python3 source/outline_to_library.py source/outline.md source/library.json
 """
-import json, re, sys
+import json, os, re, sys
 from datetime import datetime, timezone
 
 def parse(text):
@@ -40,6 +40,10 @@ REFS = [
 
 def main(src, dst):
     meta, parts, chapters = parse(open(src, encoding="utf-8").read())
+    rel = os.path.join(os.path.dirname(os.path.abspath(__file__)), "relations.json")
+    if os.path.exists(rel):
+        links = json.load(open(rel))
+        for c in chapters: c["builds_on"] = links.get(c["id"], [])
     lib = {"format": "ortho-library/1", "exported": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "meta": meta, "parts": parts, "chapters": chapters, "refs": REFS}
     with open(dst, "w", encoding="utf-8") as f:

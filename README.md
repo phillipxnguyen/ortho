@@ -27,11 +27,15 @@ The outline is complete: 10 parts, 55 chapters, 283 planned sections. Chapters a
 
 - **Contents:** the home page lists every part and chapter with a one-line summary; chapters that are written show their status (Draft, Reviewed, Book-ready). A search also looks inside section plans and chapter text.
 - **Chapter pages:** a plain textbook layout in Source Serif and Source Sans: the chapter number, title, part and summary, then numbered sections (11.1, 11.2…) with a section list beside the text that follows your place. Clinical cases, step-by-step procedures (such as wire bends), clinical pearls, pitfalls, key points and evidence each have their own box; figures and tables are numbered; citations are numbered and listed at the end of the chapter.
+- **Map:** the clinical pathway through the book as a flowchart (examination → records → problem list → malocclusion → appliance and philosophy → wires → levelling → space closure → elastics → finishing → retention, with surgery, periodontics and risks where they come in), and a branch diagram of each part. Click a box to open its chapter.
+- **Chapter maps:** every chapter opens with the chapters it builds on and the ones that lead on from it, drawn as a small flowchart, and a branch diagram of its sections. Chapters can hold their own decision trees and sequences, numbered as diagrams.
 - **References:** every source in one list; sources not yet checked against PubMed, the DOI or the publisher are marked *unverified*.
 - Works on a phone, and in light and dark mode.
 
 ## How the book is made
 
-The master copy lives in the **Ortho Library** app on claude.ai: the outline, each chapter's status, section plan and text (Markdown with a live preview in the book's own layout), and the references. Export the library and the site is rebuilt from it with `python3 source/make_web.py <ortho-library.json> .`. The chapter format is in `source/WRITING.md`.
+The master copy lives in the **Ortho Library** app on claude.ai, where the authors and Claude work on the same data: everyone sees each other's changes as they are made, and each chapter shows when and by whom it was last edited. It holds the outline, the links between chapters (“Builds on”), each chapter's status, section plan and text (Markdown with a live preview in the book's own layout), and the references. Export the library and the site is rebuilt from it with `python3 source/make_web.py <ortho-library.json> .`. The chapter format is in `source/WRITING.md`.
+
+Diagrams are drawn with Mermaid (MIT licence), kept in `vendor/`.
 
 Clinical content is for professional education and follows published guidance; it is not treatment advice for a particular patient.
