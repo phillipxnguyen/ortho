@@ -324,7 +324,7 @@ body.vopen #side{display:none}
       <button id="bImp"></button>
     </div>
   </span>
-  <input type="file" id="impFile" accept=".json,application/json" hidden>
+  <input type="file" id="impFile" hidden>
 </div>
 <nav id="side"></nav>
 <main id="main"><div id="deck"></div></main>
@@ -1901,7 +1901,7 @@ function costAfter(i) {
   const dm = money(d); return dm == null ? p : p - dm;
 }
 function costTotal() { let s = 0, any = false; for (let i = 1; i <= 5; i++) { const v = costAfter(i); if (v != null) { s += v; any = true } } return any ? s : null }
-const lower1 = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+const lower1 = s => s && !/^[A-ZĐ][A-ZĐ0-9]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
 const withUnit = (k, v) => FIELDS[k] && FIELDS[k].unit && /^[\d.,]+$/.test(String(v).trim()) ? `${v} ${FIELDS[k].unit}` : v;
 const dv = k => { const v = gv(k), x = has(gv(k + '_x')) ? String(gv(k + '_x')) : ''; if (Array.isArray(v)) return v.map(tr).concat(x ? [x] : []).join(', '); return has(v) ? withUnit(k, tr(String(v))) + (x ? ', ' + x : '') : x };
 function multiTxt(k) { const v = gv(k); const a = (Array.isArray(v) ? v : []).map(tr); if (has(gv(k + '_x'))) a.push(gv(k + '_x')); return a }
@@ -1951,11 +1951,11 @@ const BYT_AU = {
     const oj = num(gv('oj')), ob = num(gv('ob'));
     if (oj != null && (oj > 3 || oj < 0)) k.push(oj < 0 ? `cắn ngược ${Math.abs(oj)} mm` : `cắn chìa ${oj} mm`);
     if (ob != null && ob > 40) k.push(`cắn sâu ${ob}%`);
-    if (gv('openA') === 'Có') k.push('cắn hở răng trước');
-    if (gv('xA') === 'Có') k.push('cắn chéo răng trước');
+    if (gv('openA') === 'Có') k.push('cắn hở răng trước' + (has(gv('openA_x')) ? ' (' + lower1(String(gv('openA_x'))) + ')' : ''));
+    if (gv('xA') === 'Có') k.push('cắn chéo răng trước' + (has(gv('xA_x')) ? ' (' + lower1(String(gv('xA_x'))) + ')' : ''));
     if (dv('crowd') && gv('crowd') !== 'Không') k.push(/khấp khểnh|chen chúc/i.test(dv('crowd')) ? lower1(dv('crowd')) : 'khấp khểnh ' + lower1(dv('crowd')));
     if (dv('spacing') && gv('spacing') !== 'Không') k.push(/khe thưa/i.test(dv('spacing')) ? lower1(dv('spacing')) : 'khe thưa ' + lower1(dv('spacing')));
-    if (gv('xP') === 'Có') k.push('cắn chéo răng sau');
+    if (gv('xP') === 'Có') k.push('cắn chéo răng sau' + (has(gv('xP_x')) ? ' (' + lower1(String(gv('xP_x'))) + ')' : ''));
     [['midU', 'đường giữa hàm trên'], ['midL', 'đường giữa hàm dưới']].forEach(([m, l]) => { const v = dv(m); if (v && !/trùng/i.test(v)) k.push(l + ' ' + lower1(v)) });
     const face = [dv('f_mid') && 'mặt thẳng ' + lower1(dv('f_mid')), dv('p_type') && 'mặt nghiêng ' + lower1(dv('p_type')), dv('p_eline') && (/môi/i.test(dv('p_eline')) ? lower1(dv('p_eline')) : 'môi so với đường E: ' + lower1(dv('p_eline')))].filter(Boolean);
     if (dv('caries') && gv('caries') !== 'Không') k.push(/sâu|răng/i.test(dv('caries')) ? lower1(dv('caries')) : 'sâu răng ' + dv('caries'));
@@ -1988,7 +1988,7 @@ function genSummary() {
   pair('r3r', 'r3l', T('răng 3', 'canine')); pair('r6r', 'r6l', T('răng 6', 'molar'));
   if (has(gv('ob'))) th.push(`OB = ${gv('ob')}%`); if (has(gv('oj'))) th.push(`OJ = ${gv('oj')} mm`);
   const yes = [['openA', T('cắn hở răng trước', 'anterior open bite')], ['openP', T('cắn hở răng sau', 'posterior open bite')], ['xA', T('cắn chéo răng trước', 'anterior crossbite')], ['xP', T('cắn chéo răng sau', 'posterior crossbite')]];
-  const ys = yes.filter(([k]) => gv(k) === 'Có').map(x => x[1]); const answered = yes.some(([k]) => has(gv(k)));
+  const ys = yes.filter(([k]) => gv(k) === 'Có').map(([k, l]) => has(gv(k + '_x')) ? `${l} (${lower1(String(gv(k + '_x')))})` : l); const answered = yes.some(([k]) => has(gv(k)));
   if (ys.length) th.push(ys.join(', ')); else if (answered) th.push(T('không cắn hở / cắn chéo', 'no open bite / crossbite'));
   if (dv('midU')) th.push(T('đường giữa HT: ', 'upper midline: ') + lower1(dv('midU')));
   if (dv('midL')) th.push(T('đường giữa HD: ', 'lower midline: ') + lower1(dv('midL')));
@@ -2167,6 +2167,7 @@ window.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth -
 window.addEventListener('dragover', e => e.preventDefault());
 window.addEventListener('drop', async e => {
   e.preventDefault(); dragDepth = 0; hideDropAll();
+  const js = [...(e.dataTransfer.files || [])].find(f => /\.json$/i.test(f.name) || f.type === 'application/json'); if (js) return importRecFile(js);
   const fs = imgFiles(e.dataTransfer); if (!fs.length) return;
   await addFiles(fs); await autoPlace(); setViewer(true); toast(L(UI.added) + ` (${fs.length})`);
 });
@@ -2220,15 +2221,19 @@ $('#bExp').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
 $('#bImp').onclick = () => { $('#moreMenu').classList.remove('on'); $('#impFile').click() };
-$('#impFile').onchange = async e => {
-  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+async function importRecFile(file) {
+  if (!file) return;
+  let d;
+  try { d = JSON.parse(await file.text()) } catch (err) { alert('Không đọc được file: đây không phải file bệnh án (.json) xuất từ app.\nCannot read file: not a record (.json) exported from this app.'); return }
+  const r = d && (d.rec || (d.f ? d : null));
+  if (!r || !r.f) { alert('File .json này không chứa bệnh án.\nThis .json has no record.'); return }
   try {
-    const d = JSON.parse(await file.text()); const r = d.rec; r.id = uid(); r.updated = Date.now();
+    r.id = uid(); r.updated = Date.now(); r.photos = r.photos || []; r.slots = r.slots || {};
     for (const [id, data] of Object.entries(d.photos || {})) { if (data) await idb.set('p:' + id, data) }
-    if (base) { const ks = Object.keys(r.f).filter(k => /_x$/.test(k) && has(r.f[k])); if (ks.length) { r.xchk = {}; ks.forEach(k => r.xchk[k] = 1) } }
-  STORE.recs[r.id] = r; REC = r; save(); await openRec(r.id);
-  } catch (err) { alert('File không hợp lệ / Invalid file') }
-};
+    STORE.recs[r.id] = r; REC = r; save(); await openRec(r.id); toast(L('Đã nhập bệnh án|Record imported') + ': ' + (r.f.name || ''));
+  } catch (err) { console.error(err); alert('Lỗi khi nhập bệnh án: ' + err.message) }
+}
+$('#impFile').onchange = e => { const file = e.target.files[0]; importRecFile(file).finally(() => { e.target.value = '' }) };
 $('#bLang').onclick = () => { LANG.cur = LANG.cur === 'vi' ? 'en' : 'vi'; lsSet(LS_LANG, LANG.cur); applyChrome(); renderAll(); fillRecSel() };
 const ICO = {
   plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
@@ -2856,6 +2861,13 @@ async function exportDOCX() {
       else opts.push({ what: L === "vi" ? "Người lớn: nong có neo xương (MARPE) hoặc phẫu thuật hỗ trợ (SARPE)" : "Adult: bone-anchored expansion (MARPE) or surgically assisted expansion (SARPE)", why: L === "vi" ? "Đường khớp giữa khẩu cái đã liền, nong bằng răng đơn thuần chủ yếu làm nghiêng răng." : "The midpalatal suture has matured; tooth-borne expansion mostly tips teeth.", link: { ch: "c16" } });
       return { id: "shift", title: L === "vi" ? "Cắn chéo răng sau chức năng, trượt hàm dưới sang bên" : "Functional posterior crossbite with mandibular lateral displacement", score: s, support: sup, ask, options: opts, links: [{ ch: "c20b", sec: 2, label: "Case 1" }, { ch: "c16" }] };
     },
+    function bilateralXbite(r, L) {
+      if (!is(r, "xbite", "both")) return null;
+      const opts = growing(r)
+        ? [{ what: L === "vi" ? "Nong hàm trên (quad-helix 7–11 tuổi; Hyrax hoặc Haas ở thiếu niên)" : "Maxillary expansion (quad-helix at 7–11; Hyrax or Haas in adolescents)", why: L === "vi" ? "Cắn chéo hai bên là hàm trên hẹp so với hàm dưới; nong làm rộng cung trên ở cả hai bên." : "A bilateral crossbite means the maxilla is narrow for the mandible; expansion widens the upper arch on both sides.", link: { ch: "c16" } }]
+        : [{ what: L === "vi" ? "Người lớn: nong có neo xương (MARPE) hoặc phẫu thuật hỗ trợ (SARPE)" : "Adult: bone-anchored expansion (MARPE) or surgically assisted expansion (SARPE)", why: L === "vi" ? "Đường khớp giữa khẩu cái đã liền, nong bằng răng đơn thuần chủ yếu làm nghiêng răng." : "The midpalatal suture has matured; tooth-borne expansion mostly tips teeth.", link: { ch: "c16" } }];
+      return { id: "bixb", title: L === "vi" ? "Cắn chéo răng sau hai bên (hàm trên hẹp)" : "Bilateral posterior crossbite (narrow maxilla)", score: .8, support: [ev("xbite", r, L)], ask: has(r, "age") || has(r, "growth") ? [] : ["growth"], options: opts, links: [{ ch: "c16" }] };
+    },
     function dentalCant(r, L) {
       const c = num(r, "cant"), seen = has(r, "cantSeen") && !is(r, "cantSeen", "no");
       if ((c == null || Math.abs(c) < 1.5) && !(c == null && seen)) return null;
@@ -3044,7 +3056,11 @@ async function exportDOCX() {
     if (/cắn sâu|khớp cắn sâu|deep bite/.test(low(f.dx) + " " + low(f.cc))) r.deep = "yes";
     const gr = low(f.cc_growth); if (/góc mở|hyper/.test(gr)) r.vertical = "high"; else if (/góc đóng|hypo/.test(gr)) r.vertical = "low"; else if (/trung bình|normo/.test(gr)) r.vertical = "normal";
     if (yes(f.hab_suck) || yes(f.hab_tongue)) r.habit = "yes"; else if (no(f.hab_suck) && no(f.hab_tongue)) r.habit = "no";
-    if (yes(f.xP)) r.xbite = "unsp"; else if (no(f.xP)) r.xbite = "none";
+    if (yes(f.xP)) {
+      // the side comes from the clinic's detail note for the crossbite; read here only, never exported
+      const d = low(f.xP_x);
+      r.xbite = /hai bên|2 bên|both|bilateral/.test(d) ? "both" : /phải|right/.test(d) ? "right" : /trái|left/.test(d) ? "left" : "unsp";
+    } else if (no(f.xP)) r.xbite = "none";
     const sh = low(f.shift); if (/^(có|yes)/.test(sh)) r.shift = "yes"; else if (/^(không|no)$/.test(sh.trim())) r.shift = "no";
     const ca = low(f.canting); if (/p cao|right side higher|right higher/.test(ca)) r.cantSeen = "right"; else if (/t cao|left side higher|left higher/.test(ca)) r.cantSeen = "left"; else if (/^(không|none)/.test(ca)) r.cantSeen = "no";
     const fm = low(f.f_mid); if (/lệch phải|to the right/.test(fm)) r.chinSeen = "right"; else if (/lệch trái|to the left/.test(fm)) r.chinSeen = "left"; else if (/cân đối|symmetric/.test(fm)) r.chinSeen = "no";

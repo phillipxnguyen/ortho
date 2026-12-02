@@ -95,6 +95,13 @@
       else opts.push({ what: L === "vi" ? "Người lớn: nong có neo xương (MARPE) hoặc phẫu thuật hỗ trợ (SARPE)" : "Adult: bone-anchored expansion (MARPE) or surgically assisted expansion (SARPE)", why: L === "vi" ? "Đường khớp giữa khẩu cái đã liền, nong bằng răng đơn thuần chủ yếu làm nghiêng răng." : "The midpalatal suture has matured; tooth-borne expansion mostly tips teeth.", link: { ch: "c16" } });
       return { id: "shift", title: L === "vi" ? "Cắn chéo răng sau chức năng, trượt hàm dưới sang bên" : "Functional posterior crossbite with mandibular lateral displacement", score: s, support: sup, ask, options: opts, links: [{ ch: "c20b", sec: 2, label: "Case 1" }, { ch: "c16" }] };
     },
+    function bilateralXbite(r, L) {
+      if (!is(r, "xbite", "both")) return null;
+      const opts = growing(r)
+        ? [{ what: L === "vi" ? "Nong hàm trên (quad-helix 7–11 tuổi; Hyrax hoặc Haas ở thiếu niên)" : "Maxillary expansion (quad-helix at 7–11; Hyrax or Haas in adolescents)", why: L === "vi" ? "Cắn chéo hai bên là hàm trên hẹp so với hàm dưới; nong làm rộng cung trên ở cả hai bên." : "A bilateral crossbite means the maxilla is narrow for the mandible; expansion widens the upper arch on both sides.", link: { ch: "c16" } }]
+        : [{ what: L === "vi" ? "Người lớn: nong có neo xương (MARPE) hoặc phẫu thuật hỗ trợ (SARPE)" : "Adult: bone-anchored expansion (MARPE) or surgically assisted expansion (SARPE)", why: L === "vi" ? "Đường khớp giữa khẩu cái đã liền, nong bằng răng đơn thuần chủ yếu làm nghiêng răng." : "The midpalatal suture has matured; tooth-borne expansion mostly tips teeth.", link: { ch: "c16" } }];
+      return { id: "bixb", title: L === "vi" ? "Cắn chéo răng sau hai bên (hàm trên hẹp)" : "Bilateral posterior crossbite (narrow maxilla)", score: .8, support: [ev("xbite", r, L)], ask: has(r, "age") || has(r, "growth") ? [] : ["growth"], options: opts, links: [{ ch: "c16" }] };
+    },
     function dentalCant(r, L) {
       const c = num(r, "cant"), seen = has(r, "cantSeen") && !is(r, "cantSeen", "no");
       if ((c == null || Math.abs(c) < 1.5) && !(c == null && seen)) return null;
@@ -283,7 +290,11 @@
     if (/cắn sâu|khớp cắn sâu|deep bite/.test(low(f.dx) + " " + low(f.cc))) r.deep = "yes";
     const gr = low(f.cc_growth); if (/góc mở|hyper/.test(gr)) r.vertical = "high"; else if (/góc đóng|hypo/.test(gr)) r.vertical = "low"; else if (/trung bình|normo/.test(gr)) r.vertical = "normal";
     if (yes(f.hab_suck) || yes(f.hab_tongue)) r.habit = "yes"; else if (no(f.hab_suck) && no(f.hab_tongue)) r.habit = "no";
-    if (yes(f.xP)) r.xbite = "unsp"; else if (no(f.xP)) r.xbite = "none";
+    if (yes(f.xP)) {
+      // the side comes from the clinic's detail note for the crossbite; read here only, never exported
+      const d = low(f.xP_x);
+      r.xbite = /hai bên|2 bên|both|bilateral/.test(d) ? "both" : /phải|right/.test(d) ? "right" : /trái|left/.test(d) ? "left" : "unsp";
+    } else if (no(f.xP)) r.xbite = "none";
     const sh = low(f.shift); if (/^(có|yes)/.test(sh)) r.shift = "yes"; else if (/^(không|no)$/.test(sh.trim())) r.shift = "no";
     const ca = low(f.canting); if (/p cao|right side higher|right higher/.test(ca)) r.cantSeen = "right"; else if (/t cao|left side higher|left higher/.test(ca)) r.cantSeen = "left"; else if (/^(không|none)/.test(ca)) r.cantSeen = "no";
     const fm = low(f.f_mid); if (/lệch phải|to the right/.test(fm)) r.chinSeen = "right"; else if (/lệch trái|to the left/.test(fm)) r.chinSeen = "left"; else if (/cân đối|symmetric/.test(fm)) r.chinSeen = "no";
