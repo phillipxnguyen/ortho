@@ -41,8 +41,6 @@
 #obDx .acts button{border:1px solid var(--bd,#cfdccf);background:#fff;border-radius:6px;padding:6px 10px;font-weight:600}
 #obDx .acts button.p{background:var(--gd,#3d6b41);color:#fff;border-color:var(--gd,#3d6b41)}
 #obDx textarea{width:100%;min-height:150px;font:12px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--bd,#cfdccf);border-radius:6px;padding:8px}
-#top{overflow-x:auto;scrollbar-width:none}
-#top::-webkit-scrollbar{display:none}
 #top>*{flex-shrink:0}
 #recSel{max-width:260px}
 #bDx{font-weight:700;min-width:44px}
