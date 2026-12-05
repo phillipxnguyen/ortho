@@ -253,7 +253,7 @@
     "f_thirds", "f_mid", "f_vert", "f_lips", "p_type", "p_nl", "p_lm", "p_eline", "tmj_pain", "tmj_click", "tmj_limit", "tmj_path",
     "gummy", "canting", "inc_rest", "inc_smile", "smile_line", "smile_arc", "buccal", "oh", "ging", "perio", "biotype", "recess",
     "anom", "openA", "openP", "xA", "xP", "shift", "crowd", "midU", "midL", "arch_u", "arch_l", "w6_u", "w6_l", "wE_u", "wE_l",
-    "sp_u", "sp_l", "spee_u", "spee_l", "pn_8", "pn_cond", "pn_root", "pn_ramus", "pa_trans", "pa_sym", "hab_brux", "hab_suck",
+    "sp_u", "sp_l", "speeR", "speeL", "pn_8", "pn_cond", "pn_root", "pn_ramus", "pa_trans", "pa_sym", "hab_brux", "hab_suck",
     "hab_tongue", "hx_cleft", "hx_ortho", "hx_trauma", "cc_stage", "cc_profile", "cc_maxpos", "cc_class", "cc_growth", "cc_mlen",
     "cc_u1", "cc_l1", "cc_ul", "cc_ll", "dx", "goals", "duration", "rx",
     "c_conv", "c_maxd", "c_lfh", "c_nbaxi", "c_mpfh", "c_facial", "c_fax", "c_u1fh", "c_l1mp", "c_u6ptv", "c_l6ptv", "c_ul", "c_ll"];

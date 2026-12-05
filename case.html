@@ -636,7 +636,7 @@ const SLIDES = [
       C('sag', { w: 4 }),
       KV('Chiều đứng|Vertical', [
         [f('ob', 'OB', 'num', { unit: '%' })], [yn('openA', 'Cắn hở R trước|Anterior open bite')], [yn('openP', 'Cắn hở R sau|Posterior open bite')],
-        [R('spee_u', 'Spee HT|Curve of Spee U')], [R('spee_l', 'Spee HD|Curve of Spee L')],
+        [f('speeR', 'Spee phải|Curve of Spee R', 'text', { o: ['Phẳng|Flat', 'Sâu|Deep'], unit: 'mm' })], [f('speeL', 'Spee trái|Curve of Spee L', 'text', { o: ['Phẳng|Flat', 'Sâu|Deep'], unit: 'mm' })],
         [f('crowd', 'Chen chúc / khấp khểnh|Crowding', 'text', { o: ['Không|None', 'Khấp khểnh nhẹ|Mild crowding', 'Khấp khểnh trung bình|Moderate crowding', 'Khấp khểnh nặng|Severe crowding', 'Khấp khểnh nhẹ răng cửa trên|Mild upper anterior crowding', 'Chen chúc nhẹ hàm trên, nặng hàm dưới|Mild upper, severe lower crowding', 'Khấp khểnh vùng răng cửa, răng nanh và răng hàm 2 hàm|Crowding of incisors, canines and premolars'] })]
       ], { w: 4, lw: '40%' }),
       KV('Chiều ngang|Transverse', [
@@ -658,8 +658,7 @@ const SLIDES = [
         { l: 'Độ rộng cung tại R6 (mm)|Inter-molar width (mm)', fs: [f('w6_u', '', 'num'), f('w6_l', '', 'num')] },
         { l: 'Đánh giá độ rộng cung răng|Arch width', fs: [f('wE_u', '', 'ch', { o: ['Bình thường|Normal', 'Hẹp|Narrow', 'Rộng|Wide'] }), f('wE_l', '', 'ch', { o: ['Bình thường|Normal', 'Hẹp|Narrow', 'Rộng|Wide'] })] },
         { l: 'Độ dư (+) / thiếu (−) khoảng (mm)|Space surplus (+) / deficit (−) mm', fs: [f('sp_u', '', 'num'), f('sp_l', '', 'num')] },
-        { l: 'Mức độ xoay răng 6|First molar rotation', fs: [f('rot6_u', '', 'text', { o: ['Không|None', 'Xoay gần trong|Mesio-palatal rotation'] }), f('rot6_l', '', 'text', { o: ['Không|None'] })] },
-        { l: 'Đường cong Spee|Curve of Spee', fs: [f('spee_u', '', 'text', { o: ['Phẳng|Flat', 'Sâu|Deep'], unit: 'mm' }), f('spee_l', '', 'text', { o: ['Phẳng|Flat', 'Sâu|Deep'], unit: 'mm' })] }
+        { l: 'Mức độ xoay răng 6|First molar rotation', fs: [f('rot6_u', '', 'text', { o: ['Không|None', 'Xoay gần trong|Mesio-palatal rotation'] }), f('rot6_l', '', 'text', { o: ['Không|None'] })] }
       ], { lw: '38%' })
     ]
   },
@@ -796,7 +795,7 @@ function migrateRec(F) {
   const no = v => !has(v) || /^không\.?$/i.test(String(v).trim());
   const mv = (from, to) => { if (has(F[from]) && !has(F[to])) F[to] = F[from]; if (has(F[from + '_x']) && !has(F[to + '_x'])) F[to + '_x'] = F[from + '_x']; delete F[from]; delete F[from + '_x'] };
   mv('mid_smile', 'midU'); mv('pn_resto', 'resto');
-  if (has(F.speeR) || has(F.speeL)) { if (!has(F.spee_l)) F.spee_l = F.speeL || F.speeR; delete F.speeR; delete F.speeL; delete F.speeR_x; delete F.speeL_x }
+  if ((has(F.spee_l) || has(F.spee_l_x)) && !has(F.speeR) && !has(F.speeL) && !has(F.speeR_x) && !has(F.speeL_x)) { ['speeR', 'speeL'].forEach(k => { F[k] = F.spee_l; if (has(F.spee_l_x)) F[k + '_x'] = F.spee_l_x }); delete F.spee_l; delete F.spee_l_x }
   if (has(F.occPlane)) { if (!has(F.canting)) F.canting = /tương đối phẳng/i.test(F.occPlane) ? 'Không' : F.occPlane; delete F.occPlane; delete F.occPlane_x }
   if ('pl_pre_c' in F || 'pl_pre_a' in F) {
     if (!no(F.pl_pre_c)) F.pl_gen_c = [F.pl_pre_c, no(F.pl_gen_c) ? '' : F.pl_gen_c].filter(has).join('\n');
@@ -913,7 +912,7 @@ function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.c
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 1600) }
 
 let RECENT = {};
-const NO_RECENT = new Set(['caries', 'anom', 'resto', 'pn_resto', 'pn_path', 'pn_8', 'pn_count', 'spacing', 'midU', 'midL', 'mid_smile', 'crowd', 'recess', 'hx_other', 'hab_other', 'dent_other', 'meds', 'ccNote', 'pa_note', 'pa_trans', 'pa_sym', 'appl_note', 'ret_note', 'ab_note', 'rot6_u', 'rot6_l', 'cc_rot', 'cc_distal', 'cc_class', 'inc_rest', 'crown_ratio', 'speeR', 'speeL']);
+const NO_RECENT = new Set(['caries', 'anom', 'resto', 'pn_resto', 'pn_path', 'pn_8', 'pn_count', 'spacing', 'midU', 'midL', 'mid_smile', 'crowd', 'recess', 'hx_other', 'hab_other', 'dent_other', 'meds', 'ccNote', 'pa_note', 'pa_trans', 'pa_sym', 'appl_note', 'ret_note', 'ab_note', 'rot6_u', 'rot6_l', 'cc_rot', 'cc_distal', 'cc_class', 'inc_rest', 'crown_ratio']);
 function buildRecent() {
   RECENT = {};
   Object.values(STORE.recs).forEach(r => {
@@ -1994,7 +1993,7 @@ function genSummary() {
   if (dv('midL')) th.push(T('đường giữa HD: ', 'lower midline: ') + lower1(dv('midL')));
   if (dv('crowd') && gv('crowd') !== 'Không') th.push(/khấp khểnh|chen chúc/i.test(dv('crowd')) ? lower1(dv('crowd')) : T('khấp khểnh: ', 'crowding: ') + lower1(dv('crowd')));
   if (dv('spacing') && gv('spacing') !== 'Không') th.push(/^khe thưa/i.test(dv('spacing')) ? lower1(dv('spacing')) : T('khe thưa: ', 'spacing: ') + lower1(dv('spacing')));
-  if (has(gv('spee_u')) || has(gv('spee_l'))) { const a = dv('spee_u'), b = dv('spee_l'); th.push(a === b ? T('đường cong Spee hai hàm ', 'curve of Spee both arches ') + lower1(a) : [a && T('đường cong Spee HT ', 'curve of Spee U ') + lower1(a), b && T('đường cong Spee HD ', 'curve of Spee L ') + lower1(b)].filter(Boolean).join(', ')) }
+  if (has(gv('speeR')) || has(gv('speeR_x')) || has(gv('speeL')) || has(gv('speeL_x'))) { const a = dv('speeR'), b = dv('speeL'); th.push(a === b ? T('đường cong Spee hai bên ', 'curve of Spee both sides ') + lower1(a) : [a && T('đường cong Spee phải ', 'curve of Spee right ') + lower1(a), b && T('đường cong Spee trái ', 'curve of Spee left ') + lower1(b)].filter(Boolean).join(', ')) }
   if (dv('canting') && gv('canting') !== 'Không') th.push(T('mặt phẳng nhai nghiêng: ', 'occlusal cant: ') + lower1(dv('canting')));
   out.sum_teeth = th.join('; ');
   const bo = [];
@@ -3019,7 +3018,7 @@ async function exportDOCX() {
     "f_thirds", "f_mid", "f_vert", "f_lips", "p_type", "p_nl", "p_lm", "p_eline", "tmj_pain", "tmj_click", "tmj_limit", "tmj_path",
     "gummy", "canting", "inc_rest", "inc_smile", "smile_line", "smile_arc", "buccal", "oh", "ging", "perio", "biotype", "recess",
     "anom", "openA", "openP", "xA", "xP", "shift", "crowd", "midU", "midL", "arch_u", "arch_l", "w6_u", "w6_l", "wE_u", "wE_l",
-    "sp_u", "sp_l", "spee_u", "spee_l", "pn_8", "pn_cond", "pn_root", "pn_ramus", "pa_trans", "pa_sym", "hab_brux", "hab_suck",
+    "sp_u", "sp_l", "speeR", "speeL", "pn_8", "pn_cond", "pn_root", "pn_ramus", "pa_trans", "pa_sym", "hab_brux", "hab_suck",
     "hab_tongue", "hx_cleft", "hx_ortho", "hx_trauma", "cc_stage", "cc_profile", "cc_maxpos", "cc_class", "cc_growth", "cc_mlen",
     "cc_u1", "cc_l1", "cc_ul", "cc_ll", "dx", "goals", "duration", "rx",
     "c_conv", "c_maxd", "c_lfh", "c_nbaxi", "c_mpfh", "c_facial", "c_fax", "c_u1fh", "c_l1mp", "c_u6ptv", "c_l6ptv", "c_ul", "c_ll"];
